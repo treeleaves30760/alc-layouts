@@ -1,0 +1,45 @@
+{
+  "name": "Broadsheet",
+  "description": "A morning newspaper: newsprint paper and black ink, serif headlines over hairline column rules, a masthead that writes the day's headline from your sessions and a usage ticker tape.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "broadsheet-skin",
+    "masthead",
+    "ticker"
+  ],
+  "theme": "broadsheet",
+  "density": "comfortable",
+  "layout": {
+    "slots": {
+      "list.top": [
+        {
+          "widget": "masthead/masthead",
+          "options": {
+            "paper": ""
+          }
+        },
+        {
+          "widget": "ticker/tape",
+          "options": {
+            "days": 14
+          }
+        }
+      ],
+      "view.top": [
+        {
+          "widget": "broadsheet-skin/view-title",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace",
+    "lineHeight": 1.2,
+    "cursorStyle": "bar",
+    "cursorBlink": false
+  }
+}

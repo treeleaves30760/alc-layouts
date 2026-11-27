@@ -1,0 +1,6 @@
+{
+  "name": "Ticker",
+  "description": "A ticker tape of your token usage from the usage history: each day's tokens with its move against the day before, the period's totals and the busiest models. Pauses under the pointer.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

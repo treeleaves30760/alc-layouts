@@ -1,0 +1,6 @@
+{
+  "name": "Tide",
+  "description": "Quota as a water level: a rounded glass whose water is the share of the fullest-used quota window still left, with a small gauge for each other window.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Drafting grid",
+  "description": "A measuring-grid background: minor and major grid lines, ruler ticks along two edges, a north arrow and a scale bar. Drawn once; redrawn only on resize.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

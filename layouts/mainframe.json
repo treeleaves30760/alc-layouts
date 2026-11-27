@@ -1,0 +1,62 @@
+{
+  "name": "Mainframe",
+  "description": "A monochrome phosphor console: everything in monospace capitals inside double-ruled frames, a power-on self-test, a block-character system monitor and a Game of Life ticking behind it all.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "mainframe-skin",
+    "sysop",
+    "lifegrid",
+    "clock"
+  ],
+  "theme": "mainframe",
+  "density": "compact",
+  "background": {
+    "kind": "mod",
+    "value": "lifegrid/life",
+    "dim": 0,
+    "blur": 0,
+    "terminal": 100
+  },
+  "layout": {
+    "slots": {
+      "bar": [
+        {
+          "widget": "clock/clock",
+          "options": {
+            "seconds": true,
+            "hour12": "24"
+          }
+        }
+      ],
+      "list.top": [
+        {
+          "widget": "mainframe-skin/list-title",
+          "options": {}
+        }
+      ],
+      "list.bottom": [
+        {
+          "widget": "sysop/monitor",
+          "options": {
+            "phosphor": "green"
+          }
+        }
+      ],
+      "view.top": [
+        {
+          "widget": "mainframe-skin/view-title",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"JetBrains Mono\", \"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace",
+    "lineHeight": 1.15,
+    "cursorStyle": "block",
+    "cursorBlink": true
+  }
+}

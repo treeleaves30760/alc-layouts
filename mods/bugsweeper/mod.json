@@ -1,0 +1,6 @@
+{
+  "name": "Bug sweeper",
+  "description": "An original hidden-cell logic puzzle in a floating window: find the bugs in the file without opening one. Three sizes, flags, a timer and best times.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

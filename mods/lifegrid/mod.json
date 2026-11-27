@@ -1,0 +1,6 @@
+{
+  "name": "Lifegrid",
+  "description": "A background of Conway's Game of Life drawn in characters: cells are born, live and fade on a phosphor grid, and it reseeds itself when it settles.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

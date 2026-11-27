@@ -1,0 +1,678 @@
+/* Fishtank - a soft pastel aquarium for the alc page: rounded, glassy panels
+ * that let the tank behind them show, bubbly pill controls and a rounded
+ * type. Every rule is scoped to the layout, so this file does nothing under
+ * any other one. */
+
+body[data-layout="fishtank"] {
+  --ft-glass: rgb(251 254 255 / 62%);
+  --ft-glass-strong: rgb(251 254 255 / 86%);
+  --ft-edge: rgb(255 255 255 / 90%);
+  --ft-ring: rgb(80 160 180 / 28%);
+  --ft-shadow: 0 10px 30px rgb(40 110 130 / 16%), 0 2px 6px rgb(40 110 130 / 10%);
+  --ft-coral: #c23a69;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Quicksand", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  font-family: var(--font);
+  color: #173647;
+}
+
+/* ---- controls: soft pills ---- */
+
+body[data-layout="fishtank"] :where(button:not(.card):not(.palette-item):not(.swatch-btn):not(.zone-chip):not(.nav-tab):not(.dock-head), .btn, .menu > summary) {
+  border: 1.5px solid var(--ft-ring);
+  border-radius: 999px;
+  background-color: var(--ft-glass-strong);
+  color: #173647;
+  font-family: var(--font);
+  font-weight: 650;
+  box-shadow: 0 2px 0 rgb(40 110 130 / 12%);
+}
+
+body[data-layout="fishtank"] :where(button:not(.card):not(.palette-item):not(.swatch-btn):not(.zone-chip):not(.nav-tab):not(.dock-head), .btn):hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: #86c3cf;
+}
+
+body[data-layout="fishtank"] .btn.accent,
+body[data-layout="fishtank"] #send {
+  border: 0;
+  border-radius: 999px;
+  /* White text: the pink stays at 4.5:1 or darker all the way down. */
+  background: linear-gradient(#d24b7a, #b02f5c);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #8f2449, 0 8px 18px rgb(226 97 141 / 30%);
+}
+
+body[data-layout="fishtank"] .btn.accent:hover:not(:disabled),
+body[data-layout="fishtank"] #send:hover:not(:disabled) {
+  background: linear-gradient(#d65684, #ad2f5c);
+}
+
+body[data-layout="fishtank"] .btn.danger {
+  color: #b8303f;
+}
+
+body[data-layout="fishtank"] :focus-visible {
+  outline: 3px solid #e2618d;
+  outline-offset: 2px;
+}
+
+body[data-layout="fishtank"] .text-input,
+body[data-layout="fishtank"] select,
+body[data-layout="fishtank"] textarea,
+body[data-layout="fishtank"] input[type="text"],
+body[data-layout="fishtank"] input[type="search"],
+body[data-layout="fishtank"] input[type="number"] {
+  border: 1.5px solid var(--ft-ring);
+  border-radius: 14px;
+  background-color: rgb(255 255 255 / 92%);
+  color: #173647;
+}
+
+body[data-layout="fishtank"] .pill,
+body[data-layout="fishtank"] .badge,
+body[data-layout="fishtank"] .chip {
+  border-radius: 999px;
+  border: 0;
+  background: #e3f3f6;
+  color: #24495b;
+  font-weight: 700;
+}
+
+body[data-layout="fishtank"] .chip.ok,
+body[data-layout="fishtank"] .pill.ok,
+body[data-layout="fishtank"] .badge.ok {
+  background: #d3f3e2;
+  color: #12603f;
+}
+
+body[data-layout="fishtank"] .chip.accent,
+body[data-layout="fishtank"] .pill.accent {
+  background: #ffe0ea;
+  color: #9c2853;
+}
+
+body[data-layout="fishtank"] .chip.warn,
+body[data-layout="fishtank"] .chip.danger,
+body[data-layout="fishtank"] .pill.danger,
+body[data-layout="fishtank"] .perm-flag {
+  background: #ffe1e4;
+  color: #a12634;
+  box-shadow: inset 0 0 0 1.5px #f2a7b0;
+  border: 0;
+  border-radius: 999px;
+}
+
+body[data-layout="fishtank"] .pill.operator {
+  background: #c23a69;
+  color: #ffffff;
+  border: 0;
+}
+
+body[data-layout="fishtank"] .segmented {
+  border: 1.5px solid var(--ft-ring);
+  border-radius: 999px;
+  background: var(--ft-glass-strong);
+  padding: 3px;
+}
+
+body[data-layout="fishtank"] .segmented button {
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-layout="fishtank"] .segmented button[aria-checked="true"],
+body[data-layout="fishtank"] .segmented button[aria-pressed="true"] {
+  background: #ffe0ea;
+  color: #9c2853;
+  font-weight: 800;
+}
+
+body[data-layout="fishtank"] .switch input:checked + .switch-track {
+  background: #e2618d;
+}
+
+/* ---- the glass: panels that let the tank show through ---- */
+
+body[data-layout="fishtank"] main {
+  padding: 18px;
+  gap: 18px;
+  background: transparent;
+}
+
+body[data-layout="fishtank"] #view {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 2px solid var(--ft-edge);
+  box-shadow: var(--ft-shadow);
+}
+
+body[data-layout="fishtank"][data-pane="view"] #list {
+  border-radius: 26px;
+  border: 2px solid var(--ft-edge);
+  background: rgb(240 251 253 / 38%);
+  box-shadow: var(--ft-shadow);
+  backdrop-filter: blur(1.5px);
+}
+
+body[data-layout="fishtank"] #files,
+body[data-layout="fishtank"] #usage,
+body[data-layout="fishtank"] #settings,
+body[data-layout="fishtank"] #studio,
+body[data-layout="fishtank"] #page {
+  background: rgb(251 254 255 / 80%);
+  border-radius: 26px;
+  border: 2px solid var(--ft-edge);
+  box-shadow: var(--ft-shadow);
+  backdrop-filter: blur(6px);
+}
+
+body[data-layout="fishtank"] #usage,
+body[data-layout="fishtank"] #settings,
+body[data-layout="fishtank"] #studio,
+body[data-layout="fishtank"] #page {
+  margin: 0;
+}
+
+body[data-layout="fishtank"] .panel,
+body[data-layout="fishtank"] .studio-card,
+body[data-layout="fishtank"] .settings-panel,
+body[data-layout="fishtank"] .stat,
+body[data-layout="fishtank"] .account {
+  border: 1.5px solid var(--ft-edge);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 4px 14px rgb(40 110 130 / 10%);
+}
+
+body[data-layout="fishtank"] .page-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #173647;
+}
+
+body[data-layout="fishtank"] .page-title::after {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 8px;
+  border-radius: 50%;
+  border: 2px solid #58b9d6;
+  vertical-align: super;
+  box-shadow: 9px -9px 0 -3px #ffffff, 9px -9px 0 -1px #58b9d6;
+}
+
+body[data-layout="fishtank"] .panel-title,
+body[data-layout="fishtank"] .section-title,
+body[data-layout="fishtank"] .pane-title {
+  color: #173647;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+body[data-layout="fishtank"] .muted,
+body[data-layout="fishtank"] .page-sub,
+body[data-layout="fishtank"] .layout-desc,
+body[data-layout="fishtank"] .mod-line-desc,
+body[data-layout="fishtank"] .studio-help {
+  color: #3f6274;
+}
+
+/* ---- the session list: bubbles floating in the tank ---- */
+
+body[data-layout="fishtank"] .list-head .pane-title {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--ft-glass-strong);
+  box-shadow: 0 4px 14px rgb(40 110 130 / 12%);
+  font-size: 22px;
+}
+
+body[data-layout="fishtank"] .list-head .count {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffe0ea;
+  color: #9c2853;
+  font-weight: 800;
+}
+
+body[data-layout="fishtank"] #listTop .widget,
+body[data-layout="fishtank"] #listBottom .widget {
+  padding: 12px 16px;
+  border-radius: 22px;
+  border: 1.5px solid var(--ft-edge);
+  background: var(--ft-glass-strong);
+  box-shadow: 0 4px 14px rgb(40 110 130 / 10%);
+}
+
+body[data-layout="fishtank"]:not([data-pane="view"]) #listTop .widget {
+  width: fit-content;
+  max-width: 100%;
+}
+
+body[data-layout="fishtank"]:not([data-pane="view"]) #listBottom .widget {
+  max-width: 420px;
+}
+
+/* Beside a session the rail is compact, so open water shows under it. */
+body[data-layout="fishtank"][data-pane="view"] #sessions .card {
+  padding: 10px 12px;
+}
+
+body[data-layout="fishtank"][data-pane="view"] #sessions .card .cwd {
+  display: none;
+}
+
+body[data-layout="fishtank"][data-pane="view"] .tide-glass {
+  height: 84px;
+}
+
+body[data-layout="fishtank"][data-pane="view"] .tide-others li:nth-child(n + 3) {
+  display: none;
+}
+
+/* Beside a session the rail keeps the tide under the cards. */
+body[data-layout="fishtank"][data-pane="view"] #list > #listBottom {
+  display: flex;
+}
+
+/* The list page has its own feeder above the cards. */
+body[data-layout="fishtank"]:not([data-pane="view"]) #barSlot .widget[data-widget="aquarium/feeder"] {
+  display: none;
+}
+
+body[data-layout="fishtank"] #barSlot .widget[data-widget="aquarium/feeder"] .aqr-count {
+  display: none;
+}
+
+body[data-layout="fishtank"] #barSlot,
+body[data-layout="fishtank"] #barSlot .widget[data-widget="aquarium/feeder"] {
+  flex: none;
+}
+
+body[data-layout="fishtank"] #barSlot .aqr-feed {
+  min-height: 32px;
+  padding: 4px 14px;
+  font-size: 13px;
+}
+
+body[data-layout="fishtank"] #list .filter {
+  border: 1.5px solid var(--ft-edge);
+  border-radius: 999px;
+  background: var(--ft-glass-strong);
+}
+
+body[data-layout="fishtank"] #sessions {
+  gap: 16px;
+}
+
+body[data-layout="fishtank"][data-pane="view"] #sessions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+body[data-layout="fishtank"] #sessions > li {
+  min-width: 0;
+}
+
+body[data-layout="fishtank"] #sessions .card {
+  border: 1.5px solid var(--ft-edge);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 84%);
+  box-shadow: 0 4px 14px rgb(40 110 130 / 12%);
+  opacity: 1;
+}
+
+body[data-layout="fishtank"][data-pane="view"] #sessions .card {
+  background: rgb(255 255 255 / 84%);
+  border-color: var(--ft-edge);
+}
+
+body[data-layout="fishtank"] #sessions .card:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 8px 22px rgb(40 110 130 / 20%);
+}
+
+body[data-layout="fishtank"] #sessions .card[aria-current="true"] {
+  background: #fff1f5;
+  border-color: #f0a2bd;
+  box-shadow: inset 0 0 0 2px #f0a2bd, 0 6px 18px rgb(226 97 141 / 22%);
+}
+
+body[data-layout="fishtank"] #sessions .card .name {
+  font-weight: 800;
+  color: #173647;
+}
+
+body[data-layout="fishtank"] #sessions .card .meta,
+body[data-layout="fishtank"] #sessions .card .cwd,
+body[data-layout="fishtank"] #sessions .card .age {
+  color: #3f6274;
+}
+
+body[data-layout="fishtank"] #sessions .card.exited {
+  background: rgb(240 246 248 / 86%);
+}
+
+body[data-layout="fishtank"] #sessions .card.exited .name {
+  color: #3f6274;
+}
+
+body[data-layout="fishtank"] #sessions .card.exited .age {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #e6eef1;
+  color: #34576a;
+  font-weight: 700;
+}
+
+body[data-layout="fishtank"] #sessions .card.fading {
+  opacity: 0.55;
+}
+
+body[data-layout="fishtank"] .avatar {
+  border-radius: 50%;
+  background: hsl(var(--hue, 200) 80% 90%);
+  color: hsl(var(--hue, 200) 55% 30%);
+  box-shadow: inset 0 0 0 2px #ffffff, 0 2px 6px rgb(40 110 130 / 14%);
+}
+
+body[data-layout="fishtank"] .avatar .dot {
+  border-color: #ffffff;
+  background: #3bbf86;
+  box-shadow: none;
+}
+
+body[data-layout="fishtank"] .avatar .dot.exited {
+  background: #9db3bd;
+}
+
+body[data-layout="fishtank"] .empty {
+  border-radius: 26px;
+  background: var(--ft-glass-strong);
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="fishtank"] .perm,
+body[data-layout="fishtank"] .size-note {
+  background: rgb(251 254 255 / 90%);
+  border-bottom: 1.5px solid var(--line);
+  color: #173647;
+  backdrop-filter: none;
+}
+
+body[data-layout="fishtank"] .perm-chip {
+  border-radius: 999px;
+  background: #ffffff;
+  border-color: var(--ft-ring);
+}
+
+body[data-layout="fishtank"] .perm-label {
+  font-weight: 800;
+}
+
+body[data-layout="fishtank"] .perm-order,
+body[data-layout="fishtank"] .perm-note {
+  color: #3f6274;
+}
+
+body[data-layout="fishtank"] #viewTop,
+body[data-layout="fishtank"] #viewBottom {
+  background: rgb(251 254 255 / 90%);
+  border: 0;
+}
+
+body[data-layout="fishtank"] .dock {
+  background: rgb(251 254 255 / 88%);
+  border: 0;
+}
+
+body[data-layout="fishtank"] .keys,
+body[data-layout="fishtank"] #composer {
+  background: rgb(251 254 255 / 90%);
+  border: 0;
+  backdrop-filter: none;
+}
+
+body[data-layout="fishtank"] .keys {
+  gap: 6px;
+}
+
+body[data-layout="fishtank"] .keys button {
+  border-radius: 999px;
+  min-width: 40px;
+}
+
+body[data-layout="fishtank"] .keys button.held {
+  background: #ffe0ea;
+  border-color: #f0a2bd;
+  color: #9c2853;
+}
+
+body[data-layout="fishtank"] #compose {
+  border: 1.5px solid var(--ft-ring);
+  border-radius: 20px;
+  background: #ffffff;
+  color: #173647;
+}
+
+/* ---- the header: a frosted lid on the tank ---- */
+
+body[data-layout="fishtank"] #bar {
+  margin: 10px 18px 0;
+  border-radius: 999px;
+  border: 2px solid var(--ft-edge);
+  background: rgb(251 254 255 / 80%);
+  box-shadow: var(--ft-shadow);
+  backdrop-filter: blur(8px);
+  padding-inline: 10px;
+}
+
+body[data-layout="fishtank"] #title strong {
+  font-weight: 800;
+  color: #173647;
+}
+
+body[data-layout="fishtank"] #title strong::before {
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(#ffb48f, #ff8f6b);
+}
+
+body[data-layout="fishtank"] #subtitle .sub-name {
+  font-weight: 800;
+  color: #173647;
+}
+
+body[data-layout="fishtank"] #subtitle .sub-facts {
+  color: #3f6274;
+}
+
+body[data-layout="fishtank"] #bar button.icon {
+  border-radius: 50%;
+}
+
+body[data-layout="fishtank"] .nav {
+  background: rgb(234 247 249 / 80%);
+  border: 0;
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+body[data-layout="fishtank"] .nav-tab {
+  border-radius: 999px;
+  color: #3f6274;
+  font-weight: 700;
+}
+
+body[data-layout="fishtank"] .nav-tab:hover:not(:disabled) {
+  background: rgb(255 255 255 / 80%);
+  color: #173647;
+}
+
+body[data-layout="fishtank"] .nav-tab[aria-current="page"] {
+  background: #ffffff;
+  color: #9c2853;
+  box-shadow: 0 2px 8px rgb(40 110 130 / 16%);
+}
+
+body[data-layout="fishtank"] .nav-tab[aria-current="page"] .glyph {
+  color: #c23a69;
+}
+
+body[data-layout="fishtank"] #link {
+  border-radius: 999px;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="fishtank"] .win,
+body[data-layout="fishtank"] .dialog,
+body[data-layout="fishtank"] .palette-box,
+body[data-layout="fishtank"] .menu-list {
+  border: 2px solid var(--ft-edge);
+  border-radius: 24px;
+  background: rgb(251 254 255 / 96%);
+  color: #173647;
+  box-shadow: 0 20px 50px rgb(30 90 110 / 28%);
+}
+
+body[data-layout="fishtank"] .win-head {
+  background: #eaf7f9;
+  border-bottom: 1.5px solid var(--line);
+}
+
+body[data-layout="fishtank"] .palette-item[aria-selected="true"],
+body[data-layout="fishtank"] .menu-item:hover:not(:disabled) {
+  background: #ffe0ea;
+  color: #7d1f43;
+  border-radius: 14px;
+}
+
+body[data-layout="fishtank"] #toast {
+  border-radius: 999px;
+  background: #ffffff;
+  color: #173647;
+  border: 2px solid #8fd9ec;
+  box-shadow: var(--ft-shadow);
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="fishtank"] .studio-tab,
+body[data-layout="fishtank"] .toc-link {
+  border-radius: 999px;
+}
+
+body[data-layout="fishtank"] .studio-tab[aria-selected="true"],
+body[data-layout="fishtank"] .toc-link[aria-current="true"] {
+  background: #ffe0ea;
+  color: #9c2853;
+  border-color: #f0a2bd;
+}
+
+body[data-layout="fishtank"] .layout-card,
+body[data-layout="fishtank"] .theme-card {
+  border-radius: 22px;
+  border: 1.5px solid var(--ft-edge);
+  background: rgb(255 255 255 / 86%);
+}
+
+body[data-layout="fishtank"] .layout-card.active,
+body[data-layout="fishtank"] .theme-card[aria-checked="true"] {
+  box-shadow: inset 0 0 0 2px #e2618d;
+}
+
+body[data-layout="fishtank"] .layout-preview {
+  border-radius: 16px;
+}
+
+/* ---- the aquarium's and tide's widgets, in this look ---- */
+
+body[data-layout="fishtank"] .aqr-feed {
+  background: linear-gradient(#fff6e8, #ffe7c7);
+  border-color: #f2c27a;
+  color: #5c3a00;
+}
+
+body[data-layout="fishtank"] .tide-glass {
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 6px 14px rgb(40 110 130 / 10%);
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="fishtank"] main {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* A blur on the header would make it the box the fixed tab bar is
+   * placed in, pulling the tabs up into the header. */
+  body[data-layout="fishtank"] #bar {
+    margin: 6px 8px 0;
+    padding-inline: 6px;
+    backdrop-filter: none;
+    background: rgb(251 254 255 / 92%);
+  }
+
+  body[data-layout="fishtank"] .nav {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border-radius: 26px;
+    background: rgb(251 254 255 / 92%);
+    box-shadow: var(--ft-shadow);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="fishtank"] #view {
+    border-radius: 20px;
+  }
+
+  body[data-layout="fishtank"] #linkLabel {
+    display: none;
+  }
+
+  body[data-layout="fishtank"] .aqr-hint {
+    display: none;
+  }
+
+  /* The water shows through the key bar and the composer. */
+  body[data-layout="fishtank"] .keys,
+  body[data-layout="fishtank"] #composer {
+    background: rgb(251 254 255 / 55%);
+  }
+}
+
+/* The page's `#list > *` rule makes the rail's splitter as wide as the rail,
+ * on top of the cards; it is a 9px handle. */
+body[data-layout="fishtank"] #list > .splitter {
+  width: 9px;
+  margin: 0;
+}
+
+body[data-layout="fishtank"] #list .filter input {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="fishtank"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .tide-label, .layout-chip, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="fishtank"]:lang(zh) :is(.tide-label, .chip, #grade, .pill, .badge) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

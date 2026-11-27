@@ -1,0 +1,6 @@
+{
+  "name": "Flapboard",
+  "description": "A split-flap board with a row per session - name, agent, state, time - whose flaps clatter to the new letters when a value changes.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

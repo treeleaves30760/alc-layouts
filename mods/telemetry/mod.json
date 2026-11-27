@@ -1,0 +1,6 @@
+{
+  "name": "Telemetry",
+  "description": "A telemetry strip above the terminal: the token rate across today's hours, the fullest quota window as an arc, and the open session's viewers.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Retro 98",
+  "description": "A late-90s desktop: teal wallpaper, bevelled silver windows, a taskbar with a launcher and a clock, and Bug sweeper.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "retro98-skin",
+    "bugsweeper",
+    "clock"
+  ],
+  "theme": "retro98",
+  "density": "compact",
+  "layout": {
+    "slots": {
+      "bar": [
+        {
+          "widget": "retro98-skin/launcher",
+          "options": {}
+        },
+        {
+          "widget": "clock/clock",
+          "options": {
+            "seconds": false,
+            "hour12": "12"
+          }
+        }
+      ],
+      "list.top": [
+        {
+          "widget": "retro98-skin/list-title",
+          "options": {}
+        }
+      ],
+      "view.top": [
+        {
+          "widget": "retro98-skin/view-title",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"Lucida Console\", Monaco, \"Courier New\", monospace",
+    "lineHeight": 1.1,
+    "cursorStyle": "underline",
+    "cursorBlink": true
+  }
+}

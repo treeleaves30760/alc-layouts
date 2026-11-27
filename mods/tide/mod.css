@@ -1,0 +1,176 @@
+/* Tide: a rounded glass with water in it. Tokens, so it reads in any theme. */
+.tide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tide-glass {
+  position: relative;
+  height: 104px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(color-mix(in srgb, var(--surface) 70%, transparent), color-mix(in srgb, var(--accent-soft) 60%, transparent));
+  box-shadow: inset 0 0 0 2px var(--line-strong), inset 0 6px 14px rgb(0 0 0 / 6%);
+}
+
+.tide-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  background: linear-gradient(#8fd9ec, #58b9d6);
+  transition: height 1.2s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.tide-glass.low .tide-water {
+  background: linear-gradient(#ffc2b0, #f59a86);
+}
+
+.tide-glass.empty .tide-water {
+  background: repeating-linear-gradient(45deg, #cfe9ef 0 8px, #bfe0e8 8px 16px);
+}
+
+.tide-wave {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 12px;
+}
+
+.tide-wave path {
+  fill: #8fd9ec;
+}
+
+.tide-wave.back {
+  opacity: 0.5;
+  bottom: calc(100% + 2px);
+  animation: tide-roll 7s linear infinite reverse;
+}
+
+.tide-wave.front {
+  animation: tide-roll 4.5s linear infinite;
+}
+
+.tide-glass.low .tide-wave path {
+  fill: #ffc2b0;
+}
+
+.tide-glass.empty .tide-wave path {
+  fill: #cfe9ef;
+}
+
+@keyframes tide-roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide-wave.back,
+  .tide-wave.front {
+    animation: none;
+  }
+
+  .tide-water {
+    transition: none;
+  }
+}
+
+.tide-marks {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tide-marks i {
+  display: block;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.tide-read {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  width: fit-content;
+  max-width: calc(100% - 44px);
+}
+
+.tide-pct {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tide-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tide-others {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tide-others li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.tide-mini {
+  position: relative;
+  width: 14px;
+  height: 18px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+.tide-mini > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #58b9d6;
+}
+
+.tide-mini-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.tide-label:lang(zh) {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}

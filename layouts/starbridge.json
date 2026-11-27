@@ -1,0 +1,40 @@
+{
+  "name": "Starbridge",
+  "description": "A starship bridge console: chamfered cyan panels, amber alerts, a sweeping radar of every session and a telemetry strip over the terminal.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "starbridge-skin",
+    "radar",
+    "telemetry",
+    "clock"
+  ],
+  "theme": "starbridge",
+  "density": "compact",
+  "layout": {
+    "slots": {
+      "bar": [
+        { "widget": "starbridge-skin/status", "options": {} },
+        { "widget": "clock/clock", "options": { "seconds": true, "hour12": "24" } }
+      ],
+      "list.top": [
+        { "widget": "radar/scope", "options": {} }
+      ],
+      "view.top": [
+        { "widget": "telemetry/strip", "options": {} }
+      ],
+      "view.right": [
+        { "widget": "radar/scope", "options": {} }
+      ]
+    },
+    "sizes": { "right": 300 },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace",
+    "lineHeight": 1.15,
+    "cursorStyle": "bar",
+    "cursorBlink": true
+  }
+}

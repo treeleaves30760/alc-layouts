@@ -1,0 +1,87 @@
+/* Party member. Works in any theme from the page's tokens; the Pixel Quest
+ * skin moves the portrait into the avatar's place. */
+
+.pq-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.pq-portrait {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid var(--line-strong);
+}
+
+.pq-member.ended .pq-portrait {
+  filter: grayscale(1);
+}
+
+.pq-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.pq-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.pq-class {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pq-bar {
+  display: block;
+  height: 8px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.pq-bar-fill {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #2e9e3a 0 6px, #46c252 6px 8px);
+}
+
+.pq-member.ended .pq-bar-fill {
+  background: var(--muted);
+}
+
+.pq-status {
+  font: 700 10.5px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pq-status.working {
+  color: var(--ok);
+}
+
+.pq-status.ended {
+  color: var(--muted);
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.pq-line:lang(zh),
+.pq-status:lang(zh) {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}

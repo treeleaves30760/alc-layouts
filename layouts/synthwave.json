@@ -1,0 +1,47 @@
+{
+  "name": "Synthwave",
+  "description": "An 80s night drive: magenta and cyan neon outlines over a sunset, a mountain ridge and a perspective grid, chrome title type, and a cassette deck whose reels turn while your session works.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "synthwave-skin",
+    "synth-horizon",
+    "tape-deck"
+  ],
+  "theme": "synthwave",
+  "density": "comfortable",
+  "background": {
+    "kind": "mod",
+    "value": "synth-horizon/horizon",
+    "dim": 10,
+    "blur": 0,
+    "terminal": 100
+  },
+  "layout": {
+    "slots": {
+      "list.top": [
+        {
+          "widget": "synthwave-skin/list-title",
+          "options": {}
+        }
+      ],
+      "view.right": [
+        {
+          "widget": "tape-deck/deck",
+          "options": {}
+        }
+      ]
+    },
+    "sizes": {
+      "right": 300
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace",
+    "lineHeight": 1.2,
+    "cursorStyle": "bar",
+    "cursorBlink": true
+  }
+}

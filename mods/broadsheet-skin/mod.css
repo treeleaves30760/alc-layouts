@@ -1,0 +1,970 @@
+/* Broadsheet - a morning newspaper. Newsprint and ink, serif type, hairline
+ * column rules; the paper's grain and fold are CSS gradients. Every rule is
+ * scoped to the layout. */
+
+body[data-layout="broadsheet"] {
+  --bs-paper: #f6f1e5;
+  --bs-paper-2: #efe8d8;
+  --bs-ink: #16140f;
+  --bs-ink-2: #4b443a;
+  --bs-rule: #bdb29b;
+  --bs-red: #8e1b17;
+  --bs-mark: #f5e6a3;
+  --bs-head: "Bodoni 72", Didot, "Playfair Display", "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+  --bs-body: Georgia, "Iowan Old Style", "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+  --font: var(--bs-body);
+  --bs-grain: radial-gradient(rgb(60 45 20 / 7%) 0.6px, transparent 0.8px) 0 0 / 4px 4px,
+    radial-gradient(rgb(60 45 20 / 5%) 0.6px, transparent 0.8px) 2px 2px / 5px 5px;
+  background: var(--bs-grain), linear-gradient(90deg, transparent 49.6%, rgb(70 55 30 / 6%) 50%, transparent 50.4%), var(--bs-paper-2);
+  color: var(--bs-ink);
+  font: 15px/1.5 var(--bs-body);
+}
+
+body[data-layout="broadsheet"] :where(h1, h2, h3, .page-title, .panel-title, .section-title, .pane-title, .dialog-title) {
+  font-family: var(--bs-head);
+  color: var(--bs-ink);
+  letter-spacing: -0.005em;
+}
+
+/* ---- controls: ink on paper, square, small caps ---- */
+
+body[data-layout="broadsheet"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn, .menu > summary) {
+  border: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  box-shadow: none;
+  font-family: var(--bs-body);
+}
+
+body[data-layout="broadsheet"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):hover:not(:disabled) {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] .btn.accent,
+body[data-layout="broadsheet"] #send {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+  border-color: var(--bs-ink);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+body[data-layout="broadsheet"] .btn.accent:hover:not(:disabled),
+body[data-layout="broadsheet"] #send:hover:not(:disabled) {
+  background: var(--bs-red);
+  border-color: var(--bs-red);
+  color: #ffffff;
+}
+
+body[data-layout="broadsheet"] .btn.danger {
+  color: var(--bs-red);
+  border-color: var(--bs-red);
+}
+
+body[data-layout="broadsheet"] :focus-visible {
+  outline: 2px solid var(--bs-red);
+  outline-offset: 2px;
+}
+
+body[data-layout="broadsheet"] .text-input,
+body[data-layout="broadsheet"] select,
+body[data-layout="broadsheet"] textarea,
+body[data-layout="broadsheet"] input[type="text"],
+body[data-layout="broadsheet"] input[type="search"],
+body[data-layout="broadsheet"] input[type="number"] {
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background-color: #fffdf6;
+  color: var(--bs-ink);
+  box-shadow: none;
+  font-family: var(--bs-body);
+}
+
+body[data-layout="broadsheet"] ::selection {
+  background: var(--bs-mark);
+  color: var(--bs-ink);
+}
+
+/* Chips are printed tags: an ink outline and the tone as the ink colour. */
+body[data-layout="broadsheet"] .pill,
+body[data-layout="broadsheet"] .badge,
+body[data-layout="broadsheet"] .chip {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--bs-ink-2);
+  box-shadow: none;
+  font-family: var(--bs-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+body[data-layout="broadsheet"] .chip.ok,
+body[data-layout="broadsheet"] .pill.ok,
+body[data-layout="broadsheet"] .badge.ok {
+  color: #235a2a;
+}
+
+body[data-layout="broadsheet"] .chip.accent,
+body[data-layout="broadsheet"] .pill.accent {
+  color: var(--bs-paper);
+  background: var(--bs-ink);
+  border-color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .chip.warn,
+body[data-layout="broadsheet"] .chip.danger,
+body[data-layout="broadsheet"] .pill.danger {
+  color: var(--bs-red);
+  background: #fffaf2;
+}
+
+body[data-layout="broadsheet"] .pill.operator {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+  border-color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .switch-track {
+  border-radius: 0;
+  background: var(--bs-paper-2);
+  box-shadow: inset 0 0 0 1px var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .switch-track::after,
+body[data-layout="broadsheet"] .switch-track::before {
+  border-radius: 0;
+  background: var(--bs-ink);
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] .switch input:checked + .switch-track {
+  background: var(--bs-red);
+}
+
+body[data-layout="broadsheet"] .switch input:checked + .switch-track::after,
+body[data-layout="broadsheet"] .switch input:checked + .switch-track::before {
+  background: #ffffff;
+}
+
+body[data-layout="broadsheet"] .segmented {
+  border: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+}
+
+body[data-layout="broadsheet"] .segmented button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bs-ink-2);
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] .segmented button[aria-checked="true"],
+body[data-layout="broadsheet"] .segmented button[aria-pressed="true"] {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body[data-layout="broadsheet"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] ::-webkit-scrollbar-thumb {
+  background: var(--bs-rule);
+  border: 3px solid var(--bs-paper);
+}
+
+/* ---- pages: sheets of newsprint ---- */
+
+body[data-layout="broadsheet"] main {
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] #usage,
+body[data-layout="broadsheet"] #settings,
+body[data-layout="broadsheet"] #studio,
+body[data-layout="broadsheet"] #page,
+body[data-layout="broadsheet"][data-pane="list"] #list {
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] .page-head {
+  border-bottom: 3px double var(--bs-ink);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+body[data-layout="broadsheet"] .page-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+body[data-layout="broadsheet"] .page-sub,
+body[data-layout="broadsheet"] .save-state {
+  font-style: italic;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .panel,
+body[data-layout="broadsheet"] .studio-card,
+body[data-layout="broadsheet"] .settings-panel,
+body[data-layout="broadsheet"] .stat {
+  background: color-mix(in srgb, var(--bs-paper) 80%, transparent);
+  border: 0;
+  border-top: 2px solid var(--bs-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] .panel-title,
+body[data-layout="broadsheet"] .section-title,
+body[data-layout="broadsheet"] .pane-title {
+  font-weight: 800;
+}
+
+body[data-layout="broadsheet"] .muted,
+body[data-layout="broadsheet"] .note,
+body[data-layout="broadsheet"] .layout-desc,
+body[data-layout="broadsheet"] .layout-mods,
+body[data-layout="broadsheet"] .mod-line-desc,
+body[data-layout="broadsheet"] .mod-source {
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .mod-line {
+  border-color: var(--bs-rule);
+}
+
+body[data-layout="broadsheet"] table th {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  border-color: var(--bs-ink);
+}
+
+/* ---- the front page: sessions are the stories ---- */
+
+body[data-layout="broadsheet"] .list-head {
+  display: none;
+}
+
+body[data-layout="broadsheet"] #listTop {
+  gap: 10px;
+  margin-top: 0;
+}
+
+body[data-layout="broadsheet"] #listTop .widget,
+body[data-layout="broadsheet"] #viewTop .widget {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] #list .filter {
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bs-ink-2);
+  font-style: italic;
+}
+
+body[data-layout="broadsheet"] #list .filter input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+}
+
+body[data-layout="broadsheet"] #list .filter:focus-within {
+  border-bottom: 2px solid var(--bs-red);
+}
+
+body[data-layout="broadsheet"] #sessions {
+  gap: 0;
+}
+
+body[data-layout="broadsheet"] #sessions > li {
+  border-bottom: 1px solid var(--bs-rule);
+}
+
+body[data-layout="broadsheet"] #sessions .card .card-main {
+  min-width: 0;
+}
+
+body[data-layout="broadsheet"][data-pane="view"] #sessions .card .meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-layout="broadsheet"] #sessions .card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 12px 4px 14px;
+  gap: 12px;
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #sessions .card:hover:not(:disabled) {
+  background: rgb(255 253 246 / 70%);
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] #sessions .card:hover:not(:disabled) .name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* The open story: marked with a highlighter and a red rule. */
+body[data-layout="broadsheet"] #sessions .card[aria-current="true"] {
+  background: var(--bs-mark);
+  box-shadow: inset 3px 0 0 var(--bs-red);
+}
+
+body[data-layout="broadsheet"] #sessions .card:focus-visible {
+  outline: 2px solid var(--bs-red);
+  outline-offset: -2px;
+}
+
+/* The agent's monogram is the story's drop cap. */
+body[data-layout="broadsheet"] #sessions .avatar {
+  width: 40px;
+  height: 46px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-right: 1px solid var(--bs-rule);
+  color: var(--bs-ink);
+  font: 700 34px/1 var(--bs-head);
+  text-transform: uppercase;
+  place-items: start center;
+}
+
+body[data-layout="broadsheet"] #sessions .avatar > span:first-child {
+  display: block;
+  width: 1ch;
+  overflow: hidden;
+}
+
+body[data-layout="broadsheet"] #sessions .avatar .dot {
+  border-radius: 50%;
+  border-color: var(--bs-paper);
+  background: #235a2a;
+}
+
+body[data-layout="broadsheet"] #sessions .avatar .dot.exited {
+  background: var(--bs-rule);
+}
+
+body[data-layout="broadsheet"] #sessions .card .name {
+  font: 800 21px/1.12 var(--bs-head);
+  color: var(--bs-ink);
+  white-space: normal;
+}
+
+body[data-layout="broadsheet"] #sessions .card .meta {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] #sessions .card .meta::before {
+  content: "By ";
+}
+
+body[data-layout="broadsheet"]:lang(zh-TW) #sessions .card .meta::before {
+  content: "撰稿：";
+}
+
+body[data-layout="broadsheet"] #sessions .card .cwd {
+  font-family: var(--bs-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] #sessions .card .age {
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .card.exited {
+  opacity: 1;
+}
+
+body[data-layout="broadsheet"] .card.exited .name {
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .card.exited .age {
+  color: var(--bs-red);
+}
+
+/* Wide: three ruled columns; the first story is the lead across the top. */
+@media (min-width: 900px) {
+  body[data-layout="broadsheet"][data-pane="list"] #list > * {
+    max-width: 1180px;
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions {
+    display: block;
+    columns: 3 260px;
+    column-gap: 36px;
+    column-rule: 1px solid var(--bs-rule);
+    border-top: 1px solid var(--bs-ink);
+    padding-top: 4px;
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions > li {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--bs-rule);
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions > li:first-child {
+    column-span: all;
+    border-bottom: 3px double var(--bs-ink);
+    margin-bottom: 6px;
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions > li:first-child .name {
+    font-size: 36px;
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions > li:first-child .avatar {
+    width: 64px;
+    height: 70px;
+    font-size: 58px;
+  }
+
+  body[data-layout="broadsheet"][data-pane="list"] #sessions > li:first-child .meta {
+    font-size: 16px;
+  }
+}
+
+/* Beside a terminal: the rail is a single news column with the nameplate. */
+body[data-layout="broadsheet"][data-pane="view"] #list {
+  background: var(--bs-grain), var(--bs-paper);
+  border-right: 1px solid var(--bs-ink);
+  box-shadow: 4px 0 0 -3px var(--bs-ink);
+}
+
+body[data-layout="broadsheet"][data-pane="view"] #list > .slot-list:not(:empty) {
+  display: flex;
+}
+
+body[data-layout="broadsheet"][data-pane="view"] #sessions > li {
+  border-bottom: 1px solid var(--bs-rule);
+}
+
+body[data-layout="broadsheet"][data-pane="view"] #sessions .card .name {
+  font-size: 18px;
+}
+
+body[data-layout="broadsheet"] .empty {
+  border: 1px solid var(--bs-ink);
+  background: var(--bs-paper);
+}
+
+/* The masthead and ticker, inked for this paper. */
+body[data-layout="broadsheet"] .mh-name {
+  font-family: var(--bs-head);
+}
+
+body[data-layout="broadsheet"] .tk {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] .tk-label {
+  background: var(--bs-red);
+  color: #ffffff;
+  font-family: var(--bs-body);
+}
+
+/* ---- the story over the terminal (the skin's widget) ---- */
+
+body[data-layout="broadsheet"] #viewTop {
+  background: var(--bs-paper);
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .bs-story {
+  padding: 8px 14px 8px;
+}
+
+body[data-layout="broadsheet"] .bs-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 700 12px/1.2 var(--bs-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--bs-red);
+  white-space: nowrap;
+}
+
+body[data-layout="broadsheet"] .bs-kicker > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+body[data-layout="broadsheet"] .bs-back {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--bs-ink);
+  padding: 2px 0;
+  min-height: 0;
+  font: italic 13px/1.2 var(--bs-body);
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body[data-layout="broadsheet"] .bs-back:hover:not(:disabled) {
+  background: transparent;
+  color: var(--bs-red);
+}
+
+body[data-layout="broadsheet"] .bs-headline {
+  margin: 2px 0 2px;
+  font: 800 30px/1.05 var(--bs-head);
+  color: var(--bs-ink);
+  overflow-wrap: anywhere;
+}
+
+body[data-layout="broadsheet"] .bs-byline {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font: italic 13px/1.3 var(--bs-body);
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .bs-dateline {
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--bs-ink);
+}
+
+/* ---- the coding view: the terminal as a printed column ---- */
+
+body[data-layout="broadsheet"] #view {
+  background: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] .perm,
+body[data-layout="broadsheet"] .size-note {
+  background: var(--bs-paper-2);
+  border: 0;
+  border-bottom: 1px solid var(--bs-rule);
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .perm-label {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .perm-chip {
+  border: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: #fffdf6;
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .perm-order,
+body[data-layout="broadsheet"] .perm-note {
+  color: var(--bs-ink-2);
+  font-style: italic;
+}
+
+body[data-layout="broadsheet"] .perm-flag {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: #fffaf2;
+  color: var(--bs-red);
+}
+
+body[data-layout="broadsheet"] #stage {
+  background: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] #terminal {
+  background: #fbf8f0;
+  padding: 8px 12px;
+  box-shadow: inset 0 0 0 1px var(--bs-rule);
+  margin: 8px 10px;
+}
+
+body[data-layout="broadsheet"] .dock {
+  background: var(--bs-paper);
+  border-color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .keys {
+  background: var(--bs-paper);
+  border: 0;
+  border-top: 1px solid var(--bs-rule);
+  gap: 6px;
+}
+
+body[data-layout="broadsheet"] .keys button {
+  border-radius: 0;
+  font-family: var(--bs-body);
+  font-size: 13px;
+}
+
+body[data-layout="broadsheet"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] #composer {
+  background: var(--bs-paper);
+  border: 0;
+  border-top: 1px solid var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #compose {
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: #fffdf6;
+  color: var(--bs-ink);
+  font-family: var(--bs-body);
+  font-style: italic;
+}
+
+/* ---- the header: the paper's folio line ---- */
+
+body[data-layout="broadsheet"] #bar {
+  background: var(--bs-paper);
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+  box-shadow: 0 3px 0 -1px var(--bs-paper), 0 4px 0 -1px var(--bs-ink);
+  backdrop-filter: none;
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #bar button.icon {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #bar button.icon:hover:not(:disabled) {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] #title strong {
+  font: 800 22px/1 var(--bs-head);
+  letter-spacing: -0.01em;
+}
+
+body[data-layout="broadsheet"] #title strong::before {
+  content: "\00B6";
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  color: var(--bs-red);
+  font: 700 22px/1 var(--bs-head);
+}
+
+body[data-layout="broadsheet"] #subtitle::before {
+  content: "\2014";
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] #subtitle .sub-name {
+  font: italic 700 16px/1.2 var(--bs-head);
+  color: var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #subtitle .sub-facts {
+  font-family: var(--bs-body);
+  font-style: italic;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] .nav {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+}
+
+body[data-layout="broadsheet"] .nav-tab {
+  border: 0;
+  border-left: 1px solid var(--bs-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bs-ink-2);
+  box-shadow: none;
+  font: 700 14px/1 var(--bs-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  padding: 0 14px;
+}
+
+body[data-layout="broadsheet"] .nav-tab:first-child {
+  border-left: 0;
+}
+
+body[data-layout="broadsheet"] .nav-tab .glyph {
+  display: none;
+}
+
+body[data-layout="broadsheet"] .nav-tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--bs-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+body[data-layout="broadsheet"] .nav-tab[aria-current="page"] {
+  background: transparent;
+  color: var(--bs-ink);
+  box-shadow: inset 0 -3px 0 var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] #link {
+  border-radius: 0;
+  font-style: italic;
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] button.palette-toggle {
+  border: 1px solid var(--bs-ink);
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] .kbd {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--bs-rule);
+  color: var(--bs-ink-2);
+}
+
+body[data-layout="broadsheet"] #files {
+  background: var(--bs-paper);
+  border-color: var(--bs-ink);
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts: clippings ---- */
+
+body[data-layout="broadsheet"] .win,
+body[data-layout="broadsheet"] .dialog,
+body[data-layout="broadsheet"] .palette-box,
+body[data-layout="broadsheet"] .menu-list {
+  border: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  box-shadow: 6px 6px 0 rgb(22 20 15 / 18%);
+}
+
+body[data-layout="broadsheet"] .win-head {
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  border: 0;
+  border-bottom: 3px double var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .win-title {
+  font: 800 16px/1.2 var(--bs-head);
+}
+
+body[data-layout="broadsheet"] .win-close {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] .win-body {
+  background: var(--bs-paper);
+}
+
+body[data-layout="broadsheet"] .dialog::backdrop {
+  background: rgb(40 32 18 / 35%);
+}
+
+body[data-layout="broadsheet"] .palette-item {
+  border-radius: 0;
+}
+
+body[data-layout="broadsheet"] .palette-item[aria-selected="true"],
+body[data-layout="broadsheet"] .menu-item:hover:not(:disabled),
+body[data-layout="broadsheet"] .menu-item:focus-visible {
+  background: var(--bs-mark);
+  color: var(--bs-ink);
+  box-shadow: inset 3px 0 0 var(--bs-red);
+}
+
+body[data-layout="broadsheet"] .menu-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body[data-layout="broadsheet"] #toast {
+  border-radius: 0;
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+  border: 0;
+  box-shadow: 4px 4px 0 rgb(22 20 15 / 20%);
+  font-style: italic;
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="broadsheet"] .studio-tabs,
+body[data-layout="broadsheet"] .settings-toc {
+  border: 0;
+  border-bottom: 1px solid var(--bs-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+}
+
+body[data-layout="broadsheet"] .studio-tab,
+body[data-layout="broadsheet"] .toc-link {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bs-ink-2);
+  box-shadow: none;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+body[data-layout="broadsheet"] .studio-tab[aria-selected="true"],
+body[data-layout="broadsheet"] .toc-link[aria-current="true"] {
+  background: transparent;
+  color: var(--bs-ink);
+  box-shadow: inset 0 -3px 0 var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .layout-card,
+body[data-layout="broadsheet"] .theme-card {
+  border: 1px solid var(--bs-rule);
+  border-radius: 0;
+  background: var(--bs-paper);
+  box-shadow: none;
+}
+
+body[data-layout="broadsheet"] .layout-card.active,
+body[data-layout="broadsheet"] .theme-card[aria-checked="true"] {
+  border: 1px solid var(--bs-ink);
+  box-shadow: 4px 4px 0 var(--bs-ink);
+}
+
+body[data-layout="broadsheet"] .layout-preview {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bs-rule);
+  filter: grayscale(0.4) sepia(0.15);
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="broadsheet"] .nav {
+    background: var(--bs-paper);
+    border-top: 1px solid var(--bs-ink);
+    box-shadow: 0 -4px 0 -1px var(--bs-paper), 0 -5px 0 -1px var(--bs-ink);
+    backdrop-filter: none;
+  }
+
+  body[data-layout="broadsheet"] .nav-tab {
+    border-left: 0;
+    padding: 10px 2px;
+    font-size: 13px;
+  }
+
+  body[data-layout="broadsheet"] .nav-tab[aria-current="page"] {
+    box-shadow: inset 0 3px 0 var(--bs-ink);
+  }
+
+  body[data-layout="broadsheet"] #subtitle .sub-facts {
+    display: none;
+  }
+
+  body[data-layout="broadsheet"] .bs-headline {
+    font-size: 22px;
+  }
+
+  body[data-layout="broadsheet"] .bs-story {
+    padding: 6px 10px;
+  }
+
+  body[data-layout="broadsheet"] #terminal {
+    margin: 4px;
+    padding: 4px 6px;
+  }
+}
+
+/* A row never grows past the rail: long chips and names wrap or clip. */
+body[data-layout="broadsheet"][data-pane="view"] #sessions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body[data-layout="broadsheet"] #sessions .chips {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="broadsheet"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .mh-line, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="broadsheet"]:lang(zh) :is(.nav-label, .tk-label, .mh-line, .chip, #grade, .perm-label, #send, .toc-link, .studio-tab, .btn, .pill, .badge) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}
+
+/* Small caps shrink CJK too: off for every label that uses them. */
+body[data-layout="broadsheet"]:lang(zh) :is(.btn, #send, .chip, .pill, #grade, .badge, table th, .cwd, .bs-kicker, .bs-dateline, .perm-label, .nav-tab, .nav-label, .toc-link) {
+  font-variant-caps: normal;
+}

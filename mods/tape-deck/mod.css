@@ -1,0 +1,268 @@
+/* Tape deck: neon on a dark cassette; tokens for the chrome around it. */
+.td {
+  --td-cyan: #2de2e6;
+  --td-pink: #ff4fae;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 6px;
+  color: var(--text);
+}
+
+.td-shell {
+  position: relative;
+}
+
+.td-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgb(45 226 230 / 45%));
+}
+
+.td-body {
+  fill: #160a30;
+  stroke: var(--td-cyan);
+  stroke-width: 2;
+}
+
+.td-screw {
+  fill: #3a2a66;
+  stroke: #8f7fc7;
+}
+
+.td-label {
+  fill: #fdf6ff;
+}
+
+.td-window {
+  fill: #0b0420;
+  stroke: #3d2c63;
+  stroke-width: 2;
+}
+
+.td-wound {
+  fill: #3a1d1d;
+  stroke: #5b2e2e;
+}
+
+.td-hub {
+  fill: #f3e6ff;
+}
+
+.td-spoke {
+  stroke: #160a30;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.td-axle {
+  fill: #160a30;
+}
+
+.td-bridge {
+  fill: #221245;
+  stroke: #4b2a86;
+  stroke-width: 2;
+}
+
+.td-hole {
+  fill: #0b0420;
+}
+
+.td-reel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: td-spin 1.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.td.playing .td-reel {
+  animation-play-state: running;
+}
+
+@keyframes td-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* The label text sits over the white strip: 28..232 x 20..50 of 260x164. */
+.td-face {
+  position: absolute;
+  left: 11.5%;
+  right: 11.5%;
+  top: 12.5%;
+  height: 18.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6px;
+  color: #1a0024;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.td-title {
+  font: italic 800 15px/1.1 "Avenir Next Condensed", "Futura", "Trebuchet MS", "Noto Sans TC", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.td-side {
+  font: 600 9.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #5a2a6e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+.td-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 700 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+
+.td-state {
+  color: var(--muted);
+}
+
+.td.playing .td-state {
+  color: var(--td-cyan);
+  text-shadow: 0 0 6px rgb(45 226 230 / 70%);
+}
+
+.td-counter {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #05010f;
+  color: #ffd166;
+  border: 1px solid #4b2a86;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+.td-vu {
+  display: grid;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: #05010f;
+  border: 1px solid #4b2a86;
+}
+
+.td-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.td-ch {
+  width: 1ch;
+  font: 700 10px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #cdb8f2;
+}
+
+.td-segs {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 2px;
+}
+
+.td-seg {
+  height: 8px;
+  border-radius: 1px;
+  background: #1e1640;
+}
+
+.td-seg.on {
+  background: var(--td-cyan);
+  box-shadow: 0 0 5px rgb(45 226 230 / 70%);
+}
+
+.td-seg.warm.on {
+  background: #ffd166;
+  box-shadow: 0 0 5px rgb(255 209 102 / 70%);
+}
+
+.td-seg.hot.on {
+  background: var(--td-pink);
+  box-shadow: 0 0 5px rgb(255 79 174 / 80%);
+}
+
+.td-transport {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.td .td-btn {
+  min-height: 34px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.td-none {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-reel,
+  .td.playing .td-reel {
+    animation: none;
+  }
+}
+
+/* Wider than a dock (a phone's stacked dock, a big window): the cassette on
+ * the left, the readout, meter and transport beside it. */
+.td-c {
+  container-type: inline-size;
+}
+
+@container (min-width: 330px) {
+  .td {
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: start;
+  }
+
+  .td-shell {
+    grid-row: 1 / span 3;
+  }
+
+  .td-face {
+    padding: 0 4px;
+  }
+
+  .td-title {
+    font-size: 12px;
+  }
+
+  .td-side {
+    font-size: 8px;
+  }
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.td-side:lang(zh) {
+  font-size: 12px;
+  letter-spacing: normal;
+}
+
+.td-readout:lang(zh),
+.td-counter:lang(zh) {
+  letter-spacing: normal;
+}

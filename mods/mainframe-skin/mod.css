@@ -1,0 +1,1050 @@
+/* Mainframe - a monochrome phosphor console. Everything is monospace and in
+ * capitals, frames are double rules drawn by CSS borders, and the scanlines
+ * live in the backgrounds of the chrome (never over text, never over the
+ * terminal). Every rule is scoped to the layout. */
+
+body[data-layout="mainframe"] {
+  --mf-p: #8dffaa;
+  --mf-hi: #d2ffde;
+  --mf-dim: #52c977;
+  --mf-rule: #2f9a57;
+  --mf-faint: #134a27;
+  --mf-bg: #010804;
+  --mf-panel: #03140a;
+  --mf-ink: #011006;
+  --mf-hot: #ffa184;
+  --mf-glow: 0 0 5px rgb(110 255 150 / 55%);
+  --mf-scan: repeating-linear-gradient(0deg, transparent 0 2px, rgb(0 0 0 / 30%) 2px 3px);
+  --font: "JetBrains Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans Mono CJK TC", monospace;
+  --mono: var(--font);
+  color: var(--mf-p);
+  font: 13px/1.45 var(--font);
+  letter-spacing: 0.02em;
+}
+
+body[data-layout="mainframe"] :where(h1, h2, h3, .page-title, .panel-title, .section-title, .pane-title, .nav-tab, .btn, button, label, th, .stat-label, .studio-tab, .toc-link, .layout-name, .perm-label) {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body[data-layout="mainframe"] :where(h1, h2, .page-title) {
+  text-shadow: var(--mf-glow);
+}
+
+/* ---- controls: bracketed, square, inverse when pressed ---- */
+
+body[data-layout="mainframe"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn, .menu > summary) {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: var(--mf-panel);
+  color: var(--mf-p);
+  box-shadow: none;
+  font-family: var(--font);
+}
+
+body[data-layout="mainframe"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):hover:not(:disabled) {
+  background: var(--mf-faint);
+  color: var(--mf-hi);
+  border-color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):active:not(:disabled),
+body[data-layout="mainframe"] .btn[aria-pressed="true"],
+body[data-layout="mainframe"] .btn.accent {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  border-color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .btn.accent:hover:not(:disabled) {
+  background: var(--mf-hi);
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] .btn.danger {
+  color: var(--mf-hot);
+  border-color: var(--mf-hot);
+}
+
+body[data-layout="mainframe"] button:disabled {
+  color: var(--mf-rule);
+  border-style: dashed;
+}
+
+body[data-layout="mainframe"] :focus-visible {
+  outline: 2px solid var(--mf-hi);
+  outline-offset: 2px;
+  box-shadow: var(--mf-glow);
+}
+
+body[data-layout="mainframe"] .text-input,
+body[data-layout="mainframe"] select,
+body[data-layout="mainframe"] textarea,
+body[data-layout="mainframe"] input[type="text"],
+body[data-layout="mainframe"] input[type="search"],
+body[data-layout="mainframe"] input[type="number"] {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background-color: var(--mf-bg);
+  color: var(--mf-p);
+  box-shadow: none;
+  font-family: var(--font);
+  caret-color: var(--mf-hi);
+}
+
+body[data-layout="mainframe"] ::placeholder {
+  color: var(--mf-dim);
+  text-transform: uppercase;
+}
+
+body[data-layout="mainframe"] ::selection {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+}
+
+/* Every chip, pill and badge is an outlined tag in the colour of its text, so
+ * it reads on the dark panel and inverted on the selected card alike. */
+body[data-layout="mainframe"] .pill,
+body[data-layout="mainframe"] .badge,
+body[data-layout="mainframe"] .chip {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--mf-p);
+  box-shadow: none;
+  font-family: var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+body[data-layout="mainframe"] .chip.ok,
+body[data-layout="mainframe"] .pill.ok,
+body[data-layout="mainframe"] .badge.ok {
+  color: var(--mf-hi);
+}
+
+body[data-layout="mainframe"] .chip.accent,
+body[data-layout="mainframe"] .pill.accent {
+  color: var(--mf-ink);
+  background: var(--mf-p);
+  border-color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .chip.warn,
+body[data-layout="mainframe"] .chip.danger,
+body[data-layout="mainframe"] .pill.danger {
+  color: var(--mf-hot);
+  border-style: double;
+  border-width: 3px;
+  padding-block: 0;
+}
+
+body[data-layout="mainframe"] .pill.operator {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  border-color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .switch-track {
+  border-radius: 0;
+  background: var(--mf-bg);
+  box-shadow: inset 0 0 0 1px var(--mf-rule);
+}
+
+body[data-layout="mainframe"] .switch-track::after,
+body[data-layout="mainframe"] .switch-track::before {
+  border-radius: 0;
+  background: var(--mf-dim);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .switch input:checked + .switch-track {
+  background: var(--mf-faint);
+  box-shadow: inset 0 0 0 1px var(--mf-p);
+}
+
+body[data-layout="mainframe"] .switch input:checked + .switch-track::after,
+body[data-layout="mainframe"] .switch input:checked + .switch-track::before {
+  background: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .segmented {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+}
+
+body[data-layout="mainframe"] .segmented button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mf-dim);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .segmented button[aria-checked="true"],
+body[data-layout="mainframe"] .segmented button[aria-pressed="true"] {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+body[data-layout="mainframe"] ::-webkit-scrollbar-track {
+  background: var(--mf-bg);
+  border-left: 1px solid var(--mf-faint);
+}
+
+body[data-layout="mainframe"] ::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(0deg, var(--mf-rule) 0 2px, transparent 2px 4px);
+  border: 1px solid var(--mf-rule);
+}
+
+/* ---- frames: double rules, scanlines in the fill ---- */
+
+body[data-layout="mainframe"] main {
+  padding: 10px;
+  gap: 10px;
+  background: transparent;
+}
+
+body[data-layout="mainframe"] #list,
+body[data-layout="mainframe"] #view,
+body[data-layout="mainframe"] #files,
+body[data-layout="mainframe"] #usage,
+body[data-layout="mainframe"] #settings,
+body[data-layout="mainframe"] #studio,
+body[data-layout="mainframe"] #page {
+  border: 3px double var(--mf-rule);
+  background: var(--mf-scan), color-mix(in srgb, var(--mf-panel) 94%, transparent);
+  box-shadow: 0 0 14px rgb(60 255 120 / 12%), inset 0 0 30px rgb(60 255 120 / 6%);
+}
+
+body[data-layout="mainframe"] .page-head {
+  border-bottom: 1px solid var(--mf-rule);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+body[data-layout="mainframe"] .page-title {
+  color: var(--mf-hi);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+body[data-layout="mainframe"] .page-title::before {
+  content: "> ";
+  color: var(--mf-dim);
+}
+
+body[data-layout="mainframe"] .page-sub,
+body[data-layout="mainframe"] .save-state {
+  color: var(--mf-dim);
+}
+
+body[data-layout="mainframe"] .panel,
+body[data-layout="mainframe"] .studio-card,
+body[data-layout="mainframe"] .settings-panel,
+body[data-layout="mainframe"] .stat {
+  background: color-mix(in srgb, var(--mf-bg) 70%, transparent);
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .panel-title,
+body[data-layout="mainframe"] .section-title,
+body[data-layout="mainframe"] .pane-title {
+  color: var(--mf-hi);
+}
+
+body[data-layout="mainframe"] .muted,
+body[data-layout="mainframe"] .note,
+body[data-layout="mainframe"] .layout-desc,
+body[data-layout="mainframe"] .layout-mods,
+body[data-layout="mainframe"] .mod-line-desc,
+body[data-layout="mainframe"] .mod-source {
+  color: var(--mf-dim);
+}
+
+body[data-layout="mainframe"] .mod-line {
+  border-color: var(--mf-faint);
+}
+
+body[data-layout="mainframe"] table th {
+  color: var(--mf-hi);
+  border-color: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] table td {
+  border-color: var(--mf-faint);
+}
+
+/* ---- the session list: a framed console of rows ---- */
+
+body[data-layout="mainframe"] .list-head {
+  display: none;
+}
+
+body[data-layout="mainframe"][data-pane="list"] #list {
+  flex: 0 1 980px;
+  margin-inline: auto;
+  align-self: flex-start;
+  max-height: 100%;
+}
+
+body[data-layout="mainframe"] #list > * {
+  max-width: none;
+}
+
+/* Beside a terminal the rail keeps its frame heading and the monitor. */
+body[data-layout="mainframe"][data-pane="view"] #list > .slot-list:not(:empty) {
+  display: flex;
+}
+
+body[data-layout="mainframe"][data-pane="view"] #list {
+  background: var(--mf-scan), color-mix(in srgb, var(--mf-panel) 84%, transparent);
+}
+
+body[data-layout="mainframe"] #listTop,
+body[data-layout="mainframe"] #viewTop {
+  padding: 0;
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+
+body[data-layout="mainframe"] #listTop .widget,
+body[data-layout="mainframe"] #viewTop .widget,
+body[data-layout="mainframe"] #listBottom .widget {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] #list .filter {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: var(--mf-bg);
+  box-shadow: none;
+  color: var(--mf-dim);
+}
+
+body[data-layout="mainframe"] #list .filter input {
+  border: 0;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] #list .filter:focus-within {
+  border-color: var(--mf-hi);
+  box-shadow: var(--mf-glow);
+}
+
+body[data-layout="mainframe"] #sessions {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--mf-faint);
+}
+
+body[data-layout="mainframe"] #sessions .card {
+  border: 0;
+  border-bottom: 1px solid var(--mf-faint);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 10px 8px 26px;
+  position: relative;
+  color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] #sessions .card::before {
+  content: "\25B8";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  color: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] #sessions .card:hover:not(:disabled) {
+  background: var(--mf-faint);
+  box-shadow: none;
+}
+
+/* The open session: inverse video. */
+body[data-layout="mainframe"] #sessions .card[aria-current="true"] {
+  background: var(--mf-p);
+  box-shadow: 0 0 12px rgb(110 255 150 / 35%);
+}
+
+body[data-layout="mainframe"] #sessions .card[aria-current="true"]::before {
+  content: "\25B6";
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] #sessions .card[aria-current="true"] :is(.name, .meta, .cwd, .age, .chip, .chip.ok, .chip.warn, .chip.danger, .card-slot, .card-slot *) {
+  color: var(--mf-ink);
+  text-shadow: none;
+}
+
+body[data-layout="mainframe"] #sessions .card[aria-current="true"] .chip.accent {
+  background: var(--mf-ink);
+  color: var(--mf-p);
+  border-color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] #sessions .card[aria-current="true"] .avatar {
+  border-color: var(--mf-ink);
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] #sessions .card[aria-current="true"] .dot {
+  background: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] #sessions .card:focus-visible {
+  outline: 2px solid var(--mf-hi);
+  outline-offset: -2px;
+}
+
+body[data-layout="mainframe"] #sessions .card .name {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mf-hi);
+}
+
+body[data-layout="mainframe"] #sessions .card .meta,
+body[data-layout="mainframe"] #sessions .card .cwd,
+body[data-layout="mainframe"] #sessions .card .age {
+  color: var(--mf-dim);
+  font-family: var(--font);
+}
+
+body[data-layout="mainframe"] #sessions .card .meta {
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-layout="mainframe"] #sessions .card .card-main {
+  min-width: 0;
+}
+
+body[data-layout="mainframe"] .card.exited {
+  opacity: 0.85;
+}
+
+body[data-layout="mainframe"] .card.exited .name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+body[data-layout="mainframe"] #sessions .avatar {
+  border-radius: 0;
+  border: 1px solid var(--mf-rule);
+  background: transparent;
+  color: var(--mf-p);
+  box-shadow: none;
+  text-transform: uppercase;
+  font-family: var(--font);
+}
+
+body[data-layout="mainframe"] .avatar .dot {
+  border-radius: 0;
+  background: var(--mf-p);
+  border-color: var(--mf-bg);
+}
+
+body[data-layout="mainframe"] .avatar .dot.exited {
+  background: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] .empty {
+  border: 1px dashed var(--mf-rule);
+  background: transparent;
+}
+
+/* ---- frame headings (the skin's widgets) ---- */
+
+body[data-layout="mainframe"] .mf-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 26px;
+  padding: 2px 4px 4px;
+  white-space: nowrap;
+  color: var(--mf-rule);
+  font-size: 13px;
+}
+
+body[data-layout="mainframe"] .mf-label {
+  padding: 0 6px;
+  color: var(--mf-hi);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: var(--mf-glow);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+body[data-layout="mainframe"] .mf-cap {
+  flex: 0 0 auto;
+}
+
+body[data-layout="mainframe"] .mf-rule {
+  flex: 1 1 20px;
+  min-width: 12px;
+  height: 5px;
+  border-top: 1px solid var(--mf-rule);
+  border-bottom: 1px solid var(--mf-rule);
+  margin: 0 6px;
+}
+
+body[data-layout="mainframe"] .mf-extra {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mf-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-right: 6px;
+}
+
+body[data-layout="mainframe"] .mf-back {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="mainframe"] #view {
+  padding: 4px;
+}
+
+body[data-layout="mainframe"] .perm,
+body[data-layout="mainframe"] .size-note {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--mf-faint);
+  color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .perm-chip {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: var(--mf-bg);
+  color: var(--mf-p);
+  text-transform: uppercase;
+}
+
+body[data-layout="mainframe"] .perm-label,
+body[data-layout="mainframe"] .perm-order,
+body[data-layout="mainframe"] .perm-note {
+  color: var(--mf-dim);
+}
+
+body[data-layout="mainframe"] .perm-flag {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--mf-hot);
+  text-transform: uppercase;
+}
+
+body[data-layout="mainframe"] #stage {
+  background: transparent;
+}
+
+body[data-layout="mainframe"] #terminal {
+  background: var(--mf-bg);
+  border: 1px solid var(--mf-faint);
+  padding: 4px 6px;
+}
+
+/* A soft phosphor bloom on the terminal's own glyphs; light enough that the
+ * strokes stay sharp. */
+body[data-layout="mainframe"] #terminal .xterm-rows {
+  text-shadow: 0 0 3px rgb(110 255 150 / 35%);
+}
+
+body[data-layout="mainframe"] .dock {
+  background: var(--mf-scan), var(--mf-panel);
+  border-color: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] .keys {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--mf-faint);
+  gap: 4px;
+}
+
+body[data-layout="mainframe"] .keys button {
+  border-radius: 0;
+  min-width: 38px;
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+body[data-layout="mainframe"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] #composer {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--mf-faint);
+  gap: 6px;
+}
+
+body[data-layout="mainframe"] #compose {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: var(--mf-bg);
+  color: var(--mf-p);
+  font-family: var(--font);
+}
+
+body[data-layout="mainframe"] #send {
+  border-radius: 0;
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  border: 1px solid var(--mf-p);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+body[data-layout="mainframe"] #files .tree,
+body[data-layout="mainframe"] #files .viewer {
+  border-color: var(--mf-faint);
+}
+
+/* ---- the header: a status line ---- */
+
+body[data-layout="mainframe"] #bar {
+  background: var(--mf-scan), var(--mf-panel);
+  border: 0;
+  border-bottom: 3px double var(--mf-rule);
+  backdrop-filter: none;
+  color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] #bar button.icon {
+  border-radius: 0;
+  color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] #title strong {
+  font-family: var(--font);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mf-hi);
+  text-shadow: var(--mf-glow);
+}
+
+body[data-layout="mainframe"] #title strong::before {
+  content: "\2588";
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  color: var(--mf-p);
+  font: 700 15px/1 var(--font);
+  animation: mainframe-blink 1.1s steps(1) infinite;
+}
+
+body[data-layout="mainframe"] #title strong::after {
+  content: "/OS";
+  color: var(--mf-dim);
+  letter-spacing: 0.1em;
+}
+
+@keyframes mainframe-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+body[data-layout="mainframe"] #subtitle::before {
+  content: ":: ";
+  color: var(--mf-rule);
+  margin: 0;
+}
+
+body[data-layout="mainframe"] #subtitle .sub-name {
+  color: var(--mf-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+body[data-layout="mainframe"] #subtitle .sub-facts {
+  color: var(--mf-dim);
+  text-transform: uppercase;
+}
+
+body[data-layout="mainframe"] .nav {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  gap: 4px;
+}
+
+body[data-layout="mainframe"] .nav-tab {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mf-dim);
+  font-weight: 600;
+  box-shadow: none;
+  padding: 0 8px;
+}
+
+body[data-layout="mainframe"] .nav-tab .glyph {
+  display: none;
+}
+
+body[data-layout="mainframe"] .nav-tab::before {
+  content: "[";
+  color: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] .nav-tab::after {
+  content: "]";
+  color: var(--mf-rule);
+}
+
+body[data-layout="mainframe"] .nav-tab:hover:not(:disabled) {
+  background: var(--mf-faint);
+  color: var(--mf-hi);
+}
+
+body[data-layout="mainframe"] .nav-tab[aria-current="page"] {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  box-shadow: 0 0 10px rgb(110 255 150 / 40%);
+}
+
+body[data-layout="mainframe"] .nav-tab[aria-current="page"]::before,
+body[data-layout="mainframe"] .nav-tab[aria-current="page"]::after {
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] .widget[data-widget="clock/clock"],
+body[data-layout="mainframe"] .widget[data-widget="clock/clock"] * {
+  color: var(--mf-hi);
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  text-shadow: var(--mf-glow);
+}
+
+body[data-layout="mainframe"] #link {
+  border-radius: 0;
+  color: var(--mf-p);
+  text-transform: uppercase;
+}
+
+body[data-layout="mainframe"] .status-dot {
+  border-radius: 0;
+}
+
+body[data-layout="mainframe"] button.palette-toggle {
+  border: 1px solid var(--mf-rule);
+  background: transparent;
+}
+
+body[data-layout="mainframe"] .kbd {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--mf-rule);
+  color: var(--mf-dim);
+  font-family: var(--font);
+}
+
+body[data-layout="mainframe"] .win-tray button {
+  border-radius: 0;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="mainframe"] .win,
+body[data-layout="mainframe"] .dialog,
+body[data-layout="mainframe"] .palette-box,
+body[data-layout="mainframe"] .menu-list {
+  border: 3px double var(--mf-p);
+  border-radius: 0;
+  background: var(--mf-panel);
+  color: var(--mf-p);
+  box-shadow: 0 0 24px rgb(60 255 120 / 22%), 0 0 0 1px var(--mf-bg);
+}
+
+body[data-layout="mainframe"] .win-head {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  border: 0;
+}
+
+body[data-layout="mainframe"] .win-head .glyph,
+body[data-layout="mainframe"] .win-title {
+  color: var(--mf-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+body[data-layout="mainframe"] .win-close {
+  border-radius: 0;
+  background: transparent;
+  border-color: var(--mf-ink);
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] .win-close .glyph {
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] .win-body {
+  background: var(--mf-panel);
+}
+
+body[data-layout="mainframe"] .dialog-title {
+  color: var(--mf-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+body[data-layout="mainframe"] .dialog::backdrop {
+  background: rgb(0 8 3 / 70%);
+}
+
+body[data-layout="mainframe"] .palette-item {
+  border-radius: 0;
+}
+
+body[data-layout="mainframe"] .palette-item[aria-selected="true"],
+body[data-layout="mainframe"] .menu-item:hover:not(:disabled),
+body[data-layout="mainframe"] .menu-item:focus-visible {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .palette-item[aria-selected="true"] * {
+  color: var(--mf-ink);
+}
+
+body[data-layout="mainframe"] .menu-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body[data-layout="mainframe"] #toast {
+  border-radius: 0;
+  background: var(--mf-panel);
+  color: var(--mf-hi);
+  border: 3px double var(--mf-p);
+  box-shadow: 0 0 18px rgb(60 255 120 / 25%);
+  text-transform: uppercase;
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="mainframe"] .studio-tabs,
+body[data-layout="mainframe"] .settings-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 4px;
+}
+
+body[data-layout="mainframe"] .studio-tab,
+body[data-layout="mainframe"] .toc-link {
+  border: 1px solid var(--mf-faint);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mf-dim);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .studio-tab[aria-selected="true"],
+body[data-layout="mainframe"] .toc-link[aria-current="true"] {
+  background: var(--mf-p);
+  color: var(--mf-ink);
+  border-color: var(--mf-p);
+}
+
+body[data-layout="mainframe"] .layout-card,
+body[data-layout="mainframe"] .theme-card {
+  border: 1px solid var(--mf-rule);
+  border-radius: 0;
+  background: var(--mf-bg);
+  box-shadow: none;
+}
+
+body[data-layout="mainframe"] .layout-card.active,
+body[data-layout="mainframe"] .theme-card[aria-checked="true"] {
+  border: 3px double var(--mf-p);
+  box-shadow: 0 0 14px rgb(110 255 150 / 25%);
+}
+
+body[data-layout="mainframe"] .layout-preview {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mf-faint);
+}
+
+/* ---- the power-on self-test (mod.js) ---- */
+
+body[data-layout="mainframe"] .mf-post {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--mf-scan), var(--mf-bg);
+  color: var(--mf-p);
+  cursor: pointer;
+  transition: opacity 0.15s linear;
+}
+
+body[data-layout="mainframe"] .mf-post.done {
+  opacity: 0;
+}
+
+body[data-layout="mainframe"] .mf-post-text {
+  min-width: min(520px, 90vw);
+  min-height: 9em;
+  margin: 0;
+  font: 700 16px/1.7 var(--font);
+  letter-spacing: 0.08em;
+  text-shadow: var(--mf-glow);
+  white-space: pre-wrap;
+}
+
+body[data-layout="mainframe"] .mf-post-text::after {
+  content: "\2588";
+  animation: mainframe-blink 0.6s steps(1) infinite;
+}
+
+body[data-layout="mainframe"] .mf-post-skip {
+  margin: 12px 0 0;
+  color: var(--mf-dim);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-layout="mainframe"] #title strong::before,
+  body[data-layout="mainframe"] .mf-post-text::after {
+    animation: none;
+  }
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="mainframe"] main {
+    padding: 4px;
+    gap: 4px;
+  }
+
+  body[data-layout="mainframe"] .nav {
+    background: var(--mf-scan), var(--mf-panel);
+    border-top: 3px double var(--mf-rule);
+    backdrop-filter: none;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="mainframe"] .nav-tab {
+    padding: 8px 2px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  body[data-layout="mainframe"] .nav-tab::before,
+  body[data-layout="mainframe"] .nav-tab::after {
+    content: none;
+  }
+
+  body[data-layout="mainframe"] .widget[data-widget="clock/clock"],
+  body[data-layout="mainframe"] #title strong::after,
+  body[data-layout="mainframe"] #subtitle .sub-facts {
+    display: none;
+  }
+
+  body[data-layout="mainframe"] #title strong {
+    letter-spacing: 0.1em;
+  }
+
+  body[data-layout="mainframe"] .mf-head {
+    font-size: 12px;
+  }
+}
+
+/* A row never grows past the rail: long chips and names wrap or clip. */
+body[data-layout="mainframe"][data-pane="view"] #sessions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body[data-layout="mainframe"] #sessions .chips {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* The clock keeps its width; the session's name and facts give way first. */
+body[data-layout="mainframe"] #barSlot,
+body[data-layout="mainframe"] .widget[data-widget="clock/clock"] {
+  flex: none;
+  min-width: max-content;
+  overflow: visible;
+}
+
+body[data-layout="mainframe"] #title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1500px) {
+  body[data-layout="mainframe"] #subtitle .sub-facts {
+    display: none;
+  }
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="mainframe"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .sy-sec, .sy-head > *, .mf-post-skip, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="mainframe"]:lang(zh) :is(h1, h2, h3, .page-title, .panel-title, .section-title, .pane-title, .nav-tab, .nav-label, .btn, button, label, th, .stat-label, .studio-tab, .toc-link, .layout-name, .layout-title, .perm-label, #permCycleText, .mf-label, .mf-extra, .age, .sy-title span, .mf-post-skip, #send, .theme-name, .theme-tag, .switch-text, .command-text, .layout-mods, .menu-item, .chip, #grade, .pill, .badge, .mf-post-text) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Sumi",
+  "description": "Ink on paper: a quiet light page with wide margins, hairlines, a serif hand, one vermilion seal, a slowly spreading ink wash behind it and an enso that breathes beside today's focus count.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "sumi-skin",
+    "ink-wash",
+    "enso"
+  ],
+  "theme": "sumi",
+  "density": "comfortable",
+  "background": {
+    "kind": "mod",
+    "value": "ink-wash/wash",
+    "dim": 0,
+    "blur": 0,
+    "terminal": 100
+  },
+  "layout": {
+    "slots": {
+      "list.top": [
+        {
+          "widget": "sumi-skin/heading",
+          "options": {}
+        }
+      ],
+      "list.bottom": [
+        {
+          "widget": "enso/enso",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "Menlo, \"SF Mono\", Consolas, \"Noto Sans Mono CJK TC\", ui-monospace, monospace",
+    "lineHeight": 1.35,
+    "cursorStyle": "bar",
+    "cursorBlink": false
+  }
+}

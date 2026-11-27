@@ -1,0 +1,6 @@
+{
+  "name": "Sysop",
+  "description": "A system monitor drawn in block characters: a job table of the sessions, quota bars, a load trace and uptime, in green, amber or white phosphor.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

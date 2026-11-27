@@ -1,0 +1,50 @@
+{
+  "name": "Blueprint",
+  "description": "An engineering drawing: deep blue paper, cyan-white linework on a measuring grid, dimension lines across the panels and a title block under the terminal.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "blueprint-skin",
+    "title-block",
+    "drafting-grid"
+  ],
+  "theme": "blueprint",
+  "density": "compact",
+  "background": {
+    "kind": "mod",
+    "value": "drafting-grid/grid",
+    "dim": 0,
+    "blur": 0,
+    "terminal": 96
+  },
+  "layout": {
+    "slots": {
+      "list.top": [
+        {
+          "widget": "blueprint-skin/sheet-head",
+          "options": {}
+        }
+      ],
+      "view.top": [
+        {
+          "widget": "blueprint-skin/dimension",
+          "options": {}
+        }
+      ],
+      "view.bottom": [
+        {
+          "widget": "title-block/block",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", ui-monospace, monospace",
+    "lineHeight": 1.15,
+    "cursorStyle": "bar",
+    "cursorBlink": false
+  }
+}

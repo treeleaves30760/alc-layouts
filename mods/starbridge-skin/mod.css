@@ -1,0 +1,883 @@
+/* Starbridge - an original starship-console look for the alc page: chamfered
+ * panels outlined in thin cyan on a dark grid, condensed capitals, amber for
+ * alerts. Every corner, line and grid below is CSS. Every rule is scoped to
+ * the layout, so this file does nothing under any other one. */
+
+body[data-layout="starbridge"] {
+  --sb-cyan: #36dbea;
+  --sb-amber: #ffb22e;
+  --sb-edge: rgb(54 219 234 / 42%);
+  --sb-dim-edge: rgb(54 219 234 / 22%);
+  --sb-cut: 14px;
+  --sb-small: 8px;
+  --sb-chamfer: polygon(var(--sb-cut) 0, 100% 0, 100% calc(100% - var(--sb-cut)), calc(100% - var(--sb-cut)) 100%, 0 100%, 0 var(--sb-cut));
+  --sb-chamfer-sm: polygon(var(--sb-small) 0, 100% 0, 100% calc(100% - var(--sb-small)), calc(100% - var(--sb-small)) 100%, 0 100%, 0 var(--sb-small));
+  /* The diagonal edges of a 14px chamfer, drawn as two gradients. */
+  --sb-corners:
+    linear-gradient(135deg, transparent 9.2px, var(--sb-cyan) 9.2px 10.6px, transparent 10.6px) top left / 20px 20px no-repeat,
+    linear-gradient(-45deg, transparent 9.2px, var(--sb-cyan) 9.2px 10.6px, transparent 10.6px) bottom right / 20px 20px no-repeat,
+    linear-gradient(var(--sb-amber), var(--sb-amber)) top right / 34px 2px no-repeat;
+  --sb-corners-sm:
+    linear-gradient(135deg, transparent 5px, var(--sb-edge) 5px 6.4px, transparent 6.4px) top left / 12px 12px no-repeat,
+    linear-gradient(-45deg, transparent 5px, var(--sb-edge) 5px 6.4px, transparent 6.4px) bottom right / 12px 12px no-repeat;
+  --font: "DIN Alternate", "Bahnschrift", "D-DIN", "Roboto Condensed", "Arial Narrow", "Noto Sans TC", "PingFang TC", sans-serif;
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(54 219 234 / 12%), transparent 70%),
+    linear-gradient(rgb(54 219 234 / 5%) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgb(54 219 234 / 5%) 1px, transparent 1px) 0 0 / 28px 28px,
+    #050a11;
+  color: #d9f6fb;
+}
+
+/* ---- controls: square, outlined, cyan; filled when they are the choice ---- */
+
+body[data-layout="starbridge"] :where(button:not(.card):not(.palette-item):not(.swatch-btn):not(.zone-chip):not(.rdr-item):not(.nav-tab):not(.dock-head), .btn, .menu > summary) {
+  border: 1px solid var(--sb-edge);
+  border-radius: 0;
+  background-color: rgb(54 219 234 / 6%);
+  color: #d9f6fb;
+  font-family: var(--font);
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="starbridge"] :where(button:not(.card):not(.palette-item):not(.swatch-btn):not(.zone-chip):not(.rdr-item):not(.nav-tab):not(.dock-head), .btn):hover:not(:disabled) {
+  border-color: var(--sb-cyan);
+  background-color: rgb(54 219 234 / 16%);
+}
+
+body[data-layout="starbridge"] .btn.accent,
+body[data-layout="starbridge"] #send {
+  background: var(--sb-cyan);
+  border-color: var(--sb-cyan);
+  color: #02121a;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  clip-path: var(--sb-chamfer-sm);
+}
+
+body[data-layout="starbridge"] .btn.accent:hover:not(:disabled),
+body[data-layout="starbridge"] #send:hover:not(:disabled) {
+  background: #7ceaf3;
+}
+
+body[data-layout="starbridge"] .btn.danger {
+  color: #ff9a8c;
+  border-color: rgb(255 116 98 / 55%);
+}
+
+body[data-layout="starbridge"] :focus-visible {
+  outline: 2px solid var(--sb-amber);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Chamfered things clip their own outline, so theirs is drawn inside. */
+body[data-layout="starbridge"] #sessions .card:focus-visible,
+body[data-layout="starbridge"] .nav-tab:focus-visible,
+body[data-layout="starbridge"] .btn.accent:focus-visible,
+body[data-layout="starbridge"] #send:focus-visible,
+body[data-layout="starbridge"] .layout-card:focus-visible,
+body[data-layout="starbridge"] .layout-card :focus-visible {
+  outline: 2px solid var(--sb-amber);
+  outline-offset: -4px;
+}
+
+body[data-layout="starbridge"] .text-input,
+body[data-layout="starbridge"] select,
+body[data-layout="starbridge"] textarea,
+body[data-layout="starbridge"] input[type="text"],
+body[data-layout="starbridge"] input[type="search"],
+body[data-layout="starbridge"] input[type="number"] {
+  border: 1px solid var(--sb-edge);
+  border-radius: 0;
+  background-color: #03080d;
+  color: #d9f6fb;
+}
+
+body[data-layout="starbridge"] .pill,
+body[data-layout="starbridge"] .badge,
+body[data-layout="starbridge"] .chip {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: rgb(3 8 13 / 55%);
+  color: #a9d3de;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+body[data-layout="starbridge"] .chip.ok,
+body[data-layout="starbridge"] .pill.ok,
+body[data-layout="starbridge"] .badge.ok {
+  color: #5cf0b2;
+}
+
+body[data-layout="starbridge"] .chip.accent,
+body[data-layout="starbridge"] .pill.accent {
+  color: #36dbea;
+}
+
+body[data-layout="starbridge"] .chip.warn,
+body[data-layout="starbridge"] .chip.danger,
+body[data-layout="starbridge"] .pill.danger,
+body[data-layout="starbridge"] .perm-flag {
+  color: #ff9a8c;
+  background: rgb(255 116 98 / 12%);
+  border-radius: 0;
+}
+
+body[data-layout="starbridge"] .pill.operator {
+  color: #02121a;
+  background: var(--sb-amber);
+  border-color: var(--sb-amber);
+}
+
+body[data-layout="starbridge"] .switch-track {
+  border-radius: 0;
+  background: #03080d;
+  box-shadow: inset 0 0 0 1px var(--sb-edge);
+}
+
+body[data-layout="starbridge"] .switch-track::after,
+body[data-layout="starbridge"] .switch-track::before {
+  border-radius: 0;
+}
+
+body[data-layout="starbridge"] .switch input:checked + .switch-track {
+  background: var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] .segmented {
+  border: 1px solid var(--sb-edge);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="starbridge"] .segmented button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+body[data-layout="starbridge"] .segmented button[aria-checked="true"],
+body[data-layout="starbridge"] .segmented button[aria-pressed="true"] {
+  background: var(--sb-cyan);
+  color: #02121a;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+body[data-layout="starbridge"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body[data-layout="starbridge"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-layout="starbridge"] ::-webkit-scrollbar-thumb {
+  background: rgb(54 219 234 / 30%);
+}
+
+/* ---- the console's panels: chamfered, outlined, an amber tick on top ---- */
+
+body[data-layout="starbridge"] main {
+  padding: 10px;
+  gap: 10px;
+  background: transparent;
+}
+
+body[data-layout="starbridge"] #view,
+body[data-layout="starbridge"] #files,
+body[data-layout="starbridge"] #usage,
+body[data-layout="starbridge"] #settings,
+body[data-layout="starbridge"] #studio,
+body[data-layout="starbridge"] #page,
+body[data-layout="starbridge"][data-pane="view"] #list {
+  background: var(--sb-corners), rgb(10 21 32 / 94%);
+  box-shadow: inset 0 0 0 1px var(--sb-edge);
+  clip-path: var(--sb-chamfer);
+  border: 0;
+}
+
+body[data-layout="starbridge"] #view {
+  padding: 6px;
+}
+
+body[data-layout="starbridge"] .panel,
+body[data-layout="starbridge"] .studio-card,
+body[data-layout="starbridge"] .settings-panel,
+body[data-layout="starbridge"] .stat,
+body[data-layout="starbridge"] .account {
+  background: var(--sb-corners-sm), rgb(3 8 13 / 55%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+  clip-path: var(--sb-chamfer-sm);
+}
+
+body[data-layout="starbridge"] .page-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .page-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] .page-title::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  background: var(--sb-amber);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+body[data-layout="starbridge"] .panel-title,
+body[data-layout="starbridge"] .section-title,
+body[data-layout="starbridge"] .pane-title,
+body[data-layout="starbridge"] .dock-head,
+body[data-layout="starbridge"] .field-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #8fe6ef;
+}
+
+body[data-layout="starbridge"] .muted,
+body[data-layout="starbridge"] .page-sub,
+body[data-layout="starbridge"] .layout-desc,
+body[data-layout="starbridge"] .mod-line-desc,
+body[data-layout="starbridge"] .studio-help {
+  color: #93bcc8;
+}
+
+/* ---- the session list: a contacts board under the scope ---- */
+
+body[data-layout="starbridge"] .list-head {
+  border-bottom: 1px solid var(--sb-dim-edge);
+  padding-bottom: 6px;
+}
+
+body[data-layout="starbridge"] .list-head .pane-title {
+  font-size: 15px;
+  color: var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] #listTop .widget {
+  padding: 14px 18px;
+  background: var(--sb-corners), rgb(10 21 32 / 92%);
+  box-shadow: inset 0 0 0 1px var(--sb-edge);
+  clip-path: var(--sb-chamfer);
+}
+
+body[data-layout="starbridge"][data-pane="view"] #listTop .widget {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+
+/* Beside a session the rail keeps the legend and drops the scope (the dock
+ * has one); the session cards follow. */
+body[data-layout="starbridge"][data-pane="view"] #listTop {
+  display: none;
+}
+
+body[data-layout="starbridge"][data-pane="view"] #sessions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+body[data-layout="starbridge"] #sessions > li {
+  min-width: 0;
+}
+
+body[data-layout="starbridge"] #barSlot {
+  flex: 0 0 auto;
+  overflow: visible;
+  gap: 10px;
+}
+
+body[data-layout="starbridge"] #barSlot .widget {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+body[data-layout="starbridge"] #list .filter {
+  border: 1px solid var(--sb-edge);
+  border-radius: 0;
+  background: #03080d;
+}
+
+body[data-layout="starbridge"] #sessions .card {
+  border: 0;
+  border-radius: 0;
+  background: var(--sb-corners-sm), rgb(10 21 32 / 92%);
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+  clip-path: var(--sb-chamfer-sm);
+  opacity: 1;
+}
+
+body[data-layout="starbridge"] #sessions .card:hover:not(:disabled) {
+  background: var(--sb-corners-sm), rgb(16 36 50 / 96%);
+  box-shadow: inset 0 0 0 1px var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] #sessions .card[aria-current="true"] {
+  background: var(--sb-corners-sm), #0c3442;
+  box-shadow: inset 0 0 0 1px var(--sb-cyan), inset 4px 0 0 var(--sb-amber);
+}
+
+body[data-layout="starbridge"] #sessions .card .name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e9fbff;
+}
+
+body[data-layout="starbridge"] #sessions .card .meta,
+body[data-layout="starbridge"] #sessions .card .cwd {
+  color: #9cc6d1;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+body[data-layout="starbridge"] #sessions .card .age {
+  color: #8fe6ef;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+body[data-layout="starbridge"] #sessions .card.exited .name {
+  color: #b5ccd3;
+}
+
+body[data-layout="starbridge"] #sessions .card.exited .age {
+  color: var(--sb-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+body[data-layout="starbridge"] #sessions .card.fading {
+  opacity: 0.55;
+}
+
+body[data-layout="starbridge"] .avatar {
+  border-radius: 0;
+  background: rgb(3 8 13 / 80%);
+  color: hsl(var(--hue, 190) 85% 76%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue, 190) 70% 60% / 60%);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  text-transform: uppercase;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+body[data-layout="starbridge"] .avatar .dot {
+  border-radius: 0;
+  border: 0;
+  width: 7px;
+  height: 7px;
+  right: 3px;
+  bottom: 3px;
+  background: #5cf0b2;
+  box-shadow: 0 0 6px #5cf0b2;
+}
+
+body[data-layout="starbridge"] .avatar .dot.exited {
+  background: var(--sb-amber);
+  box-shadow: none;
+}
+
+body[data-layout="starbridge"] .empty {
+  background: var(--sb-corners-sm), rgb(10 21 32 / 92%);
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+  border-radius: 0;
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="starbridge"] .perm,
+body[data-layout="starbridge"] .size-note {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sb-dim-edge);
+  color: #d9f6fb;
+  padding-left: 18px;
+}
+
+body[data-layout="starbridge"] .perm-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  color: #8fe6ef;
+}
+
+body[data-layout="starbridge"] .perm-chip {
+  border-radius: 0;
+  border-color: var(--sb-edge);
+  background: #03080d;
+  color: #d9f6fb;
+}
+
+body[data-layout="starbridge"] .perm-order,
+body[data-layout="starbridge"] .perm-note {
+  color: #a9d3de;
+}
+
+body[data-layout="starbridge"] #stage {
+  gap: 6px;
+  padding-top: 6px;
+}
+
+body[data-layout="starbridge"] #viewTop {
+  background: rgb(3 8 13 / 70%);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+  margin-bottom: 6px;
+}
+
+body[data-layout="starbridge"] #viewTop .widget {
+  padding: 6px 10px;
+}
+
+body[data-layout="starbridge"] #terminal {
+  background: #03080d;
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .dock {
+  background: rgb(3 8 13 / 55%);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .dock-head {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sb-dim-edge);
+  font-size: 11px;
+}
+
+body[data-layout="starbridge"] .dock-body {
+  padding-top: 10px;
+}
+
+body[data-layout="starbridge"] .dock-widget + .dock-widget {
+  border-top-color: var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .keys {
+  background: transparent;
+  border: 0;
+  gap: 4px;
+}
+
+body[data-layout="starbridge"] .keys button {
+  border-radius: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
+
+body[data-layout="starbridge"] .keys button.held {
+  background: var(--sb-amber);
+  border-color: var(--sb-amber);
+  color: #02121a;
+}
+
+body[data-layout="starbridge"] #composer {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] #compose {
+  border: 1px solid var(--sb-edge);
+  border-radius: 0;
+  background: #03080d;
+  color: #d9f6fb;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+/* ---- the header: a command strip ---- */
+
+body[data-layout="starbridge"] #bar {
+  background:
+    linear-gradient(90deg, var(--sb-amber) 0 64px, transparent 64px) bottom left / 100% 2px no-repeat,
+    linear-gradient(var(--sb-edge), var(--sb-edge)) bottom left / 100% 1px no-repeat,
+    #060d15;
+  border: 0;
+  backdrop-filter: none;
+}
+
+body[data-layout="starbridge"] #title strong {
+  font-family: ui-monospace, Menlo, monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] #title strong::before {
+  border-radius: 0;
+  background: var(--sb-cyan);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+body[data-layout="starbridge"] #subtitle .sub-name {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e9fbff;
+}
+
+body[data-layout="starbridge"] #subtitle .sub-facts {
+  color: #93bcc8;
+}
+
+body[data-layout="starbridge"] #bar button.icon {
+  border-radius: 0;
+  border-color: var(--sb-dim-edge);
+  background-color: transparent;
+}
+
+body[data-layout="starbridge"] .nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: 4px;
+}
+
+body[data-layout="starbridge"] .nav-tab {
+  border: 0;
+  border-radius: 0;
+  background: rgb(54 219 234 / 7%);
+  color: #a9d3de;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  padding: 0 18px;
+}
+
+body[data-layout="starbridge"] .nav-tab:hover:not(:disabled) {
+  background: rgb(54 219 234 / 18%);
+  color: #e9fbff;
+}
+
+body[data-layout="starbridge"] .nav-tab[aria-current="page"] {
+  background: var(--sb-cyan);
+  color: #02121a;
+  box-shadow: none;
+}
+
+body[data-layout="starbridge"] .nav-tab[aria-current="page"] .glyph {
+  color: #02121a;
+}
+
+body[data-layout="starbridge"] #link {
+  border-radius: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+body[data-layout="starbridge"] .widget[data-widget="clock/clock"] {
+  font-family: ui-monospace, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  color: #8fe6ef;
+  padding: 2px 8px;
+  border-left: 1px solid var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .widget[data-widget="clock/clock"] * {
+  color: #8fe6ef;
+}
+
+body[data-layout="starbridge"] .sbr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border: 1px solid rgb(92 240 178 / 45%);
+  color: #5cf0b2;
+  font: 700 11px/1.2 var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body[data-layout="starbridge"] .sbr-lamp {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+body[data-layout="starbridge"] .sbr-live {
+  color: #93bcc8;
+  font-weight: 400;
+}
+
+body[data-layout="starbridge"] .sbr-status.alert {
+  color: var(--sb-amber);
+  border-color: rgb(255 178 46 / 60%);
+}
+
+body[data-layout="starbridge"] .sbr-status.alert .sbr-lamp {
+  animation: starbridge-blink 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes starbridge-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-layout="starbridge"] .sbr-status.alert .sbr-lamp {
+    animation: none;
+  }
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="starbridge"] .win,
+body[data-layout="starbridge"] .dialog,
+body[data-layout="starbridge"] .palette-box,
+body[data-layout="starbridge"] .menu-list {
+  border: 0;
+  border-radius: 0;
+  background: var(--sb-corners), #0a1520;
+  color: #d9f6fb;
+  box-shadow: inset 0 0 0 1px var(--sb-cyan), 0 18px 50px rgb(0 0 0 / 60%);
+  clip-path: var(--sb-chamfer);
+}
+
+body[data-layout="starbridge"] .win-head {
+  background: rgb(54 219 234 / 10%);
+  border-bottom: 1px solid var(--sb-edge);
+}
+
+body[data-layout="starbridge"] .win-title,
+body[data-layout="starbridge"] .dialog-title {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: var(--sb-cyan);
+}
+
+body[data-layout="starbridge"] .palette-item[aria-selected="true"],
+body[data-layout="starbridge"] .menu-item:hover:not(:disabled) {
+  background: #0c3442;
+  color: #e9fbff;
+  border-radius: 0;
+  box-shadow: inset 3px 0 0 var(--sb-amber);
+}
+
+body[data-layout="starbridge"] #toast {
+  border-radius: 0;
+  background: #0a1520;
+  color: #e9fbff;
+  border: 1px solid var(--sb-amber);
+  box-shadow: inset 4px 0 0 var(--sb-amber);
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="starbridge"] .studio-tabs,
+body[data-layout="starbridge"] .settings-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 4px;
+}
+
+body[data-layout="starbridge"] .studio-tab,
+body[data-layout="starbridge"] .toc-link {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11.5px;
+}
+
+body[data-layout="starbridge"] .studio-tab[aria-selected="true"],
+body[data-layout="starbridge"] .toc-link[aria-current="true"] {
+  background: var(--sb-cyan);
+  border-color: var(--sb-cyan);
+  color: #02121a;
+  font-weight: 700;
+}
+
+body[data-layout="starbridge"] .layout-card,
+body[data-layout="starbridge"] .theme-card {
+  border: 0;
+  border-radius: 0;
+  background: var(--sb-corners-sm), rgb(3 8 13 / 60%);
+  box-shadow: inset 0 0 0 1px var(--sb-dim-edge);
+  clip-path: var(--sb-chamfer-sm);
+}
+
+body[data-layout="starbridge"] .layout-card.active,
+body[data-layout="starbridge"] .theme-card[aria-checked="true"] {
+  box-shadow: inset 0 0 0 2px var(--sb-amber);
+}
+
+body[data-layout="starbridge"] .layout-preview {
+  border-radius: 0;
+  border-color: var(--sb-dim-edge);
+}
+
+body[data-layout="starbridge"] .mod-line {
+  border-color: var(--sb-dim-edge);
+}
+
+/* ---- a phone: the tabs are a console strip along the bottom ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="starbridge"] main {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  body[data-layout="starbridge"] #view {
+    padding: 4px;
+  }
+
+  body[data-layout="starbridge"] .nav {
+    background: #060d15;
+    border-top: 1px solid var(--sb-edge);
+    box-shadow: none;
+    gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="starbridge"] .nav-tab {
+    clip-path: none;
+    padding: 6px 4px;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+  }
+
+  body[data-layout="starbridge"] #listTop .widget {
+    padding: 12px;
+  }
+
+  body[data-layout="starbridge"] #title strong {
+    letter-spacing: 0.1em;
+  }
+
+  body[data-layout="starbridge"] #linkLabel {
+    display: none;
+  }
+
+  body[data-layout="starbridge"] .perm {
+    padding-left: 12px;
+  }
+
+  body[data-layout="starbridge"] #subtitle .sub-name {
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 1180px) {
+  body[data-layout="starbridge"] .sbr-live {
+    display: none;
+  }
+}
+
+/* Between a phone and a wide desktop the command strip must fit: the tabs
+ * keep their icons and tooltips but drop their words, the palette button
+ * drops its shortcut, and the status widgets may shorten rather than push
+ * the last buttons off the edge. */
+@media (min-width: 641px) and (max-width: 1280px) {
+  body[data-layout="starbridge"] .nav-label,
+  body[data-layout="starbridge"] #paletteToggle .kbd {
+    display: none;
+  }
+
+  body[data-layout="starbridge"] .nav-tab {
+    padding: 0 14px;
+  }
+
+  body[data-layout="starbridge"] #barSlot {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* The session's name (also on the terminal's frame) gives way first. */
+  body[data-layout="starbridge"] #title {
+    flex-shrink: 100;
+  }
+
+  body[data-layout="starbridge"] #barSlot .widget {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  body[data-layout="starbridge"] .sbr-status {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body[data-layout="starbridge"] .sbr-word {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 899px) {
+  body[data-layout="starbridge"] .nav-tab {
+    padding: 0 10px;
+  }
+
+  body[data-layout="starbridge"] #linkLabel {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 760px) {
+  body[data-layout="starbridge"] .widget[data-widget="clock/clock"] {
+    display: none;
+  }
+}
+
+/* The page's `#list > *` rule makes the rail's splitter as wide as the rail,
+ * on top of the cards; it is a 9px handle. */
+body[data-layout="starbridge"] #list > .splitter {
+  width: 9px;
+  margin: 0;
+}
+
+body[data-layout="starbridge"] #list .filter input {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="starbridge"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .sbr-word, .sbr-live, .rdr-head, .rdr-state, .age, #linkLabel, .perm-label, .tlm-label, .tlm-note, .dock-title, .segmented button, .toc-link, .theme-tag, .studio-tab, #daily text, .meter-resets, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="starbridge"]:lang(zh) :is(.nav-label, .sbr-status, .sbr-word, .sbr-live, .rdr-head, .rdr-state, .chip, .age, #link, #grade, .perm-label, .tlm-label, .dock-title, .segmented button, .pane-title, .page-title, .panel-title, .section-title, .field-label, .toc-link, .studio-tab, .btn, .pill, .badge, #subtitle .sub-name, #send) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

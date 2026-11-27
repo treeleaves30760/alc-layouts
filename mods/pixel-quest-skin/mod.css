@@ -1,0 +1,1266 @@
+/* Pixel Quest - an 8-bit adventure for the alc page. Original art: the
+ * clouds, hearts, frames and the dialogue box are CSS (and a few SVG rects).
+ * Every rule is scoped to the layout, so this file does nothing elsewhere. */
+
+body[data-layout="pixel-quest"] {
+  --pq-ink: #16113a;
+  --pq-navy: #1a1540;
+  --pq-night: #17133d;
+  --pq-cream: #fff4d6;
+  --pq-paper: #fffaf0;
+  --pq-gold: #ffd23f;
+  --pq-red: #d1213a;
+  --pq-blue: #2f6fd6;
+  --pq-frame: 0 -4px 0 0 var(--pq-ink), 0 4px 0 0 var(--pq-ink), -4px 0 0 0 var(--pq-ink), 4px 0 0 0 var(--pq-ink);
+  --pq-frame-3: 0 -3px 0 0 var(--pq-ink), 0 3px 0 0 var(--pq-ink), -3px 0 0 0 var(--pq-ink), 3px 0 0 0 var(--pq-ink);
+  --pq-bevel: inset -4px -4px 0 0 rgb(22 17 58 / 12%), inset 4px 4px 0 0 rgb(255 255 255 / 75%);
+  --font: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK TC", "PingFang TC", monospace;
+  background:
+    linear-gradient(0deg, #2d7a20 0 8px, #46a82e 8px 20px, #6cc644 20px 24px, transparent 24px),
+    linear-gradient(180deg, #3fa4ec 0 34%, #4fb3f0 34% 62%, #6cc4f5 62% 84%, #8fd5fa 84%);
+  background-attachment: fixed;
+  font: 13px/1.45 var(--font);
+  color: #1a1540;
+}
+
+/* Pixel clouds drifting nowhere: one 8px square and its box-shadows. */
+body[data-layout="pixel-quest"]::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 72px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  pointer-events: none;
+  box-shadow:
+    72px 0px 0 #ffffff,
+    80px 0px 0 #ffffff,
+    88px 0px 0 #ffffff,
+    96px 0px 0 #ffffff,
+    56px 8px 0 #ffffff,
+    64px 8px 0 #ffffff,
+    72px 8px 0 #ffffff,
+    80px 8px 0 #ffffff,
+    88px 8px 0 #ffffff,
+    96px 8px 0 #ffffff,
+    104px 8px 0 #ffffff,
+    112px 8px 0 #ffffff,
+    128px 8px 0 #ffffff,
+    136px 8px 0 #ffffff,
+    48px 16px 0 #ffffff,
+    56px 16px 0 #ffffff,
+    64px 16px 0 #ffffff,
+    72px 16px 0 #ffffff,
+    80px 16px 0 #ffffff,
+    88px 16px 0 #ffffff,
+    96px 16px 0 #ffffff,
+    104px 16px 0 #ffffff,
+    112px 16px 0 #ffffff,
+    120px 16px 0 #ffffff,
+    128px 16px 0 #ffffff,
+    136px 16px 0 #ffffff,
+    144px 16px 0 #ffffff,
+    40px 24px 0 #ffffff,
+    48px 24px 0 #ffffff,
+    56px 24px 0 #ffffff,
+    64px 24px 0 #ffffff,
+    72px 24px 0 #ffffff,
+    80px 24px 0 #ffffff,
+    88px 24px 0 #ffffff,
+    96px 24px 0 #ffffff,
+    104px 24px 0 #ffffff,
+    112px 24px 0 #ffffff,
+    120px 24px 0 #ffffff,
+    128px 24px 0 #ffffff,
+    136px 24px 0 #ffffff,
+    144px 24px 0 #ffffff,
+    48px 32px 0 #c9ecff,
+    56px 32px 0 #c9ecff,
+    64px 32px 0 #c9ecff,
+    72px 32px 0 #c9ecff,
+    80px 32px 0 #c9ecff,
+    88px 32px 0 #c9ecff,
+    96px 32px 0 #c9ecff,
+    104px 32px 0 #c9ecff,
+    112px 32px 0 #c9ecff,
+    120px 32px 0 #c9ecff,
+    128px 32px 0 #c9ecff,
+    136px 32px 0 #c9ecff,
+    1072px 60px 0 #ffffff,
+    1080px 60px 0 #ffffff,
+    1088px 60px 0 #ffffff,
+    1096px 60px 0 #ffffff,
+    1056px 68px 0 #ffffff,
+    1064px 68px 0 #ffffff,
+    1072px 68px 0 #ffffff,
+    1080px 68px 0 #ffffff,
+    1088px 68px 0 #ffffff,
+    1096px 68px 0 #ffffff,
+    1104px 68px 0 #ffffff,
+    1112px 68px 0 #ffffff,
+    1128px 68px 0 #ffffff,
+    1136px 68px 0 #ffffff,
+    1048px 76px 0 #ffffff,
+    1056px 76px 0 #ffffff,
+    1064px 76px 0 #ffffff,
+    1072px 76px 0 #ffffff,
+    1080px 76px 0 #ffffff,
+    1088px 76px 0 #ffffff,
+    1096px 76px 0 #ffffff,
+    1104px 76px 0 #ffffff,
+    1112px 76px 0 #ffffff,
+    1120px 76px 0 #ffffff,
+    1128px 76px 0 #ffffff,
+    1136px 76px 0 #ffffff,
+    1144px 76px 0 #ffffff,
+    1040px 84px 0 #ffffff,
+    1048px 84px 0 #ffffff,
+    1056px 84px 0 #ffffff,
+    1064px 84px 0 #ffffff,
+    1072px 84px 0 #ffffff,
+    1080px 84px 0 #ffffff,
+    1088px 84px 0 #ffffff,
+    1096px 84px 0 #ffffff,
+    1104px 84px 0 #ffffff,
+    1112px 84px 0 #ffffff,
+    1120px 84px 0 #ffffff,
+    1128px 84px 0 #ffffff,
+    1136px 84px 0 #ffffff,
+    1144px 84px 0 #ffffff,
+    1048px 92px 0 #c9ecff,
+    1056px 92px 0 #c9ecff,
+    1064px 92px 0 #c9ecff,
+    1072px 92px 0 #c9ecff,
+    1080px 92px 0 #c9ecff,
+    1088px 92px 0 #c9ecff,
+    1096px 92px 0 #c9ecff,
+    1104px 92px 0 #c9ecff,
+    1112px 92px 0 #c9ecff,
+    1120px 92px 0 #c9ecff,
+    1128px 92px 0 #c9ecff,
+    1136px 92px 0 #c9ecff,
+    592px 300px 0 #ffffff,
+    600px 300px 0 #ffffff,
+    608px 300px 0 #ffffff,
+    616px 300px 0 #ffffff,
+    576px 308px 0 #ffffff,
+    584px 308px 0 #ffffff,
+    592px 308px 0 #ffffff,
+    600px 308px 0 #ffffff,
+    608px 308px 0 #ffffff,
+    616px 308px 0 #ffffff,
+    624px 308px 0 #ffffff,
+    632px 308px 0 #ffffff,
+    648px 308px 0 #ffffff,
+    656px 308px 0 #ffffff,
+    568px 316px 0 #ffffff,
+    576px 316px 0 #ffffff,
+    584px 316px 0 #ffffff,
+    592px 316px 0 #ffffff,
+    600px 316px 0 #ffffff,
+    608px 316px 0 #ffffff,
+    616px 316px 0 #ffffff,
+    624px 316px 0 #ffffff,
+    632px 316px 0 #ffffff,
+    640px 316px 0 #ffffff,
+    648px 316px 0 #ffffff,
+    656px 316px 0 #ffffff,
+    664px 316px 0 #ffffff,
+    560px 324px 0 #ffffff,
+    568px 324px 0 #ffffff,
+    576px 324px 0 #ffffff,
+    584px 324px 0 #ffffff,
+    592px 324px 0 #ffffff,
+    600px 324px 0 #ffffff,
+    608px 324px 0 #ffffff,
+    616px 324px 0 #ffffff,
+    624px 324px 0 #ffffff,
+    632px 324px 0 #ffffff,
+    640px 324px 0 #ffffff,
+    648px 324px 0 #ffffff,
+    656px 324px 0 #ffffff,
+    664px 324px 0 #ffffff,
+    568px 332px 0 #c9ecff,
+    576px 332px 0 #c9ecff,
+    584px 332px 0 #c9ecff,
+    592px 332px 0 #c9ecff,
+    600px 332px 0 #c9ecff,
+    608px 332px 0 #c9ecff,
+    616px 332px 0 #c9ecff,
+    624px 332px 0 #c9ecff,
+    632px 332px 0 #c9ecff,
+    640px 332px 0 #c9ecff,
+    648px 332px 0 #c9ecff,
+    656px 332px 0 #c9ecff,
+    272px 520px 0 #ffffff,
+    280px 520px 0 #ffffff,
+    288px 520px 0 #ffffff,
+    296px 520px 0 #ffffff,
+    256px 528px 0 #ffffff,
+    264px 528px 0 #ffffff,
+    272px 528px 0 #ffffff,
+    280px 528px 0 #ffffff,
+    288px 528px 0 #ffffff,
+    296px 528px 0 #ffffff,
+    304px 528px 0 #ffffff,
+    312px 528px 0 #ffffff,
+    328px 528px 0 #ffffff,
+    336px 528px 0 #ffffff,
+    248px 536px 0 #ffffff,
+    256px 536px 0 #ffffff,
+    264px 536px 0 #ffffff,
+    272px 536px 0 #ffffff,
+    280px 536px 0 #ffffff,
+    288px 536px 0 #ffffff,
+    296px 536px 0 #ffffff,
+    304px 536px 0 #ffffff,
+    312px 536px 0 #ffffff,
+    320px 536px 0 #ffffff,
+    328px 536px 0 #ffffff,
+    336px 536px 0 #ffffff,
+    344px 536px 0 #ffffff,
+    240px 544px 0 #ffffff,
+    248px 544px 0 #ffffff,
+    256px 544px 0 #ffffff,
+    264px 544px 0 #ffffff,
+    272px 544px 0 #ffffff,
+    280px 544px 0 #ffffff,
+    288px 544px 0 #ffffff,
+    296px 544px 0 #ffffff,
+    304px 544px 0 #ffffff,
+    312px 544px 0 #ffffff,
+    320px 544px 0 #ffffff,
+    328px 544px 0 #ffffff,
+    336px 544px 0 #ffffff,
+    344px 544px 0 #ffffff,
+    248px 552px 0 #c9ecff,
+    256px 552px 0 #c9ecff,
+    264px 552px 0 #c9ecff,
+    272px 552px 0 #c9ecff,
+    280px 552px 0 #c9ecff,
+    288px 552px 0 #c9ecff,
+    296px 552px 0 #c9ecff,
+    304px 552px 0 #c9ecff,
+    312px 552px 0 #c9ecff,
+    320px 552px 0 #c9ecff,
+    328px 552px 0 #c9ecff,
+    336px 552px 0 #c9ecff,
+    1252px 420px 0 #ffffff,
+    1260px 420px 0 #ffffff,
+    1268px 420px 0 #ffffff,
+    1276px 420px 0 #ffffff,
+    1236px 428px 0 #ffffff,
+    1244px 428px 0 #ffffff,
+    1252px 428px 0 #ffffff,
+    1260px 428px 0 #ffffff,
+    1268px 428px 0 #ffffff,
+    1276px 428px 0 #ffffff,
+    1284px 428px 0 #ffffff,
+    1292px 428px 0 #ffffff,
+    1308px 428px 0 #ffffff,
+    1316px 428px 0 #ffffff,
+    1228px 436px 0 #ffffff,
+    1236px 436px 0 #ffffff,
+    1244px 436px 0 #ffffff,
+    1252px 436px 0 #ffffff,
+    1260px 436px 0 #ffffff,
+    1268px 436px 0 #ffffff,
+    1276px 436px 0 #ffffff,
+    1284px 436px 0 #ffffff,
+    1292px 436px 0 #ffffff,
+    1300px 436px 0 #ffffff,
+    1308px 436px 0 #ffffff,
+    1316px 436px 0 #ffffff,
+    1324px 436px 0 #ffffff,
+    1220px 444px 0 #ffffff,
+    1228px 444px 0 #ffffff,
+    1236px 444px 0 #ffffff,
+    1244px 444px 0 #ffffff,
+    1252px 444px 0 #ffffff,
+    1260px 444px 0 #ffffff,
+    1268px 444px 0 #ffffff,
+    1276px 444px 0 #ffffff,
+    1284px 444px 0 #ffffff,
+    1292px 444px 0 #ffffff,
+    1300px 444px 0 #ffffff,
+    1308px 444px 0 #ffffff,
+    1316px 444px 0 #ffffff,
+    1324px 444px 0 #ffffff,
+    1228px 452px 0 #c9ecff,
+    1236px 452px 0 #c9ecff,
+    1244px 452px 0 #c9ecff,
+    1252px 452px 0 #c9ecff,
+    1260px 452px 0 #c9ecff,
+    1268px 452px 0 #c9ecff,
+    1276px 452px 0 #c9ecff,
+    1284px 452px 0 #c9ecff,
+    1292px 452px 0 #c9ecff,
+    1300px 452px 0 #c9ecff,
+    1308px 452px 0 #c9ecff,
+    1316px 452px 0 #c9ecff;
+}
+
+/* ---- controls: chunky gold blocks with a pixel bevel ---- */
+
+body[data-layout="pixel-quest"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab), .btn, .menu > summary) {
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-gold);
+  color: #1a1540;
+  box-shadow: var(--pq-frame-3), inset -3px -3px 0 0 #c98f00, inset 3px 3px 0 0 #fff1a8;
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+body[data-layout="pixel-quest"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab), .btn):hover:not(:disabled) {
+  background: #ffe066;
+}
+
+body[data-layout="pixel-quest"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab), .btn):active:not(:disabled) {
+  box-shadow: var(--pq-frame-3), inset 3px 3px 0 0 #c98f00;
+  transform: translateY(1px);
+}
+
+body[data-layout="pixel-quest"] button:disabled {
+  opacity: 0.55;
+}
+
+body[data-layout="pixel-quest"] .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="pixel-quest"] .btn.accent,
+body[data-layout="pixel-quest"] #send {
+  background: var(--pq-red);
+  color: #ffffff;
+  box-shadow: var(--pq-frame-3), inset -3px -3px 0 0 #8e0f24, inset 3px 3px 0 0 #ff7b8a;
+}
+
+body[data-layout="pixel-quest"] .btn.accent:hover:not(:disabled),
+body[data-layout="pixel-quest"] #send:hover:not(:disabled) {
+  background: #c01b33;
+}
+
+body[data-layout="pixel-quest"] .btn.danger {
+  color: #8e0f24;
+}
+
+body[data-layout="pixel-quest"] :focus-visible {
+  outline: 3px dashed var(--pq-red);
+  outline-offset: 5px;
+}
+
+body[data-layout="pixel-quest"] .text-input,
+body[data-layout="pixel-quest"] select,
+body[data-layout="pixel-quest"] textarea,
+body[data-layout="pixel-quest"] input[type="text"],
+body[data-layout="pixel-quest"] input[type="search"],
+body[data-layout="pixel-quest"] input[type="number"] {
+  border: 0;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #1a1540;
+  box-shadow: var(--pq-frame-3);
+  font-family: var(--font);
+}
+
+body[data-layout="pixel-quest"] .pill,
+body[data-layout="pixel-quest"] .badge,
+body[data-layout="pixel-quest"] .chip {
+  border-radius: 0;
+  border: 2px solid var(--pq-ink);
+  background: #ffffff;
+  color: #1a1540;
+  font-family: var(--font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+}
+
+body[data-layout="pixel-quest"] .chip.ok,
+body[data-layout="pixel-quest"] .pill.ok,
+body[data-layout="pixel-quest"] .badge.ok {
+  color: #1d6b1d;
+}
+
+body[data-layout="pixel-quest"] .chip.accent,
+body[data-layout="pixel-quest"] .pill.accent {
+  color: #b0102a;
+}
+
+body[data-layout="pixel-quest"] .chip.warn,
+body[data-layout="pixel-quest"] .chip.danger,
+body[data-layout="pixel-quest"] .pill.danger {
+  color: #ffffff;
+  background: #b0102a;
+  border-color: var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] .pill.operator {
+  background: var(--pq-gold);
+  color: #1a1540;
+  border-color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .switch-track {
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .switch-track::after,
+body[data-layout="pixel-quest"] .switch-track::before {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .switch input:checked + .switch-track {
+  background: #2e9e3a;
+}
+
+body[data-layout="pixel-quest"] .segmented {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 8px;
+  padding: 3px;
+}
+
+body[data-layout="pixel-quest"] .segmented button {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .segmented button[aria-checked="true"]:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip),
+body[data-layout="pixel-quest"] .segmented button[aria-pressed="true"]:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--pq-red);
+  color: #ffffff;
+  box-shadow: var(--pq-frame-3), inset 3px 3px 0 0 #8e0f24;
+}
+
+body[data-layout="pixel-quest"] ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+body[data-layout="pixel-quest"] ::-webkit-scrollbar-track {
+  background: #ffe7a3;
+}
+
+body[data-layout="pixel-quest"] ::-webkit-scrollbar-thumb {
+  background: var(--pq-gold);
+  border: 3px solid var(--pq-ink);
+}
+
+/* ---- the world: windows with notched pixel frames on the sky ---- */
+
+body[data-layout="pixel-quest"] main {
+  padding: 16px 16px 32px;
+  gap: 20px;
+  background: transparent;
+}
+
+body[data-layout="pixel-quest"] #list,
+body[data-layout="pixel-quest"] #view,
+body[data-layout="pixel-quest"] #files,
+body[data-layout="pixel-quest"] #usage,
+body[data-layout="pixel-quest"] #settings,
+body[data-layout="pixel-quest"] #studio,
+body[data-layout="pixel-quest"] #page {
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-cream);
+  box-shadow: var(--pq-frame), var(--pq-bevel), 8px 10px 0 4px rgb(22 17 58 / 22%);
+}
+
+body[data-layout="pixel-quest"] #view {
+  padding: 8px;
+}
+
+body[data-layout="pixel-quest"] .page-head {
+  margin: 0 0 var(--s4);
+  padding: 10px 14px;
+  background: var(--pq-red);
+  color: #ffffff;
+  box-shadow: inset 0 -4px 0 0 #8e0f24;
+}
+
+body[data-layout="pixel-quest"] .page-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px 0 #8e0f24;
+}
+
+body[data-layout="pixel-quest"] .page-sub,
+body[data-layout="pixel-quest"] .page-head .save-state {
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] #usage > *:not(.page-head),
+body[data-layout="pixel-quest"] #settings > *:not(.page-head),
+body[data-layout="pixel-quest"] #studio > *:not(.page-head) {
+  padding-inline: var(--s4);
+}
+
+body[data-layout="pixel-quest"] #usage,
+body[data-layout="pixel-quest"] #settings,
+body[data-layout="pixel-quest"] #studio,
+body[data-layout="pixel-quest"] #page {
+  padding: 0 0 var(--s4);
+}
+
+body[data-layout="pixel-quest"] .panel,
+body[data-layout="pixel-quest"] .studio-card,
+body[data-layout="pixel-quest"] .settings-panel,
+body[data-layout="pixel-quest"] .stat,
+body[data-layout="pixel-quest"] .account {
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-paper);
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .panel-title,
+body[data-layout="pixel-quest"] .section-title,
+body[data-layout="pixel-quest"] .pane-title {
+  color: #1a1540;
+  font-family: var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+body[data-layout="pixel-quest"] .muted,
+body[data-layout="pixel-quest"] .layout-desc,
+body[data-layout="pixel-quest"] .layout-mods,
+body[data-layout="pixel-quest"] .mod-line-desc,
+body[data-layout="pixel-quest"] .mod-source {
+  color: #4a3f78;
+}
+
+/* ---- the party: the session list ---- */
+
+body[data-layout="pixel-quest"] .list-head {
+  display: none;
+}
+
+body[data-layout="pixel-quest"][data-pane="view"] #list > #listTop {
+  display: flex;
+}
+
+body[data-layout="pixel-quest"] #listTop .widget {
+  padding: 0;
+}
+
+body[data-layout="pixel-quest"] .pq-party {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  background: var(--pq-navy);
+  color: #ffffff;
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .pq-party-title {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pq-gold);
+  text-shadow: 2px 2px 0 #000000;
+}
+
+body[data-layout="pixel-quest"] .pq-hearts {
+  display: inline-flex;
+  gap: 3px;
+}
+
+body[data-layout="pixel-quest"] .pq-heart {
+  width: 14px;
+  height: 12px;
+  fill: #ff4d5e;
+}
+
+body[data-layout="pixel-quest"] .pq-heart.pq-heart-off {
+  fill: #5a5494;
+}
+
+body[data-layout="pixel-quest"] .pq-party-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #e9e5ff;
+}
+
+body[data-layout="pixel-quest"] #list .filter {
+  margin-block: 12px;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] #list .filter input {
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-layout="pixel-quest"] #sessions {
+  gap: 14px;
+  padding: 4px;
+}
+
+body[data-layout="pixel-quest"] #sessions > li {
+  min-width: 0;
+}
+
+body[data-layout="pixel-quest"] #sessions .card,
+body[data-layout="pixel-quest"][data-pane="view"] #sessions .card {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-paper);
+  box-shadow: var(--pq-frame-3), inset -3px -3px 0 0 rgb(22 17 58 / 10%);
+  padding: 10px 12px;
+}
+
+body[data-layout="pixel-quest"] #sessions .card:has(.pq-member) {
+  padding-left: 88px;
+  min-height: 74px;
+}
+
+body[data-layout="pixel-quest"] #sessions .card:has(.pq-member) .avatar {
+  display: none;
+}
+
+body[data-layout="pixel-quest"] #sessions .card .pq-portrait {
+  position: absolute;
+  left: 26px;
+  top: 12px;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] #sessions .card .pq-member {
+  margin-top: 4px;
+}
+
+body[data-layout="pixel-quest"] #sessions .card:hover:not(:disabled),
+body[data-layout="pixel-quest"][data-pane="view"] #sessions .card:hover:not(:disabled) {
+  background: #fff0c2;
+  box-shadow: var(--pq-frame-3);
+}
+
+/* The selected member: gold, with the menu cursor pointing at it. */
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"],
+body[data-layout="pixel-quest"][data-pane="view"] #sessions .card[aria-current="true"] {
+  background: var(--pq-gold);
+  box-shadow: var(--pq-frame), inset -3px -3px 0 0 #c98f00;
+}
+
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 30px;
+  width: 0;
+  height: 0;
+  border-block: 7px solid transparent;
+  border-left: 9px solid var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] #sessions .card.exited {
+  opacity: 0.85;
+}
+
+body[data-layout="pixel-quest"] #sessions .card .name {
+  font-weight: 800;
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] #sessions .card .meta,
+body[data-layout="pixel-quest"] #sessions .card .cwd,
+body[data-layout="pixel-quest"] #sessions .card .age {
+  color: #4a3f78;
+}
+
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"] .meta,
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"] .cwd,
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"] .age,
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"] .pq-status.ended {
+  color: #3a2f66;
+}
+
+body[data-layout="pixel-quest"] #sessions .card[aria-current="true"] .pq-bar {
+  background: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .avatar {
+  border-radius: 0;
+  box-shadow: var(--pq-frame-3);
+  background: #ffffff;
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] .dot {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .empty {
+  background: var(--pq-paper);
+  box-shadow: var(--pq-frame-3);
+  border: 0;
+}
+
+@media (min-width: 900px) {
+  body[data-layout="pixel-quest"][data-pane="list"] #list {
+    flex: 0 1 auto;
+    width: min(1060px, calc(100% - 24px));
+    margin: 20px auto auto;
+    max-height: calc(100% - 44px);
+    padding: 22px 26px 28px;
+  }
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="pixel-quest"] .perm,
+body[data-layout="pixel-quest"] .size-note {
+  background: transparent;
+  border: 0;
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] .perm-label,
+body[data-layout="pixel-quest"] .perm-order,
+body[data-layout="pixel-quest"] .perm-note {
+  color: #1a1540;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+body[data-layout="pixel-quest"] .perm-chip {
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  color: #1a1540;
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .perm-flag {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] #stage {
+  background: transparent;
+}
+
+body[data-layout="pixel-quest"] .slot-strip {
+  background: transparent;
+  border-block: 0;
+}
+
+body[data-layout="pixel-quest"] #viewTop .widget {
+  padding: 4px 4px 10px;
+}
+
+body[data-layout="pixel-quest"] .pq-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px 6px 12px;
+  background: var(--pq-blue);
+  color: #ffffff;
+  box-shadow: var(--pq-frame-3), inset 0 -3px 0 0 #1d4a99, inset 0 3px 0 0 #6b9cf0;
+}
+
+body[data-layout="pixel-quest"] .pq-banner-now {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffe88a;
+}
+
+body[data-layout="pixel-quest"] .pq-banner-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 2px 2px 0 #16113a;
+}
+
+body[data-layout="pixel-quest"] .pq-banner-facts {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .pq-banner-gap {
+  flex: 1 1 auto;
+}
+
+body[data-layout="pixel-quest"] .pq-banner-back {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+}
+
+body[data-layout="pixel-quest"] #terminal {
+  margin: 4px;
+  background: var(--pq-night);
+  box-shadow: var(--pq-frame);
+}
+
+body[data-layout="pixel-quest"] .dock {
+  background: var(--pq-cream);
+  border-color: var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] .keys {
+  background: transparent;
+  border: 0;
+  gap: 10px;
+  padding: 12px 6px 6px;
+}
+
+body[data-layout="pixel-quest"] .keys button {
+  border-radius: 0;
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+body[data-layout="pixel-quest"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--pq-red);
+  color: #ffffff;
+}
+
+/* The prompt is a dialogue box: navy, a white rule inside a dark frame, and
+ * a blinking "more" arrow. */
+body[data-layout="pixel-quest"] #composer {
+  position: relative;
+  margin: 8px 4px 4px;
+  padding: 14px 14px 18px;
+  border: 0;
+  background: var(--pq-night);
+  box-shadow: var(--pq-frame), inset 0 0 0 4px var(--pq-night), inset 0 0 0 7px #ffffff;
+  gap: 12px;
+}
+
+body[data-layout="pixel-quest"] #composer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 0;
+  height: 0;
+  border-inline: 6px solid transparent;
+  border-top: 7px solid #ffffff;
+  animation: pixel-quest-more 1s steps(2) infinite;
+}
+
+@keyframes pixel-quest-more {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-layout="pixel-quest"] #composer::after {
+    animation: none;
+  }
+}
+
+body[data-layout="pixel-quest"] #compose {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+  font: 15px/1.4 var(--font);
+  caret-color: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] #compose::placeholder {
+  color: #c4bdf0;
+}
+
+body[data-layout="pixel-quest"] #compose:focus-visible {
+  outline: 3px dashed var(--pq-gold);
+  outline-offset: 2px;
+}
+
+body[data-layout="pixel-quest"] #send {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- the header: a status bar across the top ---- */
+
+body[data-layout="pixel-quest"] #bar {
+  background: var(--pq-navy);
+  border-bottom: 0;
+  box-shadow: 0 4px 0 0 var(--pq-ink), 0 8px 0 0 rgb(22 17 58 / 25%);
+  backdrop-filter: none;
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] #bar button.icon {
+  width: 34px;
+  height: 30px;
+  border-radius: 0;
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] #title strong {
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+body[data-layout="pixel-quest"] #title strong::before {
+  border-radius: 0;
+  background: var(--pq-red);
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+body[data-layout="pixel-quest"] #subtitle::before {
+  color: #9a93cf;
+}
+
+body[data-layout="pixel-quest"] #subtitle .sub-name {
+  color: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] #subtitle .sub-facts,
+body[data-layout="pixel-quest"] #link {
+  color: #d9d4f2;
+}
+
+body[data-layout="pixel-quest"] .status-dot {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .nav {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 10px;
+}
+
+body[data-layout="pixel-quest"] .nav-tab {
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body[data-layout="pixel-quest"] .nav-tab:hover:not(:disabled) {
+  background: #2b2560;
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .nav-tab[aria-current="page"] {
+  background: var(--pq-gold);
+  color: #1a1540;
+  box-shadow: 0 -3px 0 0 #ffffff, 0 3px 0 0 #ffffff, -3px 0 0 0 #ffffff, 3px 0 0 0 #ffffff;
+}
+
+body[data-layout="pixel-quest"] .nav-tab[aria-current="page"] .glyph {
+  color: var(--pq-red);
+}
+
+body[data-layout="pixel-quest"] #paletteToggle .kbd {
+  display: none;
+}
+
+/* The header gives way at the session name, never inside the quest badge. */
+body[data-layout="pixel-quest"] #barSlot,
+body[data-layout="pixel-quest"] .widget[data-widget="quest-log/badge"] {
+  flex: none;
+}
+
+body[data-layout="pixel-quest"] #title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  body[data-layout="pixel-quest"] .ql-badge-lv {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  body[data-layout="pixel-quest"] .ql-badge-label {
+    display: none;
+  }
+}
+
+body[data-layout="pixel-quest"] .widget[data-widget="quest-log/badge"] {
+  padding: 3px;
+}
+
+body[data-layout="pixel-quest"] .ql-badge-lv {
+  color: #4a3f78;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="pixel-quest"] .win,
+body[data-layout="pixel-quest"] .dialog,
+body[data-layout="pixel-quest"] .palette-box,
+body[data-layout="pixel-quest"] .menu-list {
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-cream);
+  color: #1a1540;
+  box-shadow: var(--pq-frame), var(--pq-bevel), 10px 12px 0 4px rgb(22 17 58 / 30%);
+}
+
+body[data-layout="pixel-quest"] .win-head {
+  background: var(--pq-navy);
+  color: #ffffff;
+  border: 0;
+  box-shadow: inset 0 -4px 0 0 var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] .win-head .glyph {
+  color: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] .win-title,
+body[data-layout="pixel-quest"] .dialog-title {
+  font-family: var(--font);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: inherit;
+}
+
+body[data-layout="pixel-quest"] .win-head .win-title {
+  color: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] .win-close {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .win-close .glyph {
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] .win-body {
+  background: var(--pq-cream);
+}
+
+body[data-layout="pixel-quest"] .ql-hero {
+  border: 0;
+  background: var(--pq-navy);
+  box-shadow: var(--pq-frame-3);
+  margin: 3px;
+}
+
+body[data-layout="pixel-quest"] .ql-lv,
+body[data-layout="pixel-quest"] .ql-xp {
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .ql-hero .ql-meter {
+  background: #2b2560;
+  border-color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .ql-lv {
+  color: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] .ql-quest {
+  border: 0;
+  margin: 3px;
+  background: var(--pq-paper);
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .ql-add {
+  gap: 12px;
+  margin: 3px;
+}
+
+body[data-layout="pixel-quest"] .ql-input {
+  border: 0;
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .ql-done,
+body[data-layout="pixel-quest"] .ql-drop {
+  margin-left: 4px;
+}
+
+body[data-layout="pixel-quest"] .palette-item {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .palette-item[aria-selected="true"] {
+  background: var(--pq-gold);
+  color: #1a1540;
+}
+
+body[data-layout="pixel-quest"] .menu-item {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-layout="pixel-quest"] .menu-item:hover:not(:disabled),
+body[data-layout="pixel-quest"] .menu-item:focus-visible {
+  background: var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] #toast {
+  border-radius: 0;
+  border: 0;
+  background: var(--pq-night);
+  color: #ffffff;
+  box-shadow: var(--pq-frame), inset 0 0 0 3px var(--pq-night), inset 0 0 0 6px #ffffff;
+  padding: 12px 16px;
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="pixel-quest"] .studio-tabs,
+body[data-layout="pixel-quest"] .settings-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 10px;
+  padding: 4px;
+}
+
+body[data-layout="pixel-quest"] .studio-tab,
+body[data-layout="pixel-quest"] .toc-link {
+  border-radius: 0;
+}
+
+body[data-layout="pixel-quest"] .studio-tab[aria-selected="true"]:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--pq-red);
+  color: #ffffff;
+}
+
+body[data-layout="pixel-quest"] .layout-grid {
+  gap: 22px;
+  padding: 4px;
+}
+
+body[data-layout="pixel-quest"] .layout-card,
+body[data-layout="pixel-quest"] .theme-card {
+  border: 0;
+  border-radius: 0;
+  background: var(--pq-paper);
+  box-shadow: var(--pq-frame-3);
+}
+
+body[data-layout="pixel-quest"] .layout-card.active,
+body[data-layout="pixel-quest"] .theme-card[aria-checked="true"] {
+  background: #ffe7a3;
+  box-shadow: var(--pq-frame), 0 0 0 8px var(--pq-gold);
+}
+
+body[data-layout="pixel-quest"] .layout-preview {
+  border-radius: 0;
+  border-color: var(--pq-ink);
+}
+
+body[data-layout="pixel-quest"] .mod-line {
+  border-color: #d9c48a;
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="pixel-quest"] main {
+    padding: 10px 10px 14px;
+    gap: 10px;
+  }
+
+  body[data-layout="pixel-quest"]:not([data-pane="view"]) main {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="pixel-quest"] #view {
+    padding: 6px;
+  }
+
+  body[data-layout="pixel-quest"] .nav {
+    background: var(--pq-navy);
+    box-shadow: 0 -4px 0 0 var(--pq-ink);
+    backdrop-filter: none;
+    gap: 6px;
+  }
+
+  body[data-layout="pixel-quest"] .nav-tab[aria-current="page"] {
+    background: var(--pq-gold);
+    color: #1a1540;
+  }
+
+  body[data-layout="pixel-quest"] #linkLabel,
+  body[data-layout="pixel-quest"][data-pane="view"] #subtitle,
+  body[data-layout="pixel-quest"] .pq-banner-facts {
+    display: none;
+  }
+
+  body[data-layout="pixel-quest"] #bar button.icon {
+    width: 32px;
+  }
+}
+
+/* A phone: the page drops windows to the bottom, over the dialogue box
+ * (the composer). Here the Quest log hangs from the header instead, as a
+ * sheet with its own scroll, so the prompt stays free to type in. */
+@media (max-width: 599px) {
+  body[data-layout="pixel-quest"] .win {
+    top: calc(var(--bar) + env(safe-area-inset-top) + 8px) !important;
+    bottom: auto;
+    max-height: min(46vh, 420px);
+  }
+
+  body[data-layout="pixel-quest"] .win-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="pixel-quest"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .pq-status, .pq-banner-now, .pq-line, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="pixel-quest"]:lang(zh) :is(.pq-party-title, .win-title, .dialog-title, .pq-status, .pq-banner-now, .pq-line, .chip, #grade, #send, .page-title, .panel-title, .pane-title, .section-title, .pill, .badge, .nav-label) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

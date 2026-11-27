@@ -1,0 +1,788 @@
+/* Synthwave - an 80s night drive. Dark glass over the horizon, magenta and
+ * cyan neon outlines, chrome gradient title type. Every rule is scoped to
+ * the layout. */
+
+body[data-layout="synthwave"] {
+  --sw-pink: #ff4fae;
+  --sw-cyan: #2de2e6;
+  --sw-sun: #ffd166;
+  --sw-ink: #1a0024;
+  --sw-text: #f8ecff;
+  --sw-muted: #cdb8f2;
+  --sw-glass: rgb(20 8 48 / 78%);
+  --sw-glass-2: rgb(30 12 70 / 82%);
+  --sw-edge: rgb(255 79 174 / 60%);
+  --sw-glow-pink: 0 0 0 1px rgb(255 79 174 / 35%), 0 0 16px rgb(255 79 174 / 35%);
+  --sw-glow-cyan: 0 0 0 1px rgb(45 226 230 / 45%), 0 0 16px rgb(45 226 230 / 40%);
+  --sw-display: "Avenir Next Condensed", "Futura", "Trebuchet MS", "Noto Sans TC", sans-serif;
+  --sw-chrome: linear-gradient(180deg, #ffffff 0%, #bfe9ff 38%, #4b3aa8 50%, #ff7ad1 57%, #ffe9f7 100%);
+  --font: "Avenir Next", "Segoe UI", system-ui, "Noto Sans TC", "PingFang TC", sans-serif;
+  color: var(--sw-text);
+  font: 15px/1.5 var(--font);
+}
+
+body[data-layout="synthwave"] :where(h1, h2, h3, .page-title, .panel-title, .section-title, .pane-title, .dialog-title) {
+  font-family: var(--sw-display);
+  font-style: italic;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---- controls: neon outlines ---- */
+
+body[data-layout="synthwave"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn, .menu > summary) {
+  border: 1px solid rgb(45 226 230 / 60%);
+  border-radius: 6px;
+  background: rgb(13 5 37 / 70%);
+  color: var(--sw-text);
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):hover:not(:disabled) {
+  border-color: var(--sw-cyan);
+  background: rgb(45 226 230 / 14%);
+  color: #ffffff;
+  box-shadow: var(--sw-glow-cyan);
+}
+
+body[data-layout="synthwave"] .btn.accent,
+body[data-layout="synthwave"] #send {
+  border: 0;
+  background: linear-gradient(135deg, #ff4fae, #ff8a3d);
+  color: var(--sw-ink);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 14px rgb(255 79 174 / 45%);
+}
+
+body[data-layout="synthwave"] .btn.accent:hover:not(:disabled),
+body[data-layout="synthwave"] #send:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff6dbd, #ffa05c);
+  color: var(--sw-ink);
+  box-shadow: 0 0 22px rgb(255 79 174 / 65%);
+}
+
+body[data-layout="synthwave"] .btn.danger {
+  color: #ff93b3;
+  border-color: #ff6b8b;
+}
+
+body[data-layout="synthwave"] :focus-visible {
+  outline: 2px solid var(--sw-cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px rgb(45 226 230 / 60%);
+}
+
+body[data-layout="synthwave"] .text-input,
+body[data-layout="synthwave"] select,
+body[data-layout="synthwave"] textarea,
+body[data-layout="synthwave"] input[type="text"],
+body[data-layout="synthwave"] input[type="search"],
+body[data-layout="synthwave"] input[type="number"] {
+  border: 1px solid rgb(155 108 255 / 60%);
+  border-radius: 6px;
+  background-color: rgb(8 2 22 / 85%);
+  color: var(--sw-text);
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] ::selection {
+  background: rgb(255 79 174 / 55%);
+  color: #ffffff;
+}
+
+/* Chips: glowing outlined capsules, the tone as the neon colour. */
+body[data-layout="synthwave"] .pill,
+body[data-layout="synthwave"] .badge,
+body[data-layout="synthwave"] .chip {
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgb(8 2 22 / 70%);
+  color: var(--sw-muted);
+  box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="synthwave"] .chip.ok,
+body[data-layout="synthwave"] .pill.ok,
+body[data-layout="synthwave"] .badge.ok {
+  color: #3df5b0;
+}
+
+body[data-layout="synthwave"] .chip.accent,
+body[data-layout="synthwave"] .pill.accent {
+  color: var(--sw-ink);
+  background: var(--sw-pink);
+  border-color: var(--sw-pink);
+}
+
+body[data-layout="synthwave"] .chip.warn,
+body[data-layout="synthwave"] .chip.danger,
+body[data-layout="synthwave"] .pill.danger {
+  color: #ff93b3;
+  box-shadow: 0 0 8px rgb(255 79 174 / 35%);
+}
+
+body[data-layout="synthwave"] .pill.operator {
+  background: var(--sw-cyan);
+  color: #04121a;
+  border-color: var(--sw-cyan);
+  box-shadow: 0 0 10px rgb(45 226 230 / 55%);
+}
+
+body[data-layout="synthwave"] .switch-track {
+  background: rgb(8 2 22 / 85%);
+  box-shadow: inset 0 0 0 1px rgb(155 108 255 / 60%);
+}
+
+body[data-layout="synthwave"] .switch input:checked + .switch-track {
+  background: var(--sw-pink);
+  box-shadow: 0 0 10px rgb(255 79 174 / 55%);
+}
+
+body[data-layout="synthwave"] .segmented {
+  border: 1px solid rgb(155 108 255 / 50%);
+  border-radius: 8px;
+  background: rgb(8 2 22 / 60%);
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] .segmented button {
+  border: 0;
+  background: transparent;
+  color: var(--sw-muted);
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] .segmented button[aria-checked="true"],
+body[data-layout="synthwave"] .segmented button[aria-pressed="true"] {
+  background: rgb(255 79 174 / 22%);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--sw-pink), 0 0 10px rgb(255 79 174 / 40%);
+}
+
+body[data-layout="synthwave"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body[data-layout="synthwave"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-layout="synthwave"] ::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--sw-pink), #9b6cff);
+  border: 2px solid rgb(13 5 37 / 90%);
+}
+
+/* ---- chrome type ---- */
+
+body[data-layout="synthwave"] .sw-chrome,
+body[data-layout="synthwave"] .page-title,
+body[data-layout="synthwave"] #title strong {
+  background: var(--sw-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.6px rgb(255 255 255 / 45%);
+  filter: drop-shadow(0 0 8px rgb(255 79 174 / 55%));
+}
+
+/* ---- glass panels with neon edges ---- */
+
+body[data-layout="synthwave"] main {
+  padding: 12px;
+  gap: 12px;
+  background: transparent;
+}
+
+body[data-layout="synthwave"] #view,
+body[data-layout="synthwave"] #files,
+body[data-layout="synthwave"] #usage,
+body[data-layout="synthwave"] #settings,
+body[data-layout="synthwave"] #studio,
+body[data-layout="synthwave"] #page,
+body[data-layout="synthwave"][data-pane="view"] #list {
+  border: 1px solid var(--sw-edge);
+  border-radius: 14px;
+  background: var(--sw-glass);
+  box-shadow: var(--sw-glow-pink);
+  backdrop-filter: blur(4px);
+}
+
+body[data-layout="synthwave"] #view {
+  background: var(--sw-glass) !important;
+  overflow: hidden;
+}
+
+body[data-layout="synthwave"] .page-head {
+  border-bottom: 1px solid rgb(255 79 174 / 45%);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+body[data-layout="synthwave"] .page-title {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+body[data-layout="synthwave"] .page-sub,
+body[data-layout="synthwave"] .save-state {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] .panel,
+body[data-layout="synthwave"] .studio-card,
+body[data-layout="synthwave"] .settings-panel,
+body[data-layout="synthwave"] .stat {
+  background: var(--sw-glass-2);
+  border: 1px solid rgb(155 108 255 / 45%);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+body[data-layout="synthwave"] .panel-title,
+body[data-layout="synthwave"] .section-title,
+body[data-layout="synthwave"] .pane-title {
+  color: var(--sw-cyan);
+  text-shadow: 0 0 8px rgb(45 226 230 / 45%);
+}
+
+body[data-layout="synthwave"] .muted,
+body[data-layout="synthwave"] .note,
+body[data-layout="synthwave"] .layout-desc,
+body[data-layout="synthwave"] .layout-mods,
+body[data-layout="synthwave"] .mod-line-desc,
+body[data-layout="synthwave"] .mod-source {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] .mod-line {
+  border-color: rgb(155 108 255 / 30%);
+}
+
+/* ---- the session list: neon tiles over the horizon ---- */
+
+body[data-layout="synthwave"] .list-head {
+  display: none;
+}
+
+body[data-layout="synthwave"][data-pane="list"] #list > * {
+  max-width: 1040px;
+}
+
+body[data-layout="synthwave"] #listTop .widget {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"][data-pane="view"] #list > .slot-list:not(:empty) {
+  display: flex;
+}
+
+body[data-layout="synthwave"] .sw-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 6px 2px 2px;
+}
+
+body[data-layout="synthwave"] .sw-tag {
+  flex: 1 0 100%;
+  color: var(--sw-cyan);
+  font: italic 700 13px/1 var(--sw-display);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgb(45 226 230 / 70%);
+}
+
+body[data-layout="synthwave"] .sw-chrome {
+  margin: 0;
+  font: italic 900 52px/1 var(--sw-display);
+  letter-spacing: 0.02em;
+}
+
+body[data-layout="synthwave"] .sw-count {
+  color: var(--sw-text);
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sw-pink);
+  background: rgb(13 5 37 / 70%);
+  box-shadow: 0 0 10px rgb(255 79 174 / 40%);
+}
+
+body[data-layout="synthwave"][data-pane="view"] .sw-chrome {
+  font-size: 30px;
+}
+
+body[data-layout="synthwave"] #list .filter {
+  border: 1px solid rgb(155 108 255 / 60%);
+  border-radius: 999px;
+  background: rgb(8 2 22 / 80%);
+  box-shadow: none;
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] #list .filter input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+}
+
+body[data-layout="synthwave"] #list .filter:focus-within {
+  border-color: var(--sw-cyan);
+  box-shadow: var(--sw-glow-cyan);
+}
+
+body[data-layout="synthwave"] #sessions .card {
+  border: 1px solid rgb(255 79 174 / 50%);
+  border-radius: 12px;
+  background: rgb(16 6 40 / 86%);
+  box-shadow: 0 0 10px rgb(255 79 174 / 18%);
+  color: var(--sw-text);
+}
+
+body[data-layout="synthwave"] #sessions .card:hover:not(:disabled) {
+  border-color: var(--sw-pink);
+  background: rgb(30 10 66 / 92%);
+  box-shadow: var(--sw-glow-pink);
+}
+
+body[data-layout="synthwave"] #sessions .card[aria-current="true"] {
+  border-color: var(--sw-cyan);
+  background: linear-gradient(120deg, rgb(255 79 174 / 30%), rgb(45 226 230 / 16%)), rgb(16 6 40 / 92%);
+  box-shadow: var(--sw-glow-cyan), inset 3px 0 0 var(--sw-cyan);
+}
+
+body[data-layout="synthwave"] #sessions .card:focus-visible {
+  outline: 2px solid var(--sw-cyan);
+  outline-offset: 2px;
+}
+
+body[data-layout="synthwave"] #sessions .card .card-main {
+  min-width: 0;
+}
+
+body[data-layout="synthwave"] #sessions .card .name {
+  font: italic 800 17px/1.2 var(--sw-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+body[data-layout="synthwave"] #sessions .card .meta {
+  color: var(--sw-cyan);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-layout="synthwave"] #sessions .card .cwd,
+body[data-layout="synthwave"] #sessions .card .age {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] .card.exited {
+  opacity: 0.85;
+}
+
+body[data-layout="synthwave"] .card.exited .age {
+  color: #ff93b3;
+}
+
+body[data-layout="synthwave"] #sessions .avatar {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #ffd166, #ff4fae 70%);
+  color: var(--sw-ink);
+  box-shadow: 0 0 12px rgb(255 79 174 / 55%);
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+body[data-layout="synthwave"] #sessions .avatar .dot {
+  border-color: #160a30;
+  background: #3df5b0;
+  box-shadow: 0 0 6px #3df5b0;
+}
+
+body[data-layout="synthwave"] #sessions .avatar .dot.exited {
+  background: #6b5a99;
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] .empty {
+  border: 1px dashed var(--sw-edge);
+  border-radius: 12px;
+  background: var(--sw-glass);
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="synthwave"] .perm,
+body[data-layout="synthwave"] .size-note {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(155 108 255 / 35%);
+  color: var(--sw-text);
+  backdrop-filter: none;
+}
+
+body[data-layout="synthwave"] .perm-label {
+  color: var(--sw-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+body[data-layout="synthwave"] .perm-chip {
+  border: 1px solid var(--sw-pink);
+  border-radius: 999px;
+  background: rgb(8 2 22 / 80%);
+  color: var(--sw-text);
+}
+
+body[data-layout="synthwave"] .perm-order,
+body[data-layout="synthwave"] .perm-note {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] .perm-flag {
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgb(8 2 22 / 80%);
+  color: #ff93b3;
+}
+
+body[data-layout="synthwave"] #stage {
+  background: transparent;
+}
+
+body[data-layout="synthwave"] #terminal {
+  margin: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgb(45 226 230 / 55%);
+  border-radius: 10px;
+  background: #0d0525;
+  box-shadow: 0 0 18px rgb(45 226 230 / 18%), inset 0 0 24px rgb(255 79 174 / 6%);
+}
+
+body[data-layout="synthwave"] .dock {
+  background: rgb(13 5 37 / 70%);
+  border-color: rgb(255 79 174 / 40%);
+  backdrop-filter: none;
+}
+
+body[data-layout="synthwave"] .keys {
+  background: transparent;
+  border: 0;
+  gap: 6px;
+  backdrop-filter: none;
+}
+
+body[data-layout="synthwave"] .keys button {
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+body[data-layout="synthwave"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: rgb(255 79 174 / 30%);
+  border-color: var(--sw-pink);
+  box-shadow: var(--sw-glow-pink);
+}
+
+body[data-layout="synthwave"] #composer {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgb(155 108 255 / 35%);
+  backdrop-filter: none;
+}
+
+body[data-layout="synthwave"] #compose {
+  border: 1px solid rgb(155 108 255 / 60%);
+  border-radius: 10px;
+  background: rgb(8 2 22 / 85%);
+  color: var(--sw-text);
+}
+
+body[data-layout="synthwave"] #compose:focus-visible {
+  border-color: var(--sw-cyan);
+}
+
+/* ---- the header: dark glass with a neon horizon line ---- */
+
+body[data-layout="synthwave"] #bar {
+  background: rgb(10 3 28 / 82%);
+  border: 0;
+  box-shadow: 0 1px 0 var(--sw-pink), 0 2px 14px rgb(255 79 174 / 45%);
+  backdrop-filter: blur(8px);
+  color: var(--sw-text);
+}
+
+body[data-layout="synthwave"] #bar button.icon {
+  border-color: transparent;
+  background: transparent;
+  color: var(--sw-text);
+}
+
+body[data-layout="synthwave"] #bar button.icon:hover:not(:disabled) {
+  border-color: var(--sw-cyan);
+}
+
+body[data-layout="synthwave"] #title strong {
+  font: italic 900 22px/1 var(--sw-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body[data-layout="synthwave"] #title strong::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(180deg, transparent 0 13px, #0b0420 13px 15px, transparent 15px 17px, #0b0420 17px 19px), linear-gradient(180deg, #ffd166, #ff4fae);
+  box-shadow: 0 0 10px rgb(255 79 174 / 70%);
+}
+
+body[data-layout="synthwave"] #subtitle::before {
+  content: "//";
+  color: var(--sw-pink);
+}
+
+body[data-layout="synthwave"] #subtitle .sub-name {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+body[data-layout="synthwave"] #subtitle .sub-facts {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] .nav {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 4px;
+}
+
+body[data-layout="synthwave"] .nav-tab {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sw-muted);
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body[data-layout="synthwave"] .nav-tab:hover:not(:disabled) {
+  background: rgb(45 226 230 / 12%);
+  color: #ffffff;
+  border: 0;
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] .nav-tab[aria-current="page"] {
+  background: rgb(255 79 174 / 18%);
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--sw-cyan), 0 6px 14px -6px rgb(45 226 230 / 80%);
+}
+
+body[data-layout="synthwave"] .nav-tab[aria-current="page"] .glyph {
+  color: var(--sw-cyan);
+}
+
+body[data-layout="synthwave"] #link {
+  color: var(--sw-muted);
+}
+
+body[data-layout="synthwave"] button.palette-toggle {
+  border: 1px solid rgb(155 108 255 / 60%);
+  background: transparent;
+}
+
+body[data-layout="synthwave"] .kbd {
+  background: rgb(8 2 22 / 80%);
+  box-shadow: inset 0 0 0 1px rgb(155 108 255 / 50%);
+  color: var(--sw-muted);
+}
+
+/* ---- the tape deck, docked ---- */
+
+body[data-layout="synthwave"] #dockRight .td,
+body[data-layout="synthwave"] #dockLeft .td {
+  padding-top: 8px;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="synthwave"] .win,
+body[data-layout="synthwave"] .dialog,
+body[data-layout="synthwave"] .palette-box,
+body[data-layout="synthwave"] .menu-list {
+  border: 1px solid var(--sw-pink);
+  border-radius: 14px;
+  background: rgb(18 7 44 / 96%);
+  color: var(--sw-text);
+  box-shadow: var(--sw-glow-pink), 0 20px 50px rgb(0 0 0 / 50%);
+}
+
+body[data-layout="synthwave"] .win-head {
+  background: linear-gradient(90deg, rgb(255 79 174 / 30%), rgb(45 226 230 / 18%));
+  color: #ffffff;
+  border: 0;
+  border-bottom: 1px solid rgb(255 79 174 / 50%);
+}
+
+body[data-layout="synthwave"] .win-title {
+  font: italic 800 14px/1.2 var(--sw-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body[data-layout="synthwave"] .win-body {
+  background: transparent;
+}
+
+body[data-layout="synthwave"] .dialog::backdrop {
+  background: rgb(5 0 15 / 60%);
+}
+
+body[data-layout="synthwave"] .palette-item[aria-selected="true"],
+body[data-layout="synthwave"] .menu-item:hover:not(:disabled),
+body[data-layout="synthwave"] .menu-item:focus-visible {
+  background: rgb(255 79 174 / 22%);
+  color: #ffffff;
+  box-shadow: inset 2px 0 0 var(--sw-cyan);
+}
+
+body[data-layout="synthwave"] .menu-item {
+  border: 0;
+  background: transparent;
+}
+
+body[data-layout="synthwave"] #toast {
+  border: 1px solid var(--sw-cyan);
+  border-radius: 10px;
+  background: rgb(18 7 44 / 96%);
+  color: #ffffff;
+  box-shadow: var(--sw-glow-cyan);
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="synthwave"] .studio-tabs,
+body[data-layout="synthwave"] .settings-toc {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 6px;
+}
+
+body[data-layout="synthwave"] .studio-tab,
+body[data-layout="synthwave"] .toc-link {
+  border: 1px solid rgb(155 108 255 / 45%);
+  border-radius: 8px;
+  background: rgb(8 2 22 / 60%);
+  color: var(--sw-muted);
+  box-shadow: none;
+}
+
+body[data-layout="synthwave"] .studio-tab[aria-selected="true"],
+body[data-layout="synthwave"] .toc-link[aria-current="true"] {
+  border-color: var(--sw-pink);
+  background: rgb(255 79 174 / 22%);
+  color: #ffffff;
+  box-shadow: var(--sw-glow-pink);
+}
+
+body[data-layout="synthwave"] .layout-card,
+body[data-layout="synthwave"] .theme-card {
+  border: 1px solid rgb(155 108 255 / 45%);
+  border-radius: 12px;
+  background: rgb(16 6 40 / 90%);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+body[data-layout="synthwave"] .layout-card.active,
+body[data-layout="synthwave"] .theme-card[aria-checked="true"] {
+  border-color: var(--sw-cyan);
+  box-shadow: var(--sw-glow-cyan);
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  /* A filter on the header would trap the fixed tab bar inside it. */
+  body[data-layout="synthwave"] #bar {
+    backdrop-filter: none;
+    background: rgb(10 3 28 / 96%);
+  }
+
+  body[data-layout="synthwave"] main {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  body[data-layout="synthwave"] .nav {
+    background: rgb(10 3 28 / 92%);
+    box-shadow: 0 -1px 0 var(--sw-pink), 0 -2px 14px rgb(255 79 174 / 40%);
+    padding-inline: 4px;
+  }
+
+  body[data-layout="synthwave"] .nav-tab {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  body[data-layout="synthwave"] .nav-tab[aria-current="page"] {
+    box-shadow: inset 0 2px 0 var(--sw-cyan);
+  }
+
+  body[data-layout="synthwave"] #subtitle .sub-facts {
+    display: none;
+  }
+
+  body[data-layout="synthwave"] .sw-chrome {
+    font-size: 40px;
+  }
+
+  body[data-layout="synthwave"] #terminal {
+    margin: 4px;
+    padding: 4px 6px;
+  }
+}
+
+/* A row never grows past the rail: long chips and names wrap or clip. */
+body[data-layout="synthwave"][data-pane="view"] #sessions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body[data-layout="synthwave"] #sessions .chips {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="synthwave"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .td-side, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="synthwave"]:lang(zh) :is(.nav-label, .sw-tag, .perm-label, .td-state, .chip, #grade, .pill, .badge, #send, .page-title, .btn) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

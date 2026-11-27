@@ -1,0 +1,66 @@
+/* The feeder: a button, a fish count and a hint. Tokens only. */
+.aqr-feeder {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.aqr-feed {
+  display: inline-flex;
+  white-space: nowrap;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.aqr-pellets {
+  display: inline-flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.aqr-pellets i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9773f;
+}
+
+.aqr-pellets i:nth-child(2) {
+  transform: translateY(-3px);
+}
+
+.aqr-count {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.aqr-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.aqr-bar .aqr-hint,
+.aqr-view-top .aqr-hint {
+  display: none;
+}
+
+.aqr-short {
+  display: none;
+}
+
+.aqr-bar .aqr-long {
+  display: none;
+}
+
+.aqr-bar .aqr-short {
+  display: inline;
+}
+
+.aqr-bar {
+  flex-wrap: nowrap;
+}

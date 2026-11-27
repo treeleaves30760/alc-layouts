@@ -1,0 +1,150 @@
+/* Flapboard: black flaps with a hinge across the middle. The board sizes its
+ * flaps to its own width (a container), so it fits a dock or a whole page. */
+.flp {
+  container-type: inline-size;
+  --flp-n: 31;
+  --flp-size: min(30px, calc(100cqi / var(--flp-n) * 0.82));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #111111;
+  color: #f4f4f4;
+}
+
+.flp-head {
+  display: grid;
+  column-gap: 2px;
+  padding: 0 2px;
+  font: 700 max(9px, calc(var(--flp-size) * 0.42)) / 1.2 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9c9c9;
+}
+
+.flp-head > span {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.flp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.flp-row {
+  display: grid;
+  column-gap: 2px;
+  width: 100%;
+  min-height: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+}
+
+.flp-row:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+
+.flp-row:focus-visible {
+  outline: 3px solid #ffe600;
+  outline-offset: 1px;
+}
+
+.flp-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--flp-size) * 1.45);
+  background: linear-gradient(#262626 0 50%, #1d1d1d 50% 100%);
+  border-radius: 2px;
+  font: 700 var(--flp-size) / 1 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #f7f7f7;
+  overflow: hidden;
+  perspective: 120px;
+}
+
+/* The hinge. */
+.flp-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: #000000;
+}
+
+.flp-cell.start {
+  margin-left: calc(var(--flp-size) * 0.35);
+}
+
+.flp-cell.start.flp-name,
+.flp-head > span:first-child {
+  margin-left: 0;
+}
+
+.flp-head > .start + .start {
+  margin-left: calc(var(--flp-size) * 0.35);
+}
+
+.flp-row.out .flp-cell {
+  color: #a8a8a8;
+}
+
+.flp-row.out .flp-state,
+.flp-row.out .flp-time {
+  color: #ff8a8a;
+}
+
+.flp-row.here .flp-cell {
+  background: linear-gradient(#ffe600 0 50%, #f2da00 50% 100%);
+  color: #000000;
+}
+
+.flp-ch {
+  display: block;
+  transform-origin: 50% 50%;
+}
+
+.flp-cell.flip .flp-ch {
+  animation: flp-fold 90ms ease-out;
+}
+
+@keyframes flp-fold {
+  0% { transform: rotateX(80deg); opacity: 0.4; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flp-cell.flip .flp-ch {
+    animation: none;
+  }
+}
+
+.flp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.flp-none {
+  margin: 0;
+  color: #c9c9c9;
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.flp-head:lang(zh) {
+  font-size: max(12px, calc(var(--flp-size) * 0.42));
+  letter-spacing: normal;
+  text-transform: none;
+}

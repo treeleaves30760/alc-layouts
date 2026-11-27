@@ -1,0 +1,945 @@
+/* Blueprint - an engineering drawing for the alc page. Original art: every
+ * frame, tick, arrowhead and grid below is CSS. Every rule is scoped to the
+ * layout, so this file does nothing under any other one. */
+
+body[data-layout="blueprint"] {
+  --bp-paper: #0e3a78;
+  --bp-deep: #082552;
+  --bp-line: #cfe6ff;
+  --bp-cyan: #8fe6ff;
+  --bp-faint: rgb(207 230 255 / 42%);
+  --bp-fill: rgb(10 44 96 / 88%);
+  --bp-corner: linear-gradient(var(--bp-cyan), var(--bp-cyan));
+  --bp-corners:
+    var(--bp-corner) top left / 12px 2px no-repeat,
+    var(--bp-corner) top left / 2px 12px no-repeat,
+    var(--bp-corner) top right / 12px 2px no-repeat,
+    var(--bp-corner) top right / 2px 12px no-repeat,
+    var(--bp-corner) bottom left / 12px 2px no-repeat,
+    var(--bp-corner) bottom left / 2px 12px no-repeat,
+    var(--bp-corner) bottom right / 12px 2px no-repeat,
+    var(--bp-corner) bottom right / 2px 12px no-repeat;
+  --font: "Century Gothic", Futura, "Avenir Next", "Trebuchet MS", "Noto Sans TC", "PingFang TC", sans-serif;
+  --bp-letter: "Century Gothic", Futura, "Avenir Next Condensed", "Avenir Next", "Noto Sans TC", "PingFang TC", sans-serif;
+  background:
+    linear-gradient(rgb(207 230 255 / 7%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgb(207 230 255 / 7%) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--bp-paper);
+  font: 13px/1.45 var(--font);
+  color: #f1f8ff;
+}
+
+body[data-layout="blueprint"][data-backdrop] {
+  background: transparent;
+}
+
+/* ---- controls: outlined, square, lettered ---- */
+
+body[data-layout="blueprint"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab), .btn, .menu > summary) {
+  border: 1px solid var(--bp-faint);
+  border-radius: 0;
+  background: transparent;
+  color: #f1f8ff;
+  box-shadow: none;
+  font-family: var(--font);
+}
+
+body[data-layout="blueprint"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab), .btn):hover:not(:disabled) {
+  border-color: var(--bp-line);
+  background: rgb(143 230 255 / 12%);
+}
+
+body[data-layout="blueprint"] .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body[data-layout="blueprint"] .btn.accent,
+body[data-layout="blueprint"] #send {
+  background: var(--bp-cyan);
+  border-color: var(--bp-cyan);
+  color: #06244d;
+}
+
+body[data-layout="blueprint"] .btn.accent:hover:not(:disabled),
+body[data-layout="blueprint"] #send:hover:not(:disabled) {
+  background: #c4f3ff;
+  color: #06244d;
+}
+
+body[data-layout="blueprint"] .btn.danger {
+  color: #ffb3a8;
+  border-color: rgb(255 179 168 / 60%);
+}
+
+body[data-layout="blueprint"] :focus-visible {
+  outline: 2px dashed var(--bp-cyan);
+  outline-offset: 2px;
+}
+
+body[data-layout="blueprint"] .text-input,
+body[data-layout="blueprint"] select,
+body[data-layout="blueprint"] textarea,
+body[data-layout="blueprint"] input[type="text"],
+body[data-layout="blueprint"] input[type="search"],
+body[data-layout="blueprint"] input[type="number"] {
+  border: 1px dashed var(--bp-line);
+  border-radius: 0;
+  background-color: var(--bp-deep);
+  color: #f1f8ff;
+  box-shadow: none;
+  font-family: var(--font);
+}
+
+body[data-layout="blueprint"] .pill,
+body[data-layout="blueprint"] .badge,
+body[data-layout="blueprint"] .chip {
+  border-radius: 0;
+  border: 1px solid currentColor;
+  background: var(--bp-deep);
+  color: #dcefff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .chip.ok,
+body[data-layout="blueprint"] .pill.ok,
+body[data-layout="blueprint"] .badge.ok {
+  color: #9cf2bd;
+}
+
+body[data-layout="blueprint"] .chip.accent,
+body[data-layout="blueprint"] .pill.accent,
+body[data-layout="blueprint"] .pill.operator {
+  color: var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] .chip.warn,
+body[data-layout="blueprint"] .chip.danger,
+body[data-layout="blueprint"] .pill.danger {
+  color: #ffc4bb;
+  border-style: dashed;
+}
+
+body[data-layout="blueprint"] .pill.operator {
+  background: var(--bp-deep);
+  border-width: 1.5px;
+}
+
+body[data-layout="blueprint"] .switch-track {
+  border-radius: 0;
+  background: var(--bp-deep);
+  box-shadow: inset 0 0 0 1px var(--bp-line);
+}
+
+body[data-layout="blueprint"] .switch-track::after,
+body[data-layout="blueprint"] .switch-track::before {
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] .switch input:checked + .switch-track {
+  background: #2a6cb8;
+}
+
+body[data-layout="blueprint"] .segmented {
+  border: 1px solid var(--bp-faint);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .segmented button {
+  border: 0;
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] .segmented button[aria-checked="true"],
+body[data-layout="blueprint"] .segmented button[aria-pressed="true"] {
+  background: var(--bp-cyan);
+  color: #06244d;
+}
+
+body[data-layout="blueprint"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body[data-layout="blueprint"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-layout="blueprint"] ::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 1px solid var(--bp-faint);
+  box-shadow: inset 0 0 0 2px var(--bp-deep), inset 0 0 0 10px rgb(207 230 255 / 25%);
+}
+
+/* ---- the sheet: every pane is a drawing frame ---- */
+
+body[data-layout="blueprint"] main {
+  padding: 16px;
+  gap: 18px;
+  background: transparent;
+}
+
+body[data-layout="blueprint"] #list,
+body[data-layout="blueprint"] #view,
+body[data-layout="blueprint"] #files,
+body[data-layout="blueprint"] #usage,
+body[data-layout="blueprint"] #settings,
+body[data-layout="blueprint"] #studio,
+body[data-layout="blueprint"] #page {
+  border: 1.5px solid var(--bp-line);
+  outline: 1px solid var(--bp-faint);
+  outline-offset: 5px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] #list,
+body[data-layout="blueprint"] #files,
+body[data-layout="blueprint"] #usage,
+body[data-layout="blueprint"] #settings,
+body[data-layout="blueprint"] #studio,
+body[data-layout="blueprint"] #page {
+  background: var(--bp-corners), var(--bp-fill);
+}
+
+body[data-layout="blueprint"][data-backdrop][data-pane="view"] #list {
+  background: var(--bp-corners), var(--bp-fill);
+}
+
+body[data-layout="blueprint"] #view {
+  padding: 6px;
+  background: var(--bp-corners), var(--bp-deep);
+}
+
+body[data-layout="blueprint"][data-backdrop] #view {
+  background: var(--bp-corners), color-mix(in srgb, var(--bp-deep) 96%, transparent) !important;
+}
+
+body[data-layout="blueprint"] .page-head {
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1.5px solid var(--bp-line);
+  box-shadow: 0 3px 0 -1.5px var(--bp-paper), 0 4px 0 -1px var(--bp-faint);
+}
+
+body[data-layout="blueprint"] .page-title {
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] .page-sub,
+body[data-layout="blueprint"] .save-state,
+body[data-layout="blueprint"] .muted,
+body[data-layout="blueprint"] .layout-desc,
+body[data-layout="blueprint"] .layout-mods,
+body[data-layout="blueprint"] .mod-line-desc,
+body[data-layout="blueprint"] .mod-source {
+  color: #b4d0ef;
+}
+
+body[data-layout="blueprint"] .panel,
+body[data-layout="blueprint"] .studio-card,
+body[data-layout="blueprint"] .settings-panel,
+body[data-layout="blueprint"] .stat,
+body[data-layout="blueprint"] .account {
+  background: transparent;
+  border: 1px solid var(--bp-faint);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .panel-title,
+body[data-layout="blueprint"] .section-title,
+body[data-layout="blueprint"] .pane-title {
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bp-cyan);
+}
+
+/* ---- the session list: a schedule of numbered details ---- */
+
+body[data-layout="blueprint"] .list-head {
+  display: none;
+}
+
+body[data-layout="blueprint"][data-pane="view"] #list > #listTop {
+  display: flex;
+}
+
+body[data-layout="blueprint"] #listTop .widget {
+  padding: 0;
+}
+
+body[data-layout="blueprint"] .bp-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body[data-layout="blueprint"] .bp-sheet-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--bp-line);
+}
+
+body[data-layout="blueprint"] .bp-sheet-title {
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-layout="blueprint"] .bp-sheet-no {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp-cyan);
+  white-space: nowrap;
+}
+
+/* A dimension line: |<- - - label - - ->| */
+body[data-layout="blueprint"] .bp-dim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 18px;
+  color: var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] .bp-dim-end {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  background: var(--bp-line);
+}
+
+body[data-layout="blueprint"] .bp-dim-run {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 14px;
+  height: 0;
+  margin-inline: -8px;
+  border-top: 1px dashed var(--bp-line);
+}
+
+body[data-layout="blueprint"] .bp-dim-run.from {
+  margin-right: 0;
+}
+
+body[data-layout="blueprint"] .bp-dim-run.to {
+  margin-left: 0;
+}
+
+body[data-layout="blueprint"] .bp-dim-run.from::before,
+body[data-layout="blueprint"] .bp-dim-run.to::after {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  width: 0;
+  height: 0;
+  border-block: 4px solid transparent;
+}
+
+body[data-layout="blueprint"] .bp-dim-run.from::before {
+  left: 0;
+  border-right: 10px solid var(--bp-line);
+}
+
+body[data-layout="blueprint"] .bp-dim-run.to::after {
+  right: 0;
+  border-left: 10px solid var(--bp-line);
+}
+
+body[data-layout="blueprint"] .bp-dim-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] #filterBox,
+body[data-layout="blueprint"] #list .filter {
+  border: 1px dashed var(--bp-line);
+  border-radius: 0;
+  background: var(--bp-deep);
+}
+
+body[data-layout="blueprint"] #sessions {
+  counter-reset: bp-item;
+}
+
+body[data-layout="blueprint"] #sessions .card {
+  position: relative;
+  border: 1px solid var(--bp-faint);
+  border-radius: 0;
+  background: var(--bp-corners), transparent;
+  box-shadow: none;
+  counter-increment: bp-item;
+}
+
+body[data-layout="blueprint"] #sessions .card::after {
+  content: counter(bp-item, decimal-leading-zero);
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font: 700 10px/1 var(--font);
+  letter-spacing: 0.1em;
+  color: rgb(207 230 255 / 70%);
+}
+
+body[data-layout="blueprint"] #sessions .card:hover:not(:disabled) {
+  border-color: var(--bp-line);
+  background: var(--bp-corners), rgb(143 230 255 / 7%);
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] #sessions .card[aria-current="true"] {
+  border: 1.5px solid var(--bp-cyan);
+  outline: 1px dashed var(--bp-cyan);
+  outline-offset: 3px;
+  background: var(--bp-corners), rgb(143 230 255 / 14%);
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] #sessions .card:focus-visible {
+  outline: 2px dashed var(--bp-cyan);
+  outline-offset: 3px;
+}
+
+body[data-layout="blueprint"][data-pane="view"] #sessions {
+  gap: 8px;
+}
+
+body[data-layout="blueprint"] #sessions .card .name {
+  font-family: var(--bp-letter);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] #sessions .card .meta,
+body[data-layout="blueprint"] #sessions .card .cwd,
+body[data-layout="blueprint"] #sessions .card .age {
+  color: #b4d0ef;
+}
+
+body[data-layout="blueprint"] #sessions .card .cwd {
+  font-family: var(--mono);
+}
+
+/* The agent's monogram is an item balloon: a circle with a leader. */
+body[data-layout="blueprint"] .avatar {
+  border-radius: 50%;
+  background: var(--bp-deep);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1.5px var(--bp-line);
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="blueprint"] .avatar .dot {
+  border-radius: 0;
+  border-color: var(--bp-deep);
+}
+
+body[data-layout="blueprint"] .dot {
+  border-radius: 0;
+  background: #9cf2bd;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .dot.exited {
+  background: #8fa9c9;
+}
+
+body[data-layout="blueprint"] .empty {
+  border: 1px dashed var(--bp-line);
+  background: var(--bp-fill);
+  border-radius: 0;
+}
+
+/* On the list page the schedule sits on the sheet with room around it, so
+ * the drawing shows. */
+@media (min-width: 900px) {
+  body[data-layout="blueprint"][data-pane="list"] #list {
+    flex: 0 1 auto;
+    width: min(1040px, 100%);
+    margin: 18px auto auto;
+    max-height: calc(100% - 36px);
+    padding: 22px 26px 28px;
+  }
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="blueprint"] .perm,
+body[data-layout="blueprint"] .size-note {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--bp-faint);
+  color: #f1f8ff;
+}
+
+body[data-layout="blueprint"] .perm-label,
+body[data-layout="blueprint"] .perm-order,
+body[data-layout="blueprint"] .perm-note {
+  color: #b4d0ef;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+body[data-layout="blueprint"] .perm-chip {
+  border: 1px solid var(--bp-line);
+  border-radius: 0;
+  background: var(--bp-deep);
+  color: #f1f8ff;
+}
+
+body[data-layout="blueprint"] .perm-flag {
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] #stage {
+  background: transparent;
+}
+
+body[data-layout="blueprint"] .slot-strip {
+  background: transparent;
+  border-block: 0;
+}
+
+body[data-layout="blueprint"] #viewTop .widget,
+body[data-layout="blueprint"] #viewBottom .widget {
+  padding: 4px 6px;
+}
+
+body[data-layout="blueprint"] .bp-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+body[data-layout="blueprint"] .bp-detail-tag {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b4d0ef;
+}
+
+body[data-layout="blueprint"] .bp-detail-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--bp-line);
+  border-radius: 50%;
+  color: #ffffff;
+  letter-spacing: 0;
+  font-size: 11px;
+}
+
+body[data-layout="blueprint"] .bp-detail-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--bp-letter);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] .bp-detail-dim {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body[data-layout="blueprint"] #terminal {
+  border: 1px solid var(--bp-faint);
+  background: var(--bp-deep);
+}
+
+body[data-layout="blueprint"] .dock {
+  background: var(--bp-fill);
+  border-color: var(--bp-faint);
+}
+
+body[data-layout="blueprint"] .keys {
+  background: transparent;
+  border: 0;
+  gap: 4px;
+}
+
+body[data-layout="blueprint"] .keys button {
+  border-radius: 0;
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="blueprint"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  background: var(--bp-cyan);
+  color: #06244d;
+  border-color: var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] #composer {
+  background: transparent;
+  border: 0;
+  border-top: 1px dashed var(--bp-faint);
+}
+
+body[data-layout="blueprint"][data-backdrop] #composer,
+body[data-layout="blueprint"][data-backdrop] .keys,
+body[data-layout="blueprint"][data-backdrop] .perm {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+body[data-layout="blueprint"] #compose {
+  border: 1px dashed var(--bp-line);
+  border-radius: 0;
+  background: var(--bp-deep);
+  color: #f1f8ff;
+  font-family: var(--font);
+}
+
+body[data-layout="blueprint"] #send {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+/* The title block, drawn as linework in the sheet's corner. */
+body[data-layout="blueprint"] .tb {
+  border: 1.5px solid var(--bp-line);
+  background: var(--bp-deep);
+  color: #ffffff;
+  font-family: var(--font);
+  max-width: 900px;
+}
+
+body[data-layout="blueprint"] .tb-cell {
+  border-color: var(--bp-faint);
+}
+
+body[data-layout="blueprint"] .tb-label {
+  color: var(--bp-cyan);
+  font-family: var(--bp-letter);
+}
+
+body[data-layout="blueprint"] .tb-value {
+  font-family: var(--bp-letter);
+  letter-spacing: 0.03em;
+}
+
+body[data-layout="blueprint"] .tb-logo {
+  color: var(--bp-cyan);
+}
+
+/* ---- the header: the drawing's top border ---- */
+
+body[data-layout="blueprint"] #bar {
+  background: rgb(8 37 82 / 92%);
+  border-bottom: 1.5px solid var(--bp-line);
+  box-shadow: 0 4px 0 -2.5px var(--bp-faint);
+  color: #f1f8ff;
+}
+
+/* No backdrop-filter on the header: it would make the phone's fixed tab bar
+ * (a child of the header) position against the header instead of the screen. */
+body[data-layout="blueprint"][data-backdrop] #bar {
+  background: rgb(8 37 82 / 92%);
+  backdrop-filter: none;
+}
+
+body[data-layout="blueprint"] #bar button.icon {
+  border-radius: 0;
+  color: #f1f8ff;
+}
+
+body[data-layout="blueprint"] #title strong {
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+body[data-layout="blueprint"] #title strong::before {
+  content: "+";
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bp-cyan);
+  box-shadow: inset 0 0 0 1.5px var(--bp-cyan);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+body[data-layout="blueprint"] #subtitle .sub-name {
+  color: #ffffff;
+  font-family: var(--bp-letter);
+  letter-spacing: 0.04em;
+}
+
+body[data-layout="blueprint"] #subtitle .sub-facts,
+body[data-layout="blueprint"] #subtitle::before {
+  color: #b4d0ef;
+}
+
+body[data-layout="blueprint"] #link {
+  color: #b4d0ef;
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] .status-dot {
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] .nav {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 4px;
+}
+
+body[data-layout="blueprint"] .nav-tab {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #b4d0ef;
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body[data-layout="blueprint"] .nav-tab:hover:not(:disabled) {
+  background: rgb(143 230 255 / 10%);
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] .nav-tab[aria-current="page"] {
+  border-color: var(--bp-line);
+  background: var(--bp-deep);
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] .nav-tab[aria-current="page"] .glyph {
+  color: var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] button.palette-toggle {
+  border: 1px solid var(--bp-faint);
+  background: transparent;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="blueprint"] .win,
+body[data-layout="blueprint"] .dialog,
+body[data-layout="blueprint"] .palette-box,
+body[data-layout="blueprint"] .menu-list {
+  border: 1.5px solid var(--bp-line);
+  outline: 1px solid var(--bp-faint);
+  outline-offset: 3px;
+  border-radius: 0;
+  background: var(--bp-corners), #0c3269;
+  color: #f1f8ff;
+  box-shadow: 0 12px 30px rgb(0 10 30 / 45%);
+}
+
+body[data-layout="blueprint"] .win-head {
+  border-bottom: 1px solid var(--bp-line);
+  background: var(--bp-deep);
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] .win-title,
+body[data-layout="blueprint"] .dialog-title {
+  font-family: var(--bp-letter);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+
+body[data-layout="blueprint"] .win-body {
+  background: transparent;
+}
+
+body[data-layout="blueprint"] .palette-item {
+  border-radius: 0;
+}
+
+body[data-layout="blueprint"] .palette-item[aria-selected="true"] {
+  background: rgb(143 230 255 / 16%);
+  box-shadow: inset 3px 0 0 var(--bp-cyan);
+  color: #ffffff;
+}
+
+body[data-layout="blueprint"] .menu-item {
+  border-radius: 0;
+  border: 0;
+}
+
+body[data-layout="blueprint"] .menu-item:hover:not(:disabled),
+body[data-layout="blueprint"] .menu-item:focus-visible {
+  background: rgb(143 230 255 / 16%);
+}
+
+body[data-layout="blueprint"] #toast {
+  border-radius: 0;
+  border: 1.5px solid var(--bp-cyan);
+  background: var(--bp-deep);
+  color: #ffffff;
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="blueprint"] .studio-tabs,
+body[data-layout="blueprint"] .settings-toc {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .studio-tab,
+body[data-layout="blueprint"] .toc-link {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11.5px;
+}
+
+body[data-layout="blueprint"] .studio-tab[aria-selected="true"] {
+  background: var(--bp-deep);
+  color: #ffffff;
+  border-color: var(--bp-line);
+  box-shadow: inset 0 -3px 0 var(--bp-cyan);
+}
+
+body[data-layout="blueprint"] .layout-card,
+body[data-layout="blueprint"] .theme-card {
+  border: 1px solid var(--bp-faint);
+  border-radius: 0;
+  background: var(--bp-corners), transparent;
+  box-shadow: none;
+}
+
+body[data-layout="blueprint"] .layout-card.active,
+body[data-layout="blueprint"] .theme-card[aria-checked="true"] {
+  border-color: var(--bp-cyan);
+  outline: 1px dashed var(--bp-cyan);
+  outline-offset: 3px;
+}
+
+body[data-layout="blueprint"] .layout-preview {
+  border-radius: 0;
+  border-color: var(--bp-faint);
+}
+
+body[data-layout="blueprint"] .mod-line {
+  border-color: var(--bp-faint);
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="blueprint"] main {
+    padding: 8px 8px 8px;
+    gap: 8px;
+  }
+
+  body[data-layout="blueprint"]:not([data-pane="view"]) main {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="blueprint"] #list,
+  body[data-layout="blueprint"] #view,
+  body[data-layout="blueprint"] #files,
+  body[data-layout="blueprint"] #usage,
+  body[data-layout="blueprint"] #settings,
+  body[data-layout="blueprint"] #studio,
+  body[data-layout="blueprint"] #page {
+    outline-offset: 3px;
+  }
+
+  body[data-layout="blueprint"] #view {
+    padding: 4px;
+  }
+
+  body[data-layout="blueprint"] .nav {
+    background: rgb(8 37 82 / 96%);
+    border-top: 1.5px solid var(--bp-line);
+    box-shadow: none;
+  }
+
+  body[data-layout="blueprint"] .nav-tab[aria-current="page"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--bp-cyan);
+    box-shadow: inset 0 3px 0 var(--bp-cyan);
+  }
+
+  body[data-layout="blueprint"] .bp-detail-tag {
+    display: none;
+  }
+
+  body[data-layout="blueprint"] .bp-detail-name {
+    max-width: 45%;
+  }
+
+  body[data-layout="blueprint"] #linkLabel {
+    display: none;
+  }
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="blueprint"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, .bp-sheet-no, .bp-dim-label, .bp-detail-tag, .tb-label, .perm-label, #daily text, .meter-resets, .toc-link, .theme-tag, .btn, .studio-tab, .layout-mods) {
+  font-size: 12px;
+}
+
+body[data-layout="blueprint"]:lang(zh) :is(.nav-label, .bp-sheet-title, .bp-sheet-no, .bp-dim-label, .bp-detail-tag, .tb-label, .chip, #grade, .perm-label, #send, .page-title, .panel-title, .pane-title, .toc-link, .section-title, .btn, .pill, .studio-tab, .badge) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

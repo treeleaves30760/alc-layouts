@@ -1,0 +1,813 @@
+/* Sumi - ink on paper for the alc page. Quiet on purpose: hairlines instead
+ * of boxes, wide margins, a serif hand, ink black and one vermilion seal.
+ * Every rule is scoped to the layout, so this file does nothing elsewhere. */
+
+body[data-layout="sumi"] {
+  --sumi-ink: #1c1a17;
+  --sumi-grey: #5a554c;
+  --sumi-hair: #d8cfbe;
+  --sumi-paper: #f6f2e9;
+  --sumi-sheet: rgb(250 247 240 / 90%);
+  --sumi-seal: #b3301c;
+  --font: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  background: var(--sumi-paper);
+  font: 14px/1.7 var(--font);
+  color: var(--sumi-ink);
+  letter-spacing: 0.02em;
+}
+
+body[data-layout="sumi"][data-backdrop] {
+  background: transparent;
+}
+
+/* ---- controls: hairline, quiet ---- */
+
+body[data-layout="sumi"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab):not(.enso-button), .btn, .menu > summary) {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--sumi-ink);
+  box-shadow: none;
+  font-family: var(--font);
+  font-weight: 400;
+}
+
+body[data-layout="sumi"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip):not(.nav-tab):not(.enso-button), .btn):hover:not(:disabled) {
+  border-color: var(--sumi-ink);
+  background: rgb(255 255 255 / 45%);
+}
+
+body[data-layout="sumi"] .btn {
+  letter-spacing: 0.08em;
+}
+
+/* The send button is the one solid seal; other main actions are drawn in it. */
+body[data-layout="sumi"] #send {
+  border-color: var(--sumi-seal);
+  background: var(--sumi-seal);
+  color: #ffffff;
+}
+
+body[data-layout="sumi"] #send:hover:not(:disabled) {
+  background: #9c2715;
+  border-color: #9c2715;
+}
+
+body[data-layout="sumi"] .btn.accent {
+  border-color: var(--sumi-seal);
+  background: transparent;
+  color: var(--sumi-seal);
+}
+
+body[data-layout="sumi"] .btn.accent:hover:not(:disabled) {
+  background: #f4e1da;
+  border-color: var(--sumi-seal);
+}
+
+body[data-layout="sumi"] .btn.danger {
+  color: var(--sumi-seal);
+}
+
+body[data-layout="sumi"] :focus-visible {
+  outline: 1.5px solid var(--sumi-ink);
+  outline-offset: 3px;
+}
+
+body[data-layout="sumi"] .text-input,
+body[data-layout="sumi"] select,
+body[data-layout="sumi"] textarea,
+body[data-layout="sumi"] input[type="text"],
+body[data-layout="sumi"] input[type="search"],
+body[data-layout="sumi"] input[type="number"] {
+  border: 0;
+  border-bottom: 1px solid var(--sumi-hair);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--sumi-ink);
+  box-shadow: none;
+  font-family: var(--font);
+}
+
+body[data-layout="sumi"] select {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background-color: rgb(255 255 255 / 50%);
+}
+
+body[data-layout="sumi"] .pill,
+body[data-layout="sumi"] .badge,
+body[data-layout="sumi"] .chip {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: rgb(250 247 240 / 85%);
+  color: var(--sumi-grey);
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] .chip.ok,
+body[data-layout="sumi"] .pill.ok,
+body[data-layout="sumi"] .badge.ok,
+body[data-layout="sumi"] .chip.accent,
+body[data-layout="sumi"] .pill.accent {
+  color: var(--sumi-ink);
+  border-color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .chip.warn,
+body[data-layout="sumi"] .chip.danger,
+body[data-layout="sumi"] .pill.danger {
+  color: var(--sumi-seal);
+  border-color: var(--sumi-seal);
+  background: rgb(250 247 240 / 85%);
+}
+
+body[data-layout="sumi"] .pill.operator {
+  color: var(--sumi-ink);
+  border-color: var(--sumi-ink);
+  background: transparent;
+}
+
+body[data-layout="sumi"] .switch-track {
+  background: var(--sumi-hair);
+}
+
+body[data-layout="sumi"] .switch input:checked + .switch-track {
+  background: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .segmented {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 14px;
+}
+
+body[data-layout="sumi"] .segmented button {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 2px;
+  color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .segmented button[aria-checked="true"],
+body[data-layout="sumi"] .segmented button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--sumi-ink);
+  box-shadow: inset 0 -1.5px 0 var(--sumi-ink);
+}
+
+body[data-layout="sumi"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body[data-layout="sumi"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body[data-layout="sumi"] ::-webkit-scrollbar-thumb {
+  background: rgb(28 26 23 / 18%);
+  border-radius: 4px;
+}
+
+/* ---- the page: paper with wide margins ---- */
+
+body[data-layout="sumi"] main {
+  padding: 28px 32px;
+  gap: 32px;
+  background: transparent;
+}
+
+body[data-layout="sumi"] #list,
+body[data-layout="sumi"] #files,
+body[data-layout="sumi"] #usage,
+body[data-layout="sumi"] #settings,
+body[data-layout="sumi"] #studio,
+body[data-layout="sumi"] #page {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-layout="sumi"][data-backdrop][data-pane="view"] #list {
+  background: transparent;
+}
+
+body[data-layout="sumi"] #usage,
+body[data-layout="sumi"] #settings,
+body[data-layout="sumi"] #studio,
+body[data-layout="sumi"] #page,
+body[data-layout="sumi"] #files {
+  background: var(--sumi-sheet);
+  border: 1px solid var(--sumi-hair);
+}
+
+body[data-layout="sumi"] #view,
+body[data-layout="sumi"][data-backdrop] #view {
+  padding: 20px 24px 16px;
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: #f8f5ee !important;
+  box-shadow: 0 18px 40px -24px rgb(28 26 23 / 30%);
+}
+
+body[data-layout="sumi"] .page-head {
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--sumi-hair);
+}
+
+body[data-layout="sumi"] .page-title {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .page-sub,
+body[data-layout="sumi"] .save-state,
+body[data-layout="sumi"] .muted,
+body[data-layout="sumi"] .layout-desc,
+body[data-layout="sumi"] .layout-mods,
+body[data-layout="sumi"] .mod-line-desc,
+body[data-layout="sumi"] .mod-source {
+  color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .panel,
+body[data-layout="sumi"] .studio-card,
+body[data-layout="sumi"] .settings-panel,
+body[data-layout="sumi"] .stat,
+body[data-layout="sumi"] .account {
+  border: 0;
+  border-top: 1px solid var(--sumi-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] .panel-title,
+body[data-layout="sumi"] .section-title,
+body[data-layout="sumi"] .pane-title {
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--sumi-ink);
+}
+
+/* ---- the session list: a column of brushed lines ---- */
+
+body[data-layout="sumi"] .list-head {
+  display: none;
+}
+
+body[data-layout="sumi"][data-pane="view"] #list > #listTop,
+body[data-layout="sumi"][data-pane="view"] #list > #listBottom {
+  display: flex;
+}
+
+body[data-layout="sumi"] #listTop .widget,
+body[data-layout="sumi"] #listBottom .widget {
+  padding: 0;
+}
+
+body[data-layout="sumi"] .sumi-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sumi-hair);
+}
+
+body[data-layout="sumi"] .sumi-seal {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  background: var(--sumi-seal);
+  color: #ffffff;
+  font: 17px/1 var(--font);
+  box-shadow: inset 0 0 0 2px var(--sumi-seal), inset 0 0 0 3px rgb(255 255 255 / 55%);
+}
+
+body[data-layout="sumi"] .sumi-heading-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body[data-layout="sumi"] .sumi-word {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+}
+
+body[data-layout="sumi"] .sumi-sub {
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: var(--sumi-grey);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-layout="sumi"] #list .filter {
+  border: 0;
+  border-bottom: 1px solid var(--sumi-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] #sessions,
+body[data-layout="sumi"][data-pane="view"] #sessions {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+body[data-layout="sumi"] #sessions > li {
+  min-width: 0;
+}
+
+body[data-layout="sumi"] #sessions .card,
+body[data-layout="sumi"][data-pane="view"] #sessions .card {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid var(--sumi-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 18px 8px 18px 22px;
+  gap: 16px;
+}
+
+body[data-layout="sumi"] #sessions .card:hover:not(:disabled),
+body[data-layout="sumi"][data-pane="view"] #sessions .card:hover:not(:disabled) {
+  background: rgb(250 247 240 / 75%);
+  box-shadow: none;
+}
+
+/* The open session carries the seal: a small vermilion stamp at its edge. */
+body[data-layout="sumi"] #sessions .card[aria-current="true"],
+body[data-layout="sumi"][data-pane="view"] #sessions .card[aria-current="true"] {
+  background: rgb(250 247 240 / 88%);
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] #sessions .card[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 22px;
+  width: 8px;
+  height: 22px;
+  border-radius: 1px;
+  background: var(--sumi-seal);
+}
+
+body[data-layout="sumi"] #sessions .card:focus-visible {
+  outline: 1.5px solid var(--sumi-ink);
+  outline-offset: -2px;
+}
+
+body[data-layout="sumi"] #sessions .card.exited {
+  opacity: 0.8;
+}
+
+body[data-layout="sumi"] #sessions .card .name {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #sessions .card .meta,
+body[data-layout="sumi"] #sessions .card .cwd,
+body[data-layout="sumi"] #sessions .card .age {
+  color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] #sessions .card .meta {
+  font-style: italic;
+}
+
+body[data-layout="sumi"] .avatar,
+body[data-layout="sumi"][data-pane="view"] .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sumi-ink);
+  box-shadow: inset 0 0 0 1px var(--sumi-ink);
+  font: 400 12px/1 var(--font);
+  text-transform: lowercase;
+}
+
+body[data-layout="sumi"] .avatar .dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .dot {
+  background: var(--sumi-ink);
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] .dot.exited {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .empty {
+  background: transparent;
+  border: 0;
+}
+
+body[data-layout="sumi"] .enso {
+  padding-top: 24px;
+}
+
+@media (min-width: 900px) {
+  body[data-layout="sumi"][data-pane="view"] #sessions .card {
+    padding-block: 14px;
+  }
+
+  body[data-layout="sumi"][data-pane="view"] .enso-button {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-layout="sumi"][data-pane="list"] #list {
+    padding-top: 36px;
+  }
+
+  body[data-layout="sumi"][data-pane="list"] #list > * {
+    max-width: 680px;
+  }
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="sumi"] .perm,
+body[data-layout="sumi"] .size-note,
+body[data-layout="sumi"][data-backdrop] .perm {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-bottom: 1px solid var(--sumi-hair);
+  color: var(--sumi-ink);
+  padding-inline: 0;
+}
+
+body[data-layout="sumi"] .perm-label,
+body[data-layout="sumi"] .perm-order,
+body[data-layout="sumi"] .perm-note {
+  color: var(--sumi-grey);
+  letter-spacing: 0.1em;
+}
+
+body[data-layout="sumi"] .perm-chip {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #stage {
+  background: transparent;
+}
+
+body[data-layout="sumi"] #terminal {
+  background: #f8f5ee;
+  padding-top: 10px;
+}
+
+body[data-layout="sumi"] .dock {
+  background: var(--sumi-sheet);
+  border-color: var(--sumi-hair);
+}
+
+body[data-layout="sumi"] .keys,
+body[data-layout="sumi"][data-backdrop] .keys {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  border-top: 1px solid var(--sumi-hair);
+  gap: 8px;
+  padding-inline: 0;
+}
+
+body[data-layout="sumi"] .keys button {
+  border-color: transparent;
+  font-family: var(--font);
+  color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .keys button:hover:not(:disabled) {
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  color: var(--sumi-ink);
+  border-color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #composer,
+body[data-layout="sumi"][data-backdrop] #composer {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  padding-inline: 0;
+  gap: 16px;
+}
+
+body[data-layout="sumi"] #compose {
+  border: 0;
+  border-bottom: 1px solid var(--sumi-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sumi-ink);
+  font: 15px/1.6 var(--font);
+}
+
+body[data-layout="sumi"] #compose::placeholder {
+  color: #8a8273;
+  font-style: italic;
+}
+
+body[data-layout="sumi"] #send {
+  border-radius: 2px;
+  letter-spacing: 0.2em;
+  padding-inline: 22px;
+}
+
+/* ---- the header: almost nothing ---- */
+
+body[data-layout="sumi"] #bar,
+body[data-layout="sumi"][data-backdrop] #bar {
+  background: rgb(246 242 233 / 92%);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--sumi-hair);
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #bar button.icon {
+  border-color: transparent;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #bar button.icon:hover:not(:disabled) {
+  border-color: var(--sumi-hair);
+}
+
+body[data-layout="sumi"] #title strong {
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+}
+
+body[data-layout="sumi"] #title strong::before {
+  content: "墨";
+  border-radius: 3px;
+  background: var(--sumi-seal);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--sumi-seal), inset 0 0 0 3px rgb(255 255 255 / 55%);
+  font: 15px/1 var(--font);
+  letter-spacing: 0;
+}
+
+body[data-layout="sumi"] #subtitle::before {
+  color: var(--sumi-hair);
+}
+
+body[data-layout="sumi"] #subtitle .sub-name {
+  font-weight: 600;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] #subtitle .sub-facts,
+body[data-layout="sumi"] #link {
+  color: var(--sumi-grey);
+}
+
+body[data-layout="sumi"] .status-dot {
+  background: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .nav {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 18px;
+}
+
+body[data-layout="sumi"] .nav-tab {
+  border-radius: 0;
+  padding-inline: 2px;
+  background: transparent;
+  color: var(--sumi-grey);
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+body[data-layout="sumi"] .nav-tab .glyph {
+  display: none;
+}
+
+body[data-layout="sumi"] .nav-tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .nav-tab[aria-current="page"] {
+  background: transparent;
+  color: var(--sumi-ink);
+  box-shadow: inset 0 -1.5px 0 var(--sumi-seal);
+}
+
+body[data-layout="sumi"] button.palette-toggle {
+  border: 1px solid var(--sumi-hair);
+  background: transparent;
+}
+
+/* ---- windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="sumi"] .win,
+body[data-layout="sumi"] .dialog,
+body[data-layout="sumi"] .palette-box,
+body[data-layout="sumi"] .menu-list {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: #faf7f0;
+  color: var(--sumi-ink);
+  box-shadow: 0 24px 60px -28px rgb(28 26 23 / 40%);
+}
+
+body[data-layout="sumi"] .win-head {
+  background: transparent;
+  border-bottom: 1px solid var(--sumi-hair);
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .win-title,
+body[data-layout="sumi"] .dialog-title {
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+
+body[data-layout="sumi"] .win-body {
+  background: transparent;
+}
+
+body[data-layout="sumi"] .palette-item {
+  border-radius: 0;
+}
+
+body[data-layout="sumi"] .palette-item[aria-selected="true"] {
+  background: #efe9dc;
+  box-shadow: inset 2px 0 0 var(--sumi-seal);
+  color: var(--sumi-ink);
+}
+
+body[data-layout="sumi"] .menu-item {
+  border: 0;
+  border-radius: 0;
+}
+
+body[data-layout="sumi"] .menu-item:hover:not(:disabled),
+body[data-layout="sumi"] .menu-item:focus-visible {
+  background: #efe9dc;
+}
+
+body[data-layout="sumi"] #toast {
+  border-radius: 2px;
+  border: 1px solid var(--sumi-hair);
+  background: #faf7f0;
+  color: var(--sumi-ink);
+  box-shadow: 0 12px 30px -18px rgb(28 26 23 / 45%);
+}
+
+/* ---- studio and settings ---- */
+
+body[data-layout="sumi"] .studio-tabs,
+body[data-layout="sumi"] .settings-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 16px;
+}
+
+body[data-layout="sumi"] .studio-tab,
+body[data-layout="sumi"] .toc-link {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sumi-grey);
+  letter-spacing: 0.1em;
+}
+
+body[data-layout="sumi"] .studio-tab[aria-selected="true"] {
+  background: transparent;
+  color: var(--sumi-ink);
+  box-shadow: inset 0 -1.5px 0 var(--sumi-seal);
+}
+
+body[data-layout="sumi"] .layout-card,
+body[data-layout="sumi"] .theme-card {
+  border: 1px solid var(--sumi-hair);
+  border-radius: 2px;
+  background: #faf7f0;
+  box-shadow: none;
+}
+
+body[data-layout="sumi"] .layout-card.active,
+body[data-layout="sumi"] .theme-card[aria-checked="true"] {
+  border-color: var(--sumi-ink);
+  box-shadow: inset 3px 0 0 var(--sumi-seal);
+}
+
+body[data-layout="sumi"] .layout-preview {
+  border-radius: 0;
+  border-color: var(--sumi-hair);
+}
+
+body[data-layout="sumi"] .mod-line {
+  border-color: var(--sumi-hair);
+}
+
+/* ---- a phone ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="sumi"] main {
+    padding: 14px 14px;
+    gap: 14px;
+  }
+
+  body[data-layout="sumi"]:not([data-pane="view"]) main {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="sumi"] #view,
+  body[data-layout="sumi"][data-backdrop] #view {
+    padding: 10px 12px 10px;
+  }
+
+  body[data-layout="sumi"] .nav {
+    background: rgb(246 242 233 / 96%);
+    border-top: 1px solid var(--sumi-hair);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  body[data-layout="sumi"] .nav-tab .glyph {
+    display: block;
+  }
+
+  body[data-layout="sumi"] .nav-tab[aria-current="page"] {
+    color: var(--sumi-ink);
+    box-shadow: inset 0 1.5px 0 var(--sumi-seal);
+  }
+
+  body[data-layout="sumi"] #linkLabel {
+    display: none;
+  }
+
+  body[data-layout="sumi"] .studio-tabs,
+  body[data-layout="sumi"] .settings-toc {
+    gap: 6px;
+  }
+
+  body[data-layout="sumi"] .studio-tab,
+  body[data-layout="sumi"] .toc-link {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="sumi"]:lang(zh) :is(.nav-label, #daily text, .meter-resets, .layout-mods, .chip, #grade, .pill, .badge, .theme-tag) {
+  font-size: 12px;
+}
+
+body[data-layout="sumi"]:lang(zh) :is(.nav-label, .sumi-word, .sumi-date, .sumi-count, .enso-word, .enso-label, .perm-label, #send, .page-title, .toc-link, .btn, .studio-tab, .chip, .pill, .badge, .panel-title, .pane-title, .section-title) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+}

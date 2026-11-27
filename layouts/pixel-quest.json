@@ -1,0 +1,49 @@
+{
+  "name": "Pixel Quest",
+  "description": "An 8-bit adventure: chunky pixel frames on a bright sky, every session a party member with a pixel portrait and a level, the prompt a dialogue box, and to-dos as quests that earn XP.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "pixel-quest-skin",
+    "party",
+    "quest-log"
+  ],
+  "theme": "pixel-quest",
+  "density": "comfortable",
+  "layout": {
+    "slots": {
+      "bar": [
+        {
+          "widget": "quest-log/badge",
+          "options": {}
+        }
+      ],
+      "list.top": [
+        {
+          "widget": "pixel-quest-skin/party-title",
+          "options": {}
+        }
+      ],
+      "view.top": [
+        {
+          "widget": "pixel-quest-skin/banner",
+          "options": {}
+        }
+      ],
+      "card": [
+        {
+          "widget": "party/member",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "Monaco, \"Lucida Console\", \"Courier New\", ui-monospace, monospace",
+    "lineHeight": 1.2,
+    "cursorStyle": "block",
+    "cursorBlink": true
+  }
+}

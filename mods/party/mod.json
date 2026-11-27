@@ -1,0 +1,6 @@
+{
+  "name": "Party",
+  "description": "Every session card becomes a party member: a pixel portrait generated from the session's id, its class (the agent), a level that grows with time running, an EXP bar and a working or ended status.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

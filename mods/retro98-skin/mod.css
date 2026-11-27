@@ -1,0 +1,1032 @@
+/* Retro 98 - a late-90s desktop for the alc page. Original art: the bevel
+ * recipe, the caption colours, every stripe and pattern below are drawn here
+ * in CSS, not copied from a library or a product. Every rule is scoped to the layout, so this
+ * file does nothing under any other one. */
+
+body[data-layout="retro98"] {
+  /* Our own bevel: three hairlines (warm highlight top-left, a near-black
+   * edge and one soft shade bottom-right), not the classic four-ring recipe. */
+  --r98-face: #c6c3bc;
+  --r98-lit: #fbfaf5;
+  --r98-shade: #85818a;
+  --r98-dark: #26232b;
+  --r98-ink: #4c1830;
+  --r98-out: inset 1px 1px 0 var(--r98-lit), inset -1px -1px 0 var(--r98-dark), inset -2px -2px 0 var(--r98-shade);
+  --r98-in: inset 1px 1px 0 var(--r98-dark), inset 2px 2px 0 var(--r98-shade), inset -1px -1px 0 var(--r98-lit);
+  --r98-field: inset 1px 1px 0 var(--r98-shade), inset 2px 2px 0 var(--r98-dark), inset -1px -1px 0 var(--r98-lit);
+  --r98-etch: inset 1px 1px 0 var(--r98-shade), inset -1px -1px 0 var(--r98-lit);
+  /* Caption bars: wine to brick, our own pair (white text 7.2:1 at the light end). */
+  --r98-caption: linear-gradient(90deg, #4c1830, #8e3d4c);
+  --font: Tahoma, Verdana, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  background: #0f7f7a;
+  font: 13px/1.4 var(--font);
+  color: #000000;
+}
+
+/* ---- every control: square, bevelled, silver ---- */
+
+body[data-layout="retro98"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn, .menu > summary) {
+  border: 0;
+  border-radius: 0;
+  background: var(--r98-face);
+  color: #000000;
+  box-shadow: var(--r98-out);
+  font-family: var(--font);
+}
+
+body[data-layout="retro98"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):hover:not(:disabled) {
+  background: #c8c8c8;
+}
+
+body[data-layout="retro98"] :where(button:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip), .btn):active:not(:disabled),
+body[data-layout="retro98"] .btn[aria-pressed="true"],
+body[data-layout="retro98"] .menu[open] > summary {
+  box-shadow: var(--r98-in);
+  background: var(--r98-face);
+}
+
+body[data-layout="retro98"] button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+body[data-layout="retro98"] .btn.accent {
+  color: #000000;
+  background: var(--r98-face);
+  font-weight: 700;
+  outline: 1px solid #000000;
+  outline-offset: -1px;
+}
+
+body[data-layout="retro98"] .btn.danger {
+  color: #a00000;
+}
+
+body[data-layout="retro98"] :focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+  box-shadow: var(--r98-out);
+}
+
+body[data-layout="retro98"] input:focus-visible,
+body[data-layout="retro98"] select:focus-visible,
+body[data-layout="retro98"] textarea:focus-visible {
+  outline: 2px solid var(--r98-ink);
+  outline-offset: 0;
+  box-shadow: var(--r98-field);
+}
+
+body[data-layout="retro98"] .text-input,
+body[data-layout="retro98"] select,
+body[data-layout="retro98"] textarea,
+body[data-layout="retro98"] input[type="text"],
+body[data-layout="retro98"] input[type="search"],
+body[data-layout="retro98"] input[type="number"] {
+  border: 0;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: var(--r98-field);
+  font-family: var(--font);
+}
+
+body[data-layout="retro98"] .pill,
+body[data-layout="retro98"] .badge,
+body[data-layout="retro98"] .chip {
+  border-radius: 0;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+}
+
+body[data-layout="retro98"] .pill.operator {
+  background: var(--r98-ink);
+  color: #ffffff;
+  border-color: var(--r98-ink);
+}
+
+body[data-layout="retro98"] .pill.ok {
+  color: #004d00;
+}
+
+body[data-layout="retro98"] .switch-track {
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--r98-field);
+}
+
+body[data-layout="retro98"] .switch-track::after,
+body[data-layout="retro98"] .switch-track::before {
+  border-radius: 0;
+  background: var(--r98-face);
+  box-shadow: var(--r98-out);
+}
+
+body[data-layout="retro98"] .switch input:checked + .switch-track {
+  background: var(--r98-ink);
+}
+
+body[data-layout="retro98"] .segmented {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 2px;
+}
+
+body[data-layout="retro98"] .segmented button {
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] .segmented button[aria-checked="true"]:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip),
+body[data-layout="retro98"] .segmented button[aria-pressed="true"]:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  box-shadow: var(--r98-in);
+  background: repeating-conic-gradient(var(--r98-face) 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  font-weight: 700;
+}
+
+/* ---- scrollbars ---- */
+
+body[data-layout="retro98"] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+body[data-layout="retro98"] ::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--r98-face) 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+}
+
+body[data-layout="retro98"] ::-webkit-scrollbar-thumb {
+  background: var(--r98-face);
+  box-shadow: var(--r98-out);
+}
+
+/* ---- the desktop and its windows ---- */
+
+body[data-layout="retro98"] main {
+  padding: 8px;
+  gap: 8px;
+  background: transparent;
+}
+
+body[data-layout="retro98"] #list,
+body[data-layout="retro98"] #view,
+body[data-layout="retro98"] #files,
+body[data-layout="retro98"] #usage,
+body[data-layout="retro98"] #settings,
+body[data-layout="retro98"] #studio,
+body[data-layout="retro98"] #page {
+  background: var(--r98-face);
+  box-shadow: var(--r98-out);
+  border: 0;
+  padding: 3px;
+}
+
+body[data-layout="retro98"] #usage,
+body[data-layout="retro98"] #settings,
+body[data-layout="retro98"] #studio,
+body[data-layout="retro98"] #page {
+  padding: 0 0 var(--s4);
+}
+
+/* Page titles are caption bars. */
+body[data-layout="retro98"] .page-head {
+  margin: 3px 3px var(--s3);
+  padding: 3px 6px;
+  background: var(--r98-caption);
+  color: #ffffff;
+  align-items: center;
+}
+
+body[data-layout="retro98"] .page-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+body[data-layout="retro98"] .page-sub,
+body[data-layout="retro98"] .save-state {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+body[data-layout="retro98"] .page-head .segmented button {
+  min-height: 22px;
+  padding: 1px 8px;
+}
+
+body[data-layout="retro98"] #usage > *:not(.page-head),
+body[data-layout="retro98"] #settings > *:not(.page-head),
+body[data-layout="retro98"] #studio > *:not(.page-head) {
+  padding-inline: var(--s3);
+}
+
+/* Group boxes rather than cards. */
+body[data-layout="retro98"] .panel,
+body[data-layout="retro98"] .studio-card,
+body[data-layout="retro98"] .settings-panel,
+body[data-layout="retro98"] .stat {
+  background: var(--r98-face);
+  border: 1px solid #808080;
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff;
+}
+
+body[data-layout="retro98"] .panel-title,
+body[data-layout="retro98"] .section-title,
+body[data-layout="retro98"] .pane-title {
+  color: #000000;
+  letter-spacing: 0;
+}
+
+/* ---- the session list: a list view in a window ---- */
+
+body[data-layout="retro98"] .list-head {
+  display: none;
+}
+
+body[data-layout="retro98"] #list > * {
+  max-width: none;
+}
+
+/* The title bar stays over the list when it is the rail beside a session. */
+body[data-layout="retro98"][data-pane="view"] #list > #listTop {
+  display: flex;
+}
+
+body[data-layout="retro98"] #list .filter {
+  margin: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--r98-field);
+}
+
+body[data-layout="retro98"] #sessions {
+  margin: 0 4px;
+  padding: 2px;
+  gap: 0;
+  background: #ffffff;
+  box-shadow: var(--r98-field);
+}
+
+body[data-layout="retro98"] #sessions .card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 6px 8px;
+}
+
+body[data-layout="retro98"] #sessions .card:hover:not(:disabled) {
+  background: #e8e8f4;
+  box-shadow: none;
+}
+
+body[data-layout="retro98"] #sessions .card[aria-current="true"] {
+  background: var(--r98-ink);
+  box-shadow: none;
+}
+
+body[data-layout="retro98"] #sessions .card[aria-current="true"] *,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] .meta,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] .cwd,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] .age {
+  color: #ffffff;
+}
+
+/* Chips keep their own ink on the selected row: white text on a white chip
+ * was an empty box. */
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill, .badge, .perm-flag),
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill, .badge, .perm-flag) * {
+  color: #000000;
+  background: #ffffff;
+  border-color: #000000;
+}
+
+body[data-layout="retro98"] #sessions .card :is(.chip, .pill).danger,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill).danger {
+  color: #a00000;
+  border-color: #a00000;
+}
+
+body[data-layout="retro98"] #sessions .card :is(.chip, .pill).warn,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill).warn {
+  color: #7a4a00;
+  border-color: #7a4a00;
+}
+
+body[data-layout="retro98"] #sessions .card :is(.chip, .pill).ok,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill).ok {
+  color: #004d00;
+  border-color: #004d00;
+}
+
+body[data-layout="retro98"] #sessions .card :is(.chip, .pill).accent,
+body[data-layout="retro98"] #sessions .card[aria-current="true"] :is(.chip, .pill).accent {
+  color: var(--r98-ink);
+  border-color: var(--r98-ink);
+}
+
+body[data-layout="retro98"] #sessions .card:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+body[data-layout="retro98"] #sessions .card .name {
+  font-weight: 700;
+}
+
+body[data-layout="retro98"] #sessions .card .meta,
+body[data-layout="retro98"] #sessions .card .cwd,
+body[data-layout="retro98"] #sessions .card .age {
+  color: #2b2b2b;
+}
+
+body[data-layout="retro98"] .avatar {
+  border-radius: 0;
+  box-shadow: var(--r98-out);
+  background: var(--r98-face);
+  color: var(--r98-ink);
+}
+
+body[data-layout="retro98"] .dot {
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] .empty {
+  background: #ffffff;
+  box-shadow: var(--r98-field);
+  margin: 4px;
+}
+
+/* The list page is a window on the desktop, sized to what it holds, so the
+ * wallpaper shows around it. */
+@media (min-width: 641px) {
+  body[data-layout="retro98"][data-pane="list"] main {
+    padding: 32px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  body[data-layout="retro98"][data-pane="list"] #list {
+    padding: 3px 3px 8px;
+    flex: 0 1 920px;
+    max-height: 100%;
+    padding-bottom: 8px;
+  }
+
+  body[data-layout="retro98"][data-pane="list"] #list > * {
+    max-width: none;
+  }
+}
+
+/* ---- title bars (the skin's widgets) ---- */
+
+body[data-layout="retro98"] #listTop,
+body[data-layout="retro98"] #viewTop {
+  padding: 0;
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+
+body[data-layout="retro98"] #listTop .widget,
+body[data-layout="retro98"] #viewTop .widget {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-layout="retro98"] .r98-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 2px 3px 2px 5px;
+  background: var(--r98-caption);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+body[data-layout="retro98"] .r98-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+body[data-layout="retro98"] .r98-sub,
+body[data-layout="retro98"] .r98-count {
+  font-weight: 400;
+  color: #f3dfe4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+body[data-layout="retro98"] .r98-spacer {
+  flex: 1 1 auto;
+}
+
+body[data-layout="retro98"] .r98-caption {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font: 700 12px/1 var(--font);
+}
+
+/* ---- the coding view ---- */
+
+body[data-layout="retro98"] #view {
+  min-width: 0;
+}
+
+body[data-layout="retro98"] .perm,
+body[data-layout="retro98"] .size-note {
+  background: var(--r98-face);
+  border: 0;
+  box-shadow: inset 0 -1px #808080, inset 0 -2px #ffffff;
+  color: #000000;
+}
+
+body[data-layout="retro98"] .perm-chip {
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--r98-field);
+  color: #000000;
+}
+
+body[data-layout="retro98"] .perm-label,
+body[data-layout="retro98"] .perm-order,
+body[data-layout="retro98"] .perm-note {
+  color: #000000;
+}
+
+body[data-layout="retro98"] .perm-flag {
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] #stage {
+  padding: 3px;
+  background: var(--r98-face);
+}
+
+body[data-layout="retro98"] #terminal {
+  background: #000000;
+  box-shadow: var(--r98-field);
+  padding: 2px;
+}
+
+body[data-layout="retro98"] .dock {
+  background: var(--r98-face);
+  border-color: #808080;
+}
+
+body[data-layout="retro98"] .keys {
+  background: var(--r98-face);
+  border: 0;
+  gap: 3px;
+}
+
+body[data-layout="retro98"] .keys button {
+  border-radius: 0;
+  min-width: 34px;
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+body[data-layout="retro98"] .keys button.held:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  box-shadow: var(--r98-in);
+  background: repeating-conic-gradient(var(--r98-face) 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+}
+
+body[data-layout="retro98"] #composer {
+  background: var(--r98-face);
+  border: 0;
+  gap: 6px;
+}
+
+body[data-layout="retro98"] #compose {
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: var(--r98-field);
+  font-family: var(--font);
+}
+
+body[data-layout="retro98"] #send {
+  border-radius: 0;
+  background: var(--r98-face);
+  color: #000000;
+  font-weight: 700;
+  box-shadow: var(--r98-out);
+  outline: 1px solid #000000;
+  outline-offset: -1px;
+}
+
+body[data-layout="retro98"] #send:active:not(:disabled) {
+  box-shadow: var(--r98-in);
+}
+
+/* ---- the header, as a taskbar along the bottom ---- */
+
+body[data-layout="retro98"] #bar {
+  background: var(--r98-face);
+  border: 0;
+  box-shadow: inset 0 1px 0 var(--r98-lit), inset 0 2px 0 var(--r98-face);
+  backdrop-filter: none;
+  color: #000000;
+}
+
+body[data-layout="retro98"] #bar button.icon {
+  width: 30px;
+  height: 28px;
+  border-radius: 0;
+  color: #000000;
+}
+
+body[data-layout="retro98"] #title strong::before {
+  background: var(--r98-ink);
+  border-radius: 0;
+  box-shadow: var(--r98-out);
+}
+
+body[data-layout="retro98"] #barSlot {
+  display: contents;
+}
+
+body[data-layout="retro98"] .widget[data-widget="retro98-skin/launcher"] {
+  order: -10;
+  position: relative;
+}
+
+body[data-layout="retro98"] .widget[data-widget="clock/clock"],
+body[data-layout="retro98"] #link,
+body[data-layout="retro98"] #grade {
+  order: 40;
+}
+
+body[data-layout="retro98"] .widget[data-widget="clock/clock"] {
+  padding: 3px 10px;
+  background: var(--r98-face);
+  box-shadow: var(--r98-etch);
+  color: #000000;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-layout="retro98"] .widget[data-widget="clock/clock"] * {
+  color: #000000;
+}
+
+body[data-layout="retro98"] #link {
+  padding: 3px 8px;
+  box-shadow: var(--r98-etch);
+  color: #000000;
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] .status-dot {
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] #paletteToggle,
+body[data-layout="retro98"] #filesToggle,
+body[data-layout="retro98"] #fitToggle {
+  order: 41;
+}
+
+body[data-layout="retro98"] #paletteToggle .kbd {
+  display: none;
+}
+
+body[data-layout="retro98"] .r98-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+body[data-layout="retro98"] .r98-launch.on:not(.swatch-btn):not(.palette-item):not(.card):not(.zone-chip) {
+  box-shadow: var(--r98-in);
+}
+
+body[data-layout="retro98"] .r98-menu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  min-width: 220px;
+  background: var(--r98-face);
+  box-shadow: var(--r98-out), 2px 2px 0 rgb(0 0 0 / 35%);
+  padding: 3px;
+}
+
+body[data-layout="retro98"] .r98-menu[hidden] {
+  display: none;
+}
+
+body[data-layout="retro98"] .r98-menu-side {
+  width: 24px;
+  background: linear-gradient(0deg, #4c1830, #8e3d4c);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+body[data-layout="retro98"] .r98-menu-side span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+body[data-layout="retro98"] .r98-menu-items {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding-left: 2px;
+}
+
+body[data-layout="retro98"] .r98-item {
+  text-align: left;
+  box-shadow: none;
+  background: transparent;
+  padding: 7px 16px 7px 10px;
+  font-size: 13px;
+  min-height: 0;
+}
+
+body[data-layout="retro98"] .r98-item:hover:not(:disabled),
+body[data-layout="retro98"] .r98-item:focus-visible {
+  background: var(--r98-ink);
+  color: #ffffff;
+  box-shadow: none;
+  outline: 0;
+}
+
+body[data-layout="retro98"] .r98-sep {
+  margin: 3px 2px;
+  height: 0;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+}
+
+body[data-layout="retro98"] .r98-menu-head,
+body[data-layout="retro98"] .r98-empty {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #2b2b2b;
+}
+
+/* The tabs: taskbar buttons. */
+body[data-layout="retro98"] .nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: 3px;
+  padding: 0;
+}
+
+body[data-layout="retro98"] .nav-tab {
+  border-radius: 0;
+  box-shadow: var(--r98-out);
+  background: var(--r98-face);
+  color: #000000;
+  height: 30px;
+  min-width: 112px;
+  justify-content: flex-start;
+  font-weight: 400;
+}
+
+body[data-layout="retro98"] .nav-tab[aria-current="page"] {
+  box-shadow: var(--r98-in);
+  background: repeating-conic-gradient(var(--r98-face) 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  color: #000000;
+  font-weight: 700;
+}
+
+body[data-layout="retro98"] .nav-tab[aria-current="page"] .glyph {
+  color: var(--r98-ink);
+}
+
+/* The open session's name is the taskbar's button for its window. */
+body[data-layout="retro98"] #subtitle:not(:empty) {
+  padding: 4px 10px;
+  max-width: 260px;
+  box-shadow: var(--r98-in);
+  background: repeating-conic-gradient(var(--r98-face) 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+}
+
+body[data-layout="retro98"] #subtitle::before {
+  content: none;
+}
+
+body[data-layout="retro98"] #subtitle .sub-name,
+body[data-layout="retro98"] #subtitle .sub-facts {
+  color: #000000;
+}
+
+body[data-layout="retro98"] #subtitle .sub-facts {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  body[data-layout="retro98"] #bar {
+    order: 2;
+    height: 40px;
+    padding-top: 0;
+  }
+
+  body[data-layout="retro98"] main {
+    order: 1;
+  }
+
+  body[data-layout="retro98"] .r98-menu {
+    left: 4px;
+    bottom: 42px;
+  }
+
+  body[data-layout="retro98"] #title strong {
+    display: none;
+  }
+}
+
+/* The taskbar's fixed parts keep their size; only the window button (the
+ * session's name) gives way, so nothing is squashed into an empty box or
+ * drawn over its neighbour. */
+body[data-layout="retro98"] #bar > *:not(#title):not(.bar-spacer),
+body[data-layout="retro98"] #bar .widget {
+  flex: 0 0 auto;
+}
+
+body[data-layout="retro98"] #title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* A narrower desktop: taskbar buttons drop their fixed width first, then
+ * (below 1024px) their words, keeping the icon and the tooltip; the window
+ * button gives way to the window's own title bar. Below 760px the clock and
+ * the launcher's word go too. */
+@media (min-width: 641px) and (max-width: 1180px) {
+  body[data-layout="retro98"] .nav-tab {
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  body[data-layout="retro98"] .nav-label,
+  body[data-layout="retro98"] #title,
+  body[data-layout="retro98"] #linkLabel {
+    display: none;
+  }
+
+  body[data-layout="retro98"] .nav-tab {
+    justify-content: center;
+    padding: 0 10px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 760px) {
+  body[data-layout="retro98"] .widget[data-widget="clock/clock"],
+  body[data-layout="retro98"] .r98-launch span {
+    display: none;
+  }
+}
+
+/* ---- floating windows, dialogs, the palette, menus, toasts ---- */
+
+body[data-layout="retro98"] .win,
+body[data-layout="retro98"] .dialog,
+body[data-layout="retro98"] .palette-box,
+body[data-layout="retro98"] .menu-list {
+  border: 0;
+  border-radius: 0;
+  background: var(--r98-face);
+  color: #000000;
+  box-shadow: var(--r98-out), 2px 2px 0 rgb(0 0 0 / 35%);
+  padding: 3px;
+}
+
+body[data-layout="retro98"] .win-head {
+  background: var(--r98-caption);
+  color: #ffffff;
+  border: 0;
+  padding: 2px 3px 2px 5px;
+  min-height: 22px;
+}
+
+body[data-layout="retro98"] .win-head .glyph {
+  color: #ffffff;
+}
+
+body[data-layout="retro98"] .win-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body[data-layout="retro98"] .win-close {
+  border-radius: 0;
+  width: 18px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  color: #000000;
+}
+
+body[data-layout="retro98"] .win-close .glyph {
+  color: #000000;
+  width: 10px;
+  height: 10px;
+}
+
+body[data-layout="retro98"] .win-body {
+  background: var(--r98-face);
+}
+
+body[data-layout="retro98"] .dialog-title {
+  margin: -3px -3px var(--s3);
+  padding: 4px 8px;
+  background: var(--r98-caption);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+body[data-layout="retro98"] .dialog::backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+
+body[data-layout="retro98"] .palette-item[aria-selected="true"] {
+  background: var(--r98-ink);
+  color: #ffffff;
+  border-radius: 0;
+}
+
+body[data-layout="retro98"] .palette-item[aria-selected="true"] * {
+  color: #ffffff;
+}
+
+body[data-layout="retro98"] .menu-item {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-layout="retro98"] .menu-item:hover:not(:disabled),
+body[data-layout="retro98"] .menu-item:focus-visible {
+  background: var(--r98-ink);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body[data-layout="retro98"] #toast {
+  border-radius: 0;
+  background: #ffffe1;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 35%);
+}
+
+/* ---- studio and settings, as dialogs ---- */
+
+body[data-layout="retro98"] .studio-tabs,
+body[data-layout="retro98"] .settings-toc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 2px;
+}
+
+body[data-layout="retro98"] .studio-tab,
+body[data-layout="retro98"] .toc-link {
+  border-radius: 0;
+  box-shadow: var(--r98-out);
+  background: var(--r98-face);
+  color: #000000;
+}
+
+body[data-layout="retro98"] .studio-tab[aria-selected="true"] {
+  background: #ffffff;
+  box-shadow: var(--r98-out);
+  font-weight: 700;
+  color: #000000;
+}
+
+body[data-layout="retro98"] .layout-card,
+body[data-layout="retro98"] .theme-card {
+  border: 0;
+  border-radius: 0;
+  background: var(--r98-face);
+  box-shadow: var(--r98-out);
+}
+
+body[data-layout="retro98"] .layout-card.active,
+body[data-layout="retro98"] .theme-card[aria-checked="true"] {
+  outline: 2px solid var(--r98-ink);
+  outline-offset: 1px;
+  box-shadow: var(--r98-out);
+}
+
+body[data-layout="retro98"] .layout-preview {
+  border: 0;
+  border-radius: 0;
+  margin: 4px 4px 0;
+  box-shadow: var(--r98-field);
+  padding: 2px;
+}
+
+body[data-layout="retro98"] .layout-desc,
+body[data-layout="retro98"] .layout-mods,
+body[data-layout="retro98"] .mod-line-desc,
+body[data-layout="retro98"] .mod-source,
+body[data-layout="retro98"] .muted {
+  color: #2b2b2b;
+}
+
+body[data-layout="retro98"] .mod-line {
+  border-color: #808080;
+}
+
+/* ---- a phone: the tabs are the taskbar ---- */
+
+@media (max-width: 640px) {
+  body[data-layout="retro98"] main {
+    padding: 4px 4px 64px;
+    gap: 4px;
+  }
+
+  body[data-layout="retro98"][data-pane="view"] main {
+    padding-bottom: 4px;
+  }
+
+  body[data-layout="retro98"] .nav {
+    background: var(--r98-face);
+    box-shadow: inset 0 1px 0 var(--r98-lit), inset 0 2px 0 var(--r98-face);
+    backdrop-filter: none;
+    gap: 3px;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+  }
+
+  body[data-layout="retro98"] .nav-tab {
+    min-width: 0;
+    height: auto;
+    justify-content: center;
+  }
+
+  body[data-layout="retro98"] .r98-menu {
+    left: 4px;
+    top: 52px;
+  }
+
+  body[data-layout="retro98"] #subtitle:not(:empty) {
+    max-width: 40vw;
+  }
+
+  body[data-layout="retro98"] .widget[data-widget="clock/clock"] {
+    display: none;
+  }
+
+  body[data-layout="retro98"] .r98-launch span {
+    display: none;
+  }
+
+  /* The header on a phone: launcher, connection, grade and the three
+   * buttons. The name is in the window's title bar, and windows are in the
+   * launcher's menu, so those two give way rather than clip. */
+  body[data-layout="retro98"] #subtitle,
+  body[data-layout="retro98"] #winTray,
+  body[data-layout="retro98"] #title {
+    display: none;
+  }
+}
+
+/* ---- zh: CJK labels at 12px or more, without tracking or case ---- */
+
+body[data-layout="retro98"]:lang(zh) :is(.chip, #grade, .pill, .badge, .nav-label, #daily text, .meter-resets, .theme-tag, .layout-mods) {
+  font-size: 12px;
+}

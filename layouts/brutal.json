@@ -1,0 +1,38 @@
+{
+  "name": "Brutal",
+  "description": "Neo-brutalist: a white page, black type set huge, 3px black borders with hard offset shadows, one loud yellow, and a split-flap board of every session.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "brutal-skin",
+    "flapboard",
+    "clock"
+  ],
+  "theme": "brutal",
+  "density": "comfortable",
+  "layout": {
+    "slots": {
+      "bar": [
+        { "widget": "clock/clock", "options": { "seconds": false, "hour12": "24" } }
+      ],
+      "list.top": [
+        { "widget": "flapboard/board", "options": {} }
+      ],
+      "view.top": [
+        { "widget": "brutal-skin/headline", "options": {} }
+      ],
+      "view.right": [
+        { "widget": "flapboard/board", "options": {} }
+      ]
+    },
+    "sizes": { "right": 400 },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"JetBrains Mono\", \"SF Mono\", Menlo, Consolas, monospace",
+    "lineHeight": 1.2,
+    "cursorStyle": "block",
+    "cursorBlink": false
+  }
+}

@@ -1,0 +1,195 @@
+/* Sysop: a self-contained phosphor panel, so it reads in any layout. */
+.sy {
+  --sy-p: #8dffaa;
+  --sy-hi: #d2ffde;
+  --sy-dim: #52c977;
+  --sy-rule: #1f6b3a;
+  --sy-bg: #010804;
+  --sy-ink: #011006;
+  font: 12px/1.45 "JetBrains Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  letter-spacing: 0.02em;
+  color: var(--sy-p);
+  background: var(--sy-bg);
+  border: 3px double var(--sy-rule);
+  padding: 6px 8px 8px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.sy.sy-amber {
+  --sy-p: #ffc46b;
+  --sy-hi: #ffe2b0;
+  --sy-dim: #d49a45;
+  --sy-rule: #6b4a17;
+  --sy-bg: #0c0702;
+  --sy-ink: #140b00;
+}
+
+.sy.sy-white {
+  --sy-p: #e4ecf2;
+  --sy-hi: #ffffff;
+  --sy-dim: #a9b6c0;
+  --sy-rule: #4b5660;
+  --sy-bg: #07090b;
+  --sy-ink: #07090b;
+}
+
+.sy-title {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  color: var(--sy-hi);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid var(--sy-rule);
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.sy-title span:last-child {
+  color: var(--sy-dim);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.sy-sec {
+  margin: 6px 0 2px;
+  color: var(--sy-dim);
+  letter-spacing: 0.14em;
+  font-size: 11px;
+}
+
+.sy-table {
+  display: grid;
+  grid-template-columns: 2.2ch minmax(0, 1fr) auto 3.4ch 4.4ch;
+  column-gap: 1ch;
+}
+
+.sy-row,
+.sy .sy-job {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.sy-row > *,
+.sy .sy-job > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 0;
+}
+
+.sy-head > * {
+  color: var(--sy-dim);
+  font-size: 11px;
+}
+
+.sy .sy-job,
+.sy .sy-job:hover:not(:disabled) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.sy .sy-job:hover:not(:disabled),
+.sy .sy-job:focus-visible:not(:disabled),
+.sy .sy-job:hover > *,
+.sy .sy-job:focus-visible > * {
+  background: var(--sy-p);
+  color: var(--sy-ink);
+}
+
+.sy .sy-job:focus-visible:not(:disabled) {
+  box-shadow: none;
+  outline: 1px solid var(--sy-hi);
+  outline-offset: 1px;
+}
+
+.sy .sy-job.cur > * {
+  color: var(--sy-hi);
+  font-weight: 700;
+}
+
+.sy .sy-job.off > * {
+  color: var(--sy-dim);
+}
+
+.sy-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 1ch;
+  white-space: nowrap;
+}
+
+.sy-bar > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sy-blocks {
+  letter-spacing: 0;
+  color: var(--sy-p);
+}
+
+.sy-blocks .sy-off,
+.sy-trace .sy-off {
+  color: var(--sy-rule);
+}
+
+.sy-bar.warn .sy-blocks {
+  color: var(--sy-hi);
+}
+
+.sy-trace {
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--sy-p);
+}
+
+.sy-note {
+  color: var(--sy-dim);
+}
+
+/* Wide enough: the job table on the left, quota and load on the right. */
+.sy-wrap {
+  container-type: inline-size;
+}
+
+@container (min-width: 620px) {
+  .sy-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 3ch;
+  }
+}
+
+.sy-span {
+  grid-column: 1 / -1;
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.sy-sec:lang(zh),
+.sy-head > *:lang(zh) {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sy-title:lang(zh),
+.sy-title span:lang(zh) {
+  letter-spacing: normal;
+}

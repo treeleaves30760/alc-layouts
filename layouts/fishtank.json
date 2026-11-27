@@ -1,0 +1,50 @@
+{
+  "name": "Fishtank",
+  "description": "A soft pastel aquarium: rounded glassy panels over a tank where every session is a fish you can feed, and your quota shown as the tide.",
+  "version": "1.0.0",
+  "author": "treeleaves30760",
+  "mods": [
+    "fishtank-skin",
+    "aquarium",
+    "tide"
+  ],
+  "theme": "fishtank",
+  "density": "comfortable",
+  "background": {
+    "kind": "mod",
+    "value": "aquarium/tank",
+    "dim": 0,
+    "blur": 0,
+    "terminal": 86
+  },
+  "layout": {
+    "slots": {
+      "bar": [
+        {
+          "widget": "aquarium/feeder",
+          "options": {}
+        }
+      ],
+      "list.top": [
+        {
+          "widget": "aquarium/feeder",
+          "options": {}
+        }
+      ],
+      "list.bottom": [
+        {
+          "widget": "tide/level",
+          "options": {}
+        }
+      ]
+    },
+    "railSide": "left",
+    "filesSide": "right"
+  },
+  "terminal": {
+    "fontFamily": "\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace",
+    "lineHeight": 1.2,
+    "cursorStyle": "bar",
+    "cursorBlink": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Quest log",
+  "description": "To-dos as quests in a floating window: accept a quest, complete it to gain XP and level up. Kept with mod.save, so every operator page sees the same log.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

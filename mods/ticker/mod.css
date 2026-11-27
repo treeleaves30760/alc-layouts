@@ -1,0 +1,113 @@
+/* Ticker: a strip of tokens moving right to left. Tokens only. */
+.tk {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-block: 1px solid var(--line-strong);
+  background: var(--text);
+  color: var(--surface);
+  font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+}
+
+.tk-label {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.tk-view {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 7px 0;
+}
+
+.tk-view:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tk-track {
+  display: flex;
+  width: max-content;
+}
+
+.tk-track.run {
+  animation: tk-roll var(--tk-time, 60s) linear infinite;
+}
+
+.tk:hover .tk-track,
+.tk-view:focus-within .tk-track,
+.tk-view:focus .tk-track {
+  animation-play-state: paused;
+}
+
+@keyframes tk-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tk-run {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.tk-item {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 14px;
+  white-space: nowrap;
+  border-right: 1px solid color-mix(in srgb, var(--surface) 35%, transparent);
+}
+
+.tk-sym {
+  opacity: 0.85;
+}
+
+.tk-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-move.up {
+  color: color-mix(in srgb, var(--ok) 35%, #c8f5c8);
+}
+
+.tk-move.down {
+  color: color-mix(in srgb, var(--danger) 30%, #ffc6bd);
+}
+
+.tk-note {
+  padding: 0 14px;
+  white-space: nowrap;
+  font-style: italic;
+}
+
+.tk-bar .tk-view {
+  padding: 4px 0;
+  max-width: 340px;
+}
+
+/* Reduced motion: the tape stands still and scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .tk-track.run {
+    animation: none;
+  }
+
+  .tk-view {
+    overflow-x: auto;
+  }
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.tk-label:lang(zh) {
+  letter-spacing: normal;
+  text-transform: none;
+}

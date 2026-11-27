@@ -1,0 +1,6 @@
+{
+  "name": "Aquarium",
+  "description": "A background tank with one fish per session - shape and colour by agent, brisk while it runs - that shows names on hover and swims to food you drop by clicking open water.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Tape deck",
+  "description": "A cassette deck for the open session: the reels turn and the tape counter runs while output arrives, a VU meter bounces with the activity, and the label is the session's name.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

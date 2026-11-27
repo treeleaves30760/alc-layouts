@@ -1,0 +1,205 @@
+/* Bug sweeper. Drawn entirely from the page's tokens, so it takes on the
+ * theme it sits in: soft tiles for the hidden lines of the file, the theme's
+ * code background for opened ones (an open line reads like the page of a
+ * source file), numbers in the theme's text and state colours. */
+
+.bsw {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+.bsw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bsw-best {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The run so far, as a sentence, and a text button to start again. */
+.bsw-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bsw-line {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bsw-left.over {
+  color: var(--warn);
+}
+
+.bsw-dot,
+.bsw-time {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bsw-new {
+  flex: none;
+}
+
+.bsw-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2px;
+}
+
+.bsw-board {
+  --bsw-cell: 24px;
+  display: grid;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* A hidden line: a rounded tile with a soft lip along its lower edge. The
+ * cells are scoped under the board so a skin's bevel for every button on
+ * the page does not turn them back into raised squares. */
+.bsw-board .bsw-cell {
+  width: var(--bsw-cell);
+  height: var(--bsw-cell);
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--raised));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--text) 14%, transparent);
+  color: var(--text);
+  font: 700 calc(var(--bsw-cell) * 0.56) / 1 var(--mono);
+  cursor: pointer;
+}
+
+.bsw-board .bsw-cell:hover:not(.open):not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, var(--raised));
+}
+
+.bsw-board .bsw-cell:active:not(.open):not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 30%, var(--raised));
+  box-shadow: none;
+}
+
+.bsw-board .bsw-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.bsw-board .bsw-cell.open,
+.bsw-board .bsw-cell.open:hover:not(:disabled),
+.bsw-board .bsw-cell.open:active:not(:disabled) {
+  background: var(--code-bg, var(--surface));
+  box-shadow: none;
+  cursor: default;
+}
+
+.bsw-board .bsw-cell.hit,
+.bsw-board .bsw-cell.hit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 26%, var(--code-bg, var(--surface)));
+}
+
+.bsw-board .bsw-cell.wrong,
+.bsw-board .bsw-cell.wrong:hover:not(:disabled) {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--danger) 26%, var(--code-bg, var(--surface))) 0 3px, var(--raised) 3px 6px);
+}
+
+.bsw-board .bsw-cell svg {
+  width: 70%;
+  height: 70%;
+}
+
+.bsw-board .bsw-cell .bsw-beetle {
+  color: var(--text);
+  --bsw-seam: var(--code-bg, var(--surface));
+}
+
+.bsw-board .bsw-cell .bsw-flag {
+  color: var(--text);
+}
+
+.bsw-cloth {
+  fill: var(--danger);
+}
+
+/* Counts in the theme's own colours, in an order of our own; each is a
+ * text token or a mix of two, and reads at 4.5:1 or better on --code-bg in
+ * every theme here, light and dark (play.mjs measures it). */
+.bsw-board .bsw-cell.n1 { color: var(--text); font-weight: 600; }
+.bsw-board .bsw-cell.n2 { color: var(--accent); }
+.bsw-board .bsw-cell.n3 { color: var(--warn); }
+.bsw-board .bsw-cell.n4 { color: var(--danger); }
+.bsw-board .bsw-cell.n5 { color: color-mix(in srgb, var(--danger) 60%, var(--text)); }
+.bsw-board .bsw-cell.n6 { color: var(--ok); }
+.bsw-board .bsw-cell.n7 { color: color-mix(in srgb, var(--accent) 60%, var(--text)); }
+.bsw-board .bsw-cell.n8 { color: var(--muted); }
+
+.bsw-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.bsw-status.won {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.bsw-status.lost {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.bsw-status:empty {
+  min-height: 0;
+}
+
+.bsw-help {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bsw-help summary {
+  cursor: pointer;
+  width: max-content;
+}
+
+.bsw-help p {
+  margin: 4px 0 0;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Radar",
+  "description": "A sweeping radar scope where every session is a blip, placed by a hash of its id and coloured by its state; click a blip to open that session.",
+  "version": "1.0.0",
+  "author": "treeleaves30760"
+}

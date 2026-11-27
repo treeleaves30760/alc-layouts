@@ -1,0 +1,172 @@
+/* Radar: the scope and its legend. Tokens only, so it reads in any theme. */
+.rdr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rdr-list-top,
+.rdr-list-bottom {
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+
+.rdr-scope {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.rdr-list-top .rdr-scope,
+.rdr-list-bottom .rdr-scope {
+  width: 240px;
+}
+
+.rdr-canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.rdr-side {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rdr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rdr-count {
+  font: 700 18px/1 ui-monospace, Menlo, monospace;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.rdr-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 4px;
+}
+
+.rdr-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: 600 12px/1.2 ui-monospace, Menlo, monospace;
+  text-align: left;
+}
+
+.rdr-item:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.rdr-item.here {
+  border-color: var(--accent-line);
+}
+
+.rdr-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.rdr-item.out .rdr-dot {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--warn);
+}
+
+.rdr-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdr-state {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rdr-item.out .rdr-state {
+  color: var(--warn);
+}
+
+.rdr-none {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* A phone stacks the docks under the terminal: the scope sits beside its
+ * legend so the whole of it fits. */
+@media (max-width: 899px) {
+  .rdr-view-left,
+  .rdr-view-right {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .rdr-view-left .rdr-scope,
+  .rdr-view-right .rdr-scope {
+    width: 46%;
+    max-width: 200px;
+  }
+
+  .rdr-view-left .rdr-legend,
+  .rdr-view-right .rdr-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .rdr-list-top,
+  .rdr-list-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rdr-list-top .rdr-scope,
+  .rdr-list-bottom .rdr-scope {
+    width: 100%;
+  }
+}
+
+/* zh: CJK labels at 12px or more, without tracking or case. */
+.rdr-head:lang(zh),
+.rdr-state:lang(zh) {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+}
