@@ -11,6 +11,13 @@ and Studio → Layouts → **Default** always brings back the plain one.
 
 ## The layouts
 
+**[Open the offline layout field guide](gallery/index.html).** Download or clone the
+whole repository, then double-click `gallery/index.html` locally (GitHub shows
+the source). Switch between desktop, session list and mobile stills, or compare
+two layouts at the same scale. Each card links to its full-size preview, layout
+manifest, bundled mod guides and local setup instructions. No server, install,
+network access or live sessions are needed to browse; the guide never runs mods.
+
 | | |
 |---|---|
 | ![Retro 98](previews/retro98.jpg) **Retro 98** - a late-90s desktop: teal wallpaper, bevelled windows, a taskbar with a launcher, and Bug sweeper, a hidden-cell puzzle in a window. | ![Mainframe](previews/mainframe.jpg) **Mainframe** - a green phosphor console in capitals and double-ruled frames, with a power-on self-test, a system monitor and the Game of Life ticking behind it. |
@@ -31,6 +38,10 @@ alc remote web install treeleaves30760/alc-layouts   # every mod arrives off
 alc remote web layout list                           # what came in
 alc remote web layout apply retro98 --enable-mods    # after reading its mods
 ```
+
+If you already have this repository on disk, run `alc remote web install .`
+from its root instead of installing from GitHub. The field guide's “Use locally”
+section on each card gives the apply command for that layout.
 
 Or, on the page: Studio → Layouts → **New layout** → **GitHub**, enter
 `treeleaves30760/alc-layouts`, then press **Apply** on a layout's card.
@@ -75,9 +86,14 @@ format. You can hand that file to your agent. Use `layouts/retro98.json` and
 Before sending a layout here, run:
 
 ```sh
-node scripts/check.mjs        # ids, scoping, file sizes, banned calls, previews
+node scripts/gallery.mjs          # regenerate the field guide's cards from layouts/ and themes/
+node scripts/check.mjs            # ids, scoping, file sizes, banned calls, previews, stale cards
 node scripts/shots.mjs --url '<page link with #k=>' --alc alc --layouts <id>
 ```
+
+To test **only the field guide** with an existing Playwright + Chromium install,
+run `node scripts/gallery-smoke.mjs`. It opens the local file in a fresh offline
+browser context and does not start alc or regenerate screenshots.
 
 `shots.mjs` needs Playwright (`npx -y -p playwright node scripts/shots.mjs ...`)
 and a hub with this folder installed. It applies the layout, takes the three

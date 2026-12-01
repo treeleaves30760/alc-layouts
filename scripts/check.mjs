@@ -13,8 +13,10 @@
 // - every mod has mod.json, a mod.js or mod.css, and a README.md; mod.js wraps itself
 //   in alc.define('<its id>', …)
 // - nothing names a trademark this repository must not lean on
+// - gallery/index.html has a card for every layout (scripts/gallery.mjs --check)
 // Exits 1 with one line per problem.
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -307,6 +309,8 @@ if (total > BUDGET) problem('.', `the repository is ${(total / 1048576).toFixed(
 for (const name of fs.readdirSync(path.join(root, 'previews'))) {
   if (!name.endsWith('.jpg')) problem(`previews/${name}`, 'previews are .jpg');
 }
+try { execFileSync(process.execPath, [path.join(root, 'scripts', 'gallery.mjs'), '--check'], { stdio: 'pipe' }); }
+catch { problem('gallery/index.html', 'cards are stale; run node scripts/gallery.mjs'); }
 
 if (problems.length) {
   console.log(problems.join('\n'));

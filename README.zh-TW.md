@@ -10,6 +10,12 @@
 
 ## 版面一覽
 
+**[開啟離線版面圖鑑](gallery/index.html)。** 下載或 clone 整個專案後，在電腦上按兩下
+`gallery/index.html`（GitHub 上只會顯示原始碼）。可切換桌面、session 清單與手機截圖，
+或選兩個版面用相同比例對照。每張卡片都能開啟原尺寸截圖、查看版面設定與隨附 mod
+的說明，也有在本機套用的步驟。瀏覽不必安裝任何東西、啟動伺服器、連網或開啟實際的
+session；圖鑑本身不會執行 mod。
+
 | | |
 |---|---|
 | ![Retro 98](previews/retro98.jpg) **Retro 98**：九〇年代末的桌面，藍綠色桌布、立體邊框的視窗、附啟動選單的工作列，還有「除蟲大作戰」這款找蟲小遊戲。 | ![Mainframe](previews/mainframe.jpg) **Mainframe**：綠色磷光主機終端，全大寫字加雙線框，開機自我檢測、系統監看，背後跑著生命遊戲。 |
@@ -30,6 +36,9 @@ alc remote web install treeleaves30760/alc-layouts   # 所有 mod 裝好時都�
 alc remote web layout list                           # 看看裝了哪些
 alc remote web layout apply retro98 --enable-mods    # 先讀過它的 mod 再套用
 ```
+
+若已經下載整個專案，可在專案根目錄執行 `alc remote web install .`，不用從 GitHub
+安裝。展開圖鑑各卡片的「Use locally」即可找到該版面的套用指令。
 
 也可以在頁面上操作：工作室 → 版面 → **新增版面** → **GitHub**，輸入
 `treeleaves30760/alc-layouts`，再按版面卡片上的 **套用**。
@@ -68,9 +77,14 @@ skin 可以依賴的樣式掛點，以及 `layouts/<id>.json` 的格式；這份
 送版面過來之前，先跑：
 
 ```sh
-node scripts/check.mjs        # id、範圍、檔案大小、禁用的呼叫、預覽圖
+node scripts/gallery.mjs          # 依 layouts/ 與 themes/ 重新產生圖鑑卡片
+node scripts/check.mjs            # id、範圍、檔案大小、禁用的呼叫、預覽圖、過期的圖鑑卡片
 node scripts/shots.mjs --url '<含 #k= 的頁面連結>' --alc alc --layouts <id>
 ```
+
+若只要測試**離線圖鑑**，在已有 Playwright 與 Chromium 的環境執行
+`node scripts/gallery-smoke.mjs` 即可。它會在全新的離線瀏覽器環境中開啟本機檔案，
+不會啟動 alc，也不會重新拍攝預覽圖。
 
 `shots.mjs` 需要 Playwright（`npx -y -p playwright node scripts/shots.mjs ...`），
 以及一個裝好這個資料夾的 hub。它會套用版面、拍下三張預覽圖，而且只要畫面上的文字

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Layout field guide · alc-layouts</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sheet">Skip to layouts</a>
+  <header class="mast"><b>ALC / FIELD GUIDES</b><a href="#apply">Local setup ↓</a></header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="overline">Design reference &nbsp;/&nbsp; Contact sheet</p>
+        <h1>Layout field guide</h1>
+      </div>
+      <div>
+        <p>One remote page, different ways to read it. Browse the stills, compare two skins, or open any image at full size.</p>
+        <p class="note">Offline edition · Saved previews only. Nothing is installed or enabled here.</p>
+      </div>
+    </div>
+    <section id="sheet" aria-labelledby="sheet-title" tabindex="-1">
+      <h2 id="sheet-title">The collection</h2>
+      <div id="controls" hidden>
+        <div class="toolbar">
+          <fieldset><legend>Arrangement</legend>
+            <label><input type="radio" name="mode" value="all" checked> Browse all</label>
+            <label><input type="radio" name="mode" value="pair"> Compare two</label>
+          </fieldset>
+          <fieldset><legend>Preview</legend>
+            <label><input type="radio" name="view" value="desktop" checked> Desktop</label>
+            <label><input type="radio" name="view" value="list"> Session list</label>
+            <label><input type="radio" name="view" value="mobile"> Mobile</label>
+          </fieldset>
+        </div>
+        <div id="pair" hidden>
+          <label>First layout <select id="first"></select></label>
+          <label>Second layout <select id="second"></select></label>
+        </div>
+        <p class="note" role="status" id="status"></p>
+      </div>
+      <noscript><p>Showing the desktop sheet. Each card also links to its list and mobile images. Turn on JavaScript to compare two layouts.</p></noscript>
+      <div class="cards" id="cards">
+<!-- BEGIN generated layout cards -->
+        <article class="card" data-id="blueprint">
+          <header><span class="overline">Plate 01</span><span class="tag">dark · compact</span></header>
+          <h3>Blueprint</h3>
+          <a class="frame" href="../previews/blueprint.jpg"><img src="../previews/blueprint.jpg" alt="Blueprint — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/blueprint-list.jpg">Blueprint session list</a> · <a href="../previews/blueprint-phone.jpg">Blueprint mobile</a></p>
+          <p class="description">An engineering drawing: deep blue paper, cyan-white linework on a measuring grid, dimension lines across the panels and a title block under the terminal.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Blueprint with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Blueprint</span></summary>
+              <p>Read the <a href="../layouts/blueprint.json">Blueprint manifest</a> and review its mods: <a href="../mods/blueprint-skin/README.md">blueprint-skin</a>, <a href="../mods/title-block/README.md">title-block</a>, <a href="../mods/drafting-grid/README.md">drafting-grid</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply blueprint --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="broadsheet">
+          <header><span class="overline">Plate 02</span><span class="tag">light · comfortable</span></header>
+          <h3>Broadsheet</h3>
+          <a class="frame" href="../previews/broadsheet.jpg"><img src="../previews/broadsheet.jpg" alt="Broadsheet — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/broadsheet-list.jpg">Broadsheet session list</a> · <a href="../previews/broadsheet-phone.jpg">Broadsheet mobile</a></p>
+          <p class="description">A morning newspaper: newsprint paper and black ink, serif headlines over hairline column rules, a masthead that writes the day&#39;s headline from your sessions and a usage ticker tape.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Broadsheet with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Broadsheet</span></summary>
+              <p>Read the <a href="../layouts/broadsheet.json">Broadsheet manifest</a> and review its mods: <a href="../mods/broadsheet-skin/README.md">broadsheet-skin</a>, <a href="../mods/masthead/README.md">masthead</a>, <a href="../mods/ticker/README.md">ticker</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply broadsheet --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="brutal">
+          <header><span class="overline">Plate 03</span><span class="tag">light · comfortable</span></header>
+          <h3>Brutal</h3>
+          <a class="frame" href="../previews/brutal.jpg"><img src="../previews/brutal.jpg" alt="Brutal — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/brutal-list.jpg">Brutal session list</a> · <a href="../previews/brutal-phone.jpg">Brutal mobile</a></p>
+          <p class="description">Neo-brutalist: a white page, black type set huge, 3px black borders with hard offset shadows, one loud yellow, and a split-flap board of every session.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Brutal with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Brutal</span></summary>
+              <p>Read the <a href="../layouts/brutal.json">Brutal manifest</a> and review its mods: <a href="../mods/brutal-skin/README.md">brutal-skin</a>, <a href="../mods/flapboard/README.md">flapboard</a>, clock (in alc).</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply brutal --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="fishtank">
+          <header><span class="overline">Plate 04</span><span class="tag">light · comfortable</span></header>
+          <h3>Fishtank</h3>
+          <a class="frame" href="../previews/fishtank.jpg"><img src="../previews/fishtank.jpg" alt="Fishtank — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/fishtank-list.jpg">Fishtank session list</a> · <a href="../previews/fishtank-phone.jpg">Fishtank mobile</a></p>
+          <p class="description">A soft pastel aquarium: rounded glassy panels over a tank where every session is a fish you can feed, and your quota shown as the tide.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Fishtank with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Fishtank</span></summary>
+              <p>Read the <a href="../layouts/fishtank.json">Fishtank manifest</a> and review its mods: <a href="../mods/fishtank-skin/README.md">fishtank-skin</a>, <a href="../mods/aquarium/README.md">aquarium</a>, <a href="../mods/tide/README.md">tide</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply fishtank --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="mainframe">
+          <header><span class="overline">Plate 05</span><span class="tag">dark · compact</span></header>
+          <h3>Mainframe</h3>
+          <a class="frame" href="../previews/mainframe.jpg"><img src="../previews/mainframe.jpg" alt="Mainframe — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/mainframe-list.jpg">Mainframe session list</a> · <a href="../previews/mainframe-phone.jpg">Mainframe mobile</a></p>
+          <p class="description">A monochrome phosphor console: everything in monospace capitals inside double-ruled frames, a power-on self-test, a block-character system monitor and a Game of Life ticking behind it all.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Mainframe with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Mainframe</span></summary>
+              <p>Read the <a href="../layouts/mainframe.json">Mainframe manifest</a> and review its mods: <a href="../mods/mainframe-skin/README.md">mainframe-skin</a>, <a href="../mods/sysop/README.md">sysop</a>, <a href="../mods/lifegrid/README.md">lifegrid</a>, clock (in alc).</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply mainframe --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="pixel-quest">
+          <header><span class="overline">Plate 06</span><span class="tag">light · comfortable</span></header>
+          <h3>Pixel Quest</h3>
+          <a class="frame" href="../previews/pixel-quest.jpg"><img src="../previews/pixel-quest.jpg" alt="Pixel Quest — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/pixel-quest-list.jpg">Pixel Quest session list</a> · <a href="../previews/pixel-quest-phone.jpg">Pixel Quest mobile</a></p>
+          <p class="description">An 8-bit adventure: chunky pixel frames on a bright sky, every session a party member with a pixel portrait and a level, the prompt a dialogue box, and to-dos as quests that earn XP.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Pixel Quest with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Pixel Quest</span></summary>
+              <p>Read the <a href="../layouts/pixel-quest.json">Pixel Quest manifest</a> and review its mods: <a href="../mods/pixel-quest-skin/README.md">pixel-quest-skin</a>, <a href="../mods/party/README.md">party</a>, <a href="../mods/quest-log/README.md">quest-log</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply pixel-quest --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="retro98">
+          <header><span class="overline">Plate 07</span><span class="tag">light · compact</span></header>
+          <h3>Retro 98</h3>
+          <a class="frame" href="../previews/retro98.jpg"><img src="../previews/retro98.jpg" alt="Retro 98 — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/retro98-list.jpg">Retro 98 session list</a> · <a href="../previews/retro98-phone.jpg">Retro 98 mobile</a></p>
+          <p class="description">A late-90s desktop: teal wallpaper, bevelled silver windows, a taskbar with a launcher and a clock, and Bug sweeper.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Retro 98 with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Retro 98</span></summary>
+              <p>Read the <a href="../layouts/retro98.json">Retro 98 manifest</a> and review its mods: <a href="../mods/retro98-skin/README.md">retro98-skin</a>, <a href="../mods/bugsweeper/README.md">bugsweeper</a>, clock (in alc).</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply retro98 --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="starbridge">
+          <header><span class="overline">Plate 08</span><span class="tag">dark · compact</span></header>
+          <h3>Starbridge</h3>
+          <a class="frame" href="../previews/starbridge.jpg"><img src="../previews/starbridge.jpg" alt="Starbridge — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/starbridge-list.jpg">Starbridge session list</a> · <a href="../previews/starbridge-phone.jpg">Starbridge mobile</a></p>
+          <p class="description">A starship bridge console: chamfered cyan panels, amber alerts, a sweeping radar of every session and a telemetry strip over the terminal.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Starbridge with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Starbridge</span></summary>
+              <p>Read the <a href="../layouts/starbridge.json">Starbridge manifest</a> and review its mods: <a href="../mods/starbridge-skin/README.md">starbridge-skin</a>, <a href="../mods/radar/README.md">radar</a>, <a href="../mods/telemetry/README.md">telemetry</a>, clock (in alc).</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply starbridge --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="sumi">
+          <header><span class="overline">Plate 09</span><span class="tag">light · comfortable</span></header>
+          <h3>Sumi</h3>
+          <a class="frame" href="../previews/sumi.jpg"><img src="../previews/sumi.jpg" alt="Sumi — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/sumi-list.jpg">Sumi session list</a> · <a href="../previews/sumi-phone.jpg">Sumi mobile</a></p>
+          <p class="description">Ink on paper: a quiet light page with wide margins, hairlines, a serif hand, one vermilion seal, a slowly spreading ink wash behind it and an enso that breathes beside today&#39;s focus count.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Sumi with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Sumi</span></summary>
+              <p>Read the <a href="../layouts/sumi.json">Sumi manifest</a> and review its mods: <a href="../mods/sumi-skin/README.md">sumi-skin</a>, <a href="../mods/ink-wash/README.md">ink-wash</a>, <a href="../mods/enso/README.md">enso</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply sumi --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-id="synthwave">
+          <header><span class="overline">Plate 10</span><span class="tag">dark · comfortable</span></header>
+          <h3>Synthwave</h3>
+          <a class="frame" href="../previews/synthwave.jpg"><img src="../previews/synthwave.jpg" alt="Synthwave — desktop session, full size"><span aria-hidden="true">Full size ↗</span></a>
+          <p class="other-views">Other previews: <a href="../previews/synthwave-list.jpg">Synthwave session list</a> · <a href="../previews/synthwave-phone.jpg">Synthwave mobile</a></p>
+          <p class="description">An 80s night drive: magenta and cyan neon outlines over a sunset, a mountain ridge and a perspective grid, chrome title type, and a cassette deck whose reels turn while your session works.</p>
+          <div class="card-tools">
+            <button class="compare" type="button" hidden aria-label="Compare Synthwave with another layout">Compare…</button>
+            <details><summary>Use locally<span class="sr">: Synthwave</span></summary>
+              <p>Read the <a href="../layouts/synthwave.json">Synthwave manifest</a> and review its mods: <a href="../mods/synthwave-skin/README.md">synthwave-skin</a>, <a href="../mods/synth-horizon/README.md">synth-horizon</a>, <a href="../mods/tape-deck/README.md">tape-deck</a>.</p>
+              <p>After <a href="#apply">local installation and review</a>, run in your terminal:</p>
+              <pre>alc remote web layout apply synthwave --enable-mods</pre>
+            </details>
+          </div>
+        </article>
+<!-- END generated layout cards -->
+      </div>
+    </section>
+    <section id="apply" aria-labelledby="apply-title">
+      <p class="overline">Operator notes &nbsp;/&nbsp; Local setup</p>
+      <h2 id="apply-title">Use a layout in alc</h2>
+      <ol>
+        <li><strong>Install from this checkout.</strong> In a terminal at the repository root (the folder containing <code>layouts/</code>), use alc 2.9.0 or newer. Installation leaves mods off.
+          <pre>alc remote web install .
+alc remote web layout list</pre>
+        </li>
+        <li><strong>Review before enabling.</strong> Expand “Use locally” on the layout you want. Read the manifest and the code of every mod it names. Mods run with the page’s access; on an operator link that includes typing into sessions.</li>
+        <li><strong>Apply deliberately.</strong> In alc, use Studio → Layouts → Apply to review the mods and their origins, or run the exact command on the card after review. The <code>--enable-mods</code> flag is your consent.</li>
+        <li><strong>Restore your settings.</strong> Choose Studio → Layouts → Default or run <code>alc remote web layout reset</code>.</li>
+      </ol>
+      <p><a href="#sheet">Back to the collection ↑</a></p>
+    </section>
+  </main>
+  <footer><b>ALC / FIELD GUIDES</b><nav aria-label="Repository guides"><a href="../README.md">English README</a> · <a href="../README.zh-TW.md" lang="zh-Hant">繁體中文說明</a></nav></footer>
+</body>
+</html>
